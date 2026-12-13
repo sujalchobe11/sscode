@@ -4,7 +4,7 @@ import { preview } from 'vite'
 import AxeBuilder from '@axe-core/playwright'
 import fs from 'node:fs/promises'
 
-const base = 'https://sscodehub.in/'
+const base = 'https://sscode.pages.dev/'
 const server = await preview({ preview: { host: '127.0.0.1', port: 4183, open: false } })
 const browser = await chromium.launch()
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
@@ -81,9 +81,9 @@ try {
   for (const file of ['og.jpg', 'og.png', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'])
     assert.ok((await fs.stat(new URL('../public/' + file, import.meta.url))).size > 30, `missing ${file}`)
   const robots = await fs.readFile(new URL('../public/robots.txt', import.meta.url), 'utf8')
-  assert.match(robots, /Sitemap: https:\/\/sscodehub\.in\/sitemap\.xml/)
+  assert.match(robots, /Sitemap: https:\/\/sscode\.pages\.dev\/sitemap\.xml/)
   const sitemap = await fs.readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8')
-  assert.ok(sitemap.includes('<loc>https://sscodehub.in/</loc>'))
+  assert.ok(sitemap.includes('<loc>https://sscode.pages.dev/</loc>'))
   console.log('SEO, FAQ schema, structure and accessibility checks passed')
 } finally {
   await browser.close()

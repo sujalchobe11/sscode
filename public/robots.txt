@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://sscodehub.in/sitemap.xml
+Sitemap: https://sscode.pages.dev/sitemap.xml
