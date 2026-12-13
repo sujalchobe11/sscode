@@ -1,0 +1,568 @@
+@layer components {
+  .sheet-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgb(15 16 14 / 0.43);
+    z-index: 40;
+    animation: fade-in 0.3s var(--ease);
+  }
+  .sheet-overlay[data-state='closed'] {
+    animation: fade-in 0.26s ease-in reverse;
+  }
+  .sheet {
+    --pad: clamp(24px, 3.7vw, 53px);
+    position: fixed;
+    z-index: 41;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: min(650px, 100%);
+    display: flex;
+    flex-direction: column;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    animation: drawer-in 0.46s var(--ease);
+  }
+  .sheet[data-state='closed'] {
+    animation: drawer-in 0.29s cubic-bezier(0.54, 0.02, 0.78, 0.5) reverse;
+  }
+  .sheet:focus {
+    outline: none;
+  }
+  .sheet h2[tabindex='-1']:focus {
+    outline: none;
+  }
+  .sheet-study {
+    width: min(740px, 100%);
+  }
+  .sheet-menu,
+  .sheet-intern {
+    width: min(500px, 100%);
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding: 13px var(--pad);
+    border-bottom: 1px solid var(--color-line);
+    gap: 18px;
+  }
+  .sheet-head > .mono {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sheet-head > .mono::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--color-ink);
+  }
+  .sheet-close {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--color-line);
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius);
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .sheet-close:hover {
+    background: var(--color-ink);
+    color: var(--color-plain);
+  }
+  .sheet-scroll {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex: 1;
+    min-height: 0;
+    scroll-padding-block: 18px;
+    animation: fade-in 0.32s var(--ease);
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes drawer-in {
+    from {
+      transform: translate3d(100%, 0, 0);
+    }
+    to {
+      transform: none;
+    }
+  }
+  .drawer-pad {
+    padding: clamp(32px, 4.8vh, 50px) var(--pad) max(var(--pad), env(safe-area-inset-bottom));
+  }
+  .sheet-title {
+    font-size: clamp(32px, 4.2vw, 52px);
+    letter-spacing: -0.04em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  .sheet-lead,
+  .study-text p,
+  .access-request p {
+    color: var(--color-sub);
+    font-size: 16px;
+    line-height: 1.55;
+    margin-top: 15px;
+    max-width: 60ch;
+  }
+  .mobile-links {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+  .mobile-links .availability {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    font-size: 10px;
+  }
+  .mobile-links nav {
+    margin: 27px 0 45px;
+    border-top: 1px solid var(--color-ink);
+  }
+  .mobile-links nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 17px;
+    font: 550 clamp(25px, 3.6vh, 36px)/1.1 var(--font-display);
+    letter-spacing: -0.034em;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .mobile-links > a {
+    margin-top: auto;
+  }
+  .mobile-links .sheet-actions {
+    margin-top: 18px;
+    flex-wrap: nowrap;
+  }
+  .sheet-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .sheet-actions .action {
+    flex: 1;
+    gap: 16px;
+    padding-inline: 15px;
+  }
+  .primary-submit {
+    margin-top: 24px;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .form-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 16px;
+    margin-top: 34px;
+  }
+  .span-full {
+    grid-column: 1/-1;
+  }
+  .drawer-pad :is(label, legend) {
+    display: block;
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 535;
+  }
+  .drawer-pad label > span:where(:not(.phone-field, .message-error)) {
+    color: var(--color-muted);
+    font-size: 13px;
+    font-weight: 420;
+  }
+  .field {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    font: 425 15px/1.4 var(--font-sans);
+    letter-spacing: -0.01em;
+    background-color: var(--color-plain);
+    border: 1px solid var(--color-control);
+    min-height: 47px;
+    padding: 11px 13px;
+    border-radius: var(--radius);
+    margin-top: 7px;
+    transition: border-color 0.25s;
+  }
+  .field::placeholder {
+    color: var(--color-muted);
+  }
+  .field:focus {
+    border-color: var(--color-ink);
+    outline: 1px solid var(--color-ink);
+    outline-offset: -1px;
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--color-burnt);
+  }
+  textarea.field {
+    resize: vertical;
+    min-height: 105px;
+  }
+  select.field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23141513' stroke-width='1.35'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-size: 12px 8px;
+    background-repeat: no-repeat;
+    background-position: calc(100% - 16px) 50%;
+    padding-right: 38px;
+  }
+  .message-error {
+    display: block;
+    color: var(--color-burnt);
+    font-size: 13px;
+    margin-top: 8px;
+    font-weight: 480;
+  }
+  .form-hint {
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.55;
+    max-width: none;
+    margin-top: 12px;
+  }
+  .form-hint + .text-link {
+    margin-top: 18px;
+    font-size: 14px;
+  }
+  .handoff > .text-link {
+    margin-bottom: 20px;
+  }
+  .handoff pre {
+    font: 430 15px/1.64 var(--font-sans);
+    letter-spacing: -0.01em;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 30px 0;
+    padding-block: 23px;
+    border-block: 1px solid var(--color-line);
+  }
+  .send-copy {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--color-sub);
+  }
+  .send-copy a:hover {
+    text-decoration: underline;
+  }
+  .copy-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 34px;
+    font: 530 13px/1.4 var(--font-sans);
+  }
+  .copy-button:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .access-request {
+    padding-top: 28px;
+    margin-top: 34px;
+    border-top: 1px solid var(--color-line);
+  }
+  .access-request h3,
+  .study-text h3 {
+    font-size: 22px;
+  }
+  .access-request label {
+    margin: 25px 0;
+  }
+
+  .study .sheet-lead + .text-link,
+  .source-link {
+    margin-top: 15px;
+    border-bottom: 1px solid var(--color-ink);
+    min-height: 36px;
+  }
+  .study-image {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 36px;
+    background: var(--color-foil);
+    padding: 18px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .study-lqip {
+    position: absolute;
+    inset: -12px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(18px);
+    transform: scale(1.06);
+    opacity: 0.72;
+    transition: opacity 0.35s var(--ease);
+    pointer-events: none;
+  }
+  .study-image[data-loaded='true'] .study-lqip {
+    opacity: 0;
+  }
+  .study-image picture {
+    position: relative;
+    display: block;
+    width: 100%;
+  }
+  .study-image img {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.28s var(--ease);
+  }
+  .study-image[data-loaded='true'] img {
+    opacity: 1;
+  }
+  .study-image svg {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    box-sizing: content-box;
+    padding: 9px;
+    background: var(--color-plain);
+    border-radius: var(--radius);
+    border: 1px solid var(--color-line);
+  }
+  .study-image:hover svg {
+    color: var(--color-plain);
+    background: var(--color-ink);
+    border-color: transparent;
+  }
+  .recognition {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    font-weight: 545;
+  }
+  .study-text h3 {
+    margin-top: 32px;
+  }
+  .study-text p {
+    margin-top: 12px;
+  }
+  .study-text p.font-mono {
+    font-size: 14px;
+    letter-spacing: -0.015em;
+    line-height: 1.65;
+  }
+  .source-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    margin-top: 8px;
+    min-height: 29px;
+  }
+  .next-study {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+    gap: 20px;
+    margin-top: 38px;
+    padding-top: 19px;
+    border-top: 1px solid var(--color-line);
+    font: 540 20px/1.24 var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  .next-study .mono {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-muted);
+  }
+  .next-study:hover svg {
+    color: var(--color-burnt);
+  }
+  .legal .sheet-actions {
+    gap: 24px;
+  }
+  .legal .action {
+    flex: 0 auto;
+  }
+  .calculator {
+    margin-top: 32px;
+    padding: 28px;
+    border-radius: var(--radius);
+  }
+  .calc-head,
+  .calc-values,
+  .calc-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .calc-head h3 {
+    font-size: 21px;
+  }
+  .calc-head > div {
+    display: flex;
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius);
+    padding: 2px;
+  }
+  .calc-head button {
+    font: 500 12px/1 var(--font-mono);
+    min-height: 34px;
+    padding: 10px 14px;
+    color: var(--color-paper);
+  }
+  .calc-head [aria-pressed='true'] {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border-radius: 2px;
+  }
+  .calc-values {
+    display: grid;
+    grid-template-columns: 1fr 25px 1fr;
+    gap: 28px;
+    margin: 28px 0 16px;
+  }
+  .calculator .calc-values span {
+    display: block;
+    font: 450 14px var(--font-sans);
+    color: var(--color-silver);
+    margin-bottom: 10px;
+  }
+  .calc-values input,
+  .calc-values output {
+    display: block;
+    width: 100%;
+    font: 500 29px/1.3 var(--font-mono);
+    min-height: 57px;
+    padding: 7px 14px;
+    letter-spacing: -0.04em;
+  }
+  .calc-values input {
+    background: var(--color-seam);
+    border: 1px solid var(--color-steel);
+    border-radius: var(--radius);
+  }
+  .calc-values output {
+    padding-inline: 0;
+  }
+  .calc-values svg {
+    margin-top: 30px;
+  }
+  .grade-range {
+    width: 100%;
+    margin-block: 6px;
+    appearance: auto;
+    accent-color: var(--color-signal);
+    cursor: ew-resize;
+    height: 24px;
+  }
+  .calc-foot {
+    border-top: 1px solid var(--color-seam);
+    margin-top: 18px;
+    padding-top: 12px;
+  }
+  .calc-foot p {
+    font: 450 13px/1.5 var(--font-mono);
+    color: var(--color-light-type);
+  }
+
+  @media (max-width: 600px) {
+    .sheet {
+      --pad: 5.4vw;
+    }
+    .sheet-head {
+      padding-block: 11px;
+    }
+    .sheet-lead,
+    .study-text p,
+    .access-request p {
+      font-size: 15px;
+    }
+    .form-layout {
+      grid-template-columns: 1fr;
+      gap: 17px;
+      margin-top: 30px;
+    }
+    .field {
+      font-size: 16px;
+    }
+    .sheet-actions {
+      gap: 10px;
+    }
+    .sheet-actions .action {
+      font-size: 13px;
+      gap: 8px;
+      padding-inline: 12px;
+    }
+    .handoff .sheet-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .study-image {
+      padding: 10px;
+    }
+    .calculator {
+      padding: 20px 16px;
+    }
+    .calc-head h3 {
+      font-size: 17px;
+    }
+    .calc-head button {
+      font-size: 11px;
+      padding-inline: 9px;
+    }
+    .calc-values {
+      gap: 12px;
+      grid-template-columns: 1fr 20px 1fr;
+    }
+    .calc-values input,
+    .calc-values output {
+      font-size: 20px;
+      min-height: 44px;
+    }
+    .calc-values input {
+      padding-inline: 8px;
+    }
+    .calculator .calc-values span {
+      font-size: 13px;
+    }
+    .calc-foot p {
+      font-size: 11px;
+    }
+    .calc-foot .copy-button {
+      font-size: 12px;
+    }
+    .sheet-title {
+      font-size: clamp(31px, 8.4vw, 44px);
+    }
+  }
+  @media (max-width: 360px) {
+    .sheet-actions .action {
+      padding-inline: 9px;
+    }
+    .calc-foot p {
+      font-size: 10px;
+    }
+  }
+}
