@@ -1,0 +1,185 @@
+.data-notice {
+  color: #123a31;
+}
+.privacy-strip {
+  background: #d7e8df;
+  overflow: hidden;
+}
+.privacy-strip .wrap {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(80px, 8.6vw, 143px);
+}
+.privacy-strip svg[viewBox] {
+  flex-shrink: 0;
+}
+.privacy-strip .wrap > svg {
+  position: absolute;
+  width: 40%;
+  height: auto;
+  right: 1%;
+  top: 9%;
+  transform: rotate(-21deg);
+  z-index: -1;
+}
+.privacy-strip .mono {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.privacy-strip h1 {
+  font-size: clamp(61px, 7.9vw, 129px);
+  margin: 32px 0 20px;
+}
+.privacy-strip p {
+  color: #3c5a52;
+}
+.privacy-flow {
+  max-width: 1150px;
+  display: grid;
+  grid-template-columns: 0.48fr 1.35fr;
+  gap: 12%;
+  align-items: start;
+}
+.privacy-flow aside {
+  position: sticky;
+  top: calc(var(--bar) + 55px);
+  display: flex;
+  flex-direction: column;
+}
+.privacy-flow aside > strong {
+  margin-bottom: 24px;
+}
+.privacy-flow aside a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid #ced8d2;
+  padding: 15px 0;
+  font-size: 15px;
+}
+.privacy-flow aside button {
+  margin-top: 17px;
+}
+.privacy-content section + section {
+  margin-top: 56px;
+}
+.privacy-content section h2 {
+  font-size: clamp(33px, 3.2vw, 51px);
+  margin-bottom: 20px;
+}
+.privacy-content :is(p, dd, .right-mail) {
+  font-size: 17px;
+  line-height: 1.72;
+  color: #475650;
+}
+.privacy-content p + p {
+  margin-top: 17px;
+}
+.privacy-content dt,
+.right-mail strong {
+  display: block;
+  font-weight: 600;
+  margin: 22px 0 6px;
+  color: #153b31;
+  font-size: 18px;
+}
+.right-mail {
+  display: flex;
+  justify-content: space-between;
+  gap: 38px;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 1px solid #ccd6cf;
+}
+.right-mail:hover strong {
+  text-decoration: underline;
+}
+.right-mail strong {
+  margin: 0 0 4px;
+}
+.right-mail svg {
+  color: #145542;
+}
+.privacy-content .text-link {
+  margin-top: 20px;
+  font-size: 19px;
+}
+@media (max-width: 850px) {
+  .privacy-flow {
+    grid-template-columns: 1fr;
+    gap: 46px;
+  }
+  .privacy-flow aside {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+  }
+  .privacy-flow aside > strong {
+    display: none;
+  }
+  .privacy-flow aside button {
+    margin-top: 0;
+  }
+  .privacy-strip .wrap > svg {
+    top: 20%;
+    right: -5%;
+  }
+  .privacy-flow {
+    padding-top: 36px;
+  }
+}
+@media (max-width: 580px) {
+  .privacy-strip .wrap > svg {
+    width: 48%;
+    top: 20%;
+    right: -21%;
+    opacity: 0.26;
+    mask-image: linear-gradient(105deg, transparent 20%, #000 60%);
+  }
+  .privacy-strip h1 {
+    font-size: 11.75vw;
+    width: max-content;
+  }
+  .privacy-strip .wrap {
+    padding-block: 55px 64px;
+  }
+  .privacy-strip p {
+    font-size: 14px;
+  }
+  .privacy-flow aside {
+    display: flex;
+  }
+  .privacy-flow aside button {
+    margin-top: 8px;
+  }
+  .privacy-content :is(p, dd, .right-mail) {
+    font-size: 16px;
+  }
+  .privacy-content .text-link {
+    font-size: 17px;
+  }
+  .privacy-content section + section {
+    margin-top: 40px;
+  }
+}
+@media print {
+  .privacy-flow {
+    display: block;
+  }
+  .privacy-strip .wrap {
+    padding: 15px 0;
+  }
+  .privacy-flow aside,
+  .privacy-strip svg {
+    display: none;
+  }
+  .privacy-strip h1 {
+    font-size: 34pt;
+  }
+  .privacy-content section + section {
+    margin-top: 20px;
+  }
+}

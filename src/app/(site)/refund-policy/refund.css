@@ -1,0 +1,140 @@
+.refund-window {
+  background: #ff642d;
+  color: #171813;
+}
+.refund-window > .wrap {
+  display: grid;
+  grid-template-columns: 1fr 32%;
+  gap: 10%;
+  align-items: center;
+  padding-block: clamp(62px, 5vw, 90px);
+}
+.refund-window h1 {
+  margin: 28px 0;
+}
+.refund-window p {
+  font-size: clamp(20px, 1.7vw, 26px);
+  max-width: 39ch;
+  font-weight: 450;
+  letter-spacing: -0.03em;
+}
+.refund-dial {
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 418px;
+  border: 1.5px solid;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.refund-dial:before {
+  position: absolute;
+  content: '';
+  inset: 7px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--ink) 0 0.65deg, transparent 0.65deg 6deg);
+  mask-image: radial-gradient(closest-side, transparent 86%, black 86.5%);
+}
+.refund-dial strong {
+  font: 550 clamp(120px, 14vw, 210px) / 0.87 var(--head);
+  letter-spacing: -0.095em;
+  margin-right: 0.07em;
+}
+.refund-dial span {
+  font: 500 18px var(--code);
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.refund-body {
+  max-width: 1160px;
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 11%;
+  align-items: start;
+}
+.refund-body > div > p {
+  font-size: 17px;
+  color: var(--mute);
+  margin-top: 20px;
+  line-height: 1.73;
+}
+.refund-check {
+  padding: clamp(23px, 3vw, 48px);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  min-width: 0;
+}
+.refund-check h2 {
+  font-size: clamp(29px, 2.7vw, 42px);
+  margin-bottom: 14px;
+}
+.refund-check label {
+  margin-top: 22px;
+}
+.refund-check > div:not(:empty) {
+  padding-top: 24px;
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.refund-check output {
+  display: block;
+  font: 550 clamp(31px, 3.4vw, 54px) var(--head);
+  letter-spacing: -0.055em;
+  margin: 12px 0;
+}
+.refund-check .mono {
+  color: var(--signal);
+}
+@media (max-width: 880px) {
+  .refund-window > .wrap {
+    gap: 5%;
+  }
+  .refund-body {
+    gap: 6%;
+  }
+  .refund-dial strong {
+    font-size: 13vw;
+  }
+  .refund-dial span {
+    font-size: 13px;
+  }
+  .refund-body > div > p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 720px) {
+  .refund-window > .wrap {
+    display: block;
+    position: relative;
+    padding-block: 52px;
+  }
+  .refund-window h1 {
+    font-size: 13vw;
+    max-width: 6ch;
+  }
+  .refund-dial {
+    position: absolute;
+    right: 0;
+    width: 35%;
+    top: 85px;
+  }
+  .refund-window p {
+    font-size: 19px;
+  }
+  .refund-dial span {
+    font-size: 10px;
+  }
+  .refund-body {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .refund-check input {
+    min-width: 0;
+  }
+}

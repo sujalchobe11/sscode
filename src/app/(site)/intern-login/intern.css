@@ -1,0 +1,88 @@
+.access-mail {
+  background: #f0f1f3;
+  padding-block: var(--space);
+}
+.access-mail .wrap {
+  display: grid;
+  grid-template-columns: 0.8fr 1.35fr;
+  gap: 12%;
+  max-width: 1080px;
+  align-items: center;
+}
+.access-card {
+  transform: rotate(-7deg);
+  padding: 12px;
+  background: white;
+  box-shadow: 0 9px 30px #15223818;
+}
+.access-card img {
+  width: 100%;
+}
+.access-mail h1 {
+  font-size: clamp(52px, 5.7vw, 90px);
+  margin: 24px 0;
+}
+.invite-note {
+  display: flex;
+  gap: 20px;
+  background: white;
+  padding: 27px;
+  margin: 34px 0 20px;
+  border-left: 3px solid var(--orange);
+}
+.invite-note h2 {
+  font-size: 22px;
+  letter-spacing: -0.032em;
+}
+.invite-note p {
+  color: var(--mute);
+  font-size: 16px;
+  margin-top: 12px;
+  line-height: 1.63;
+}
+.intern-apply {
+  border-top: 1px solid var(--line);
+  padding-top: 21px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 34px;
+}
+.intern-apply > span {
+  color: var(--mute);
+  font-size: 15px;
+}
+.access-mail .btn {
+  display: flex;
+  max-width: max-content;
+  margin: 35px 0 16px;
+}
+@media (max-width: 720px) {
+  .access-mail .wrap {
+    display: block;
+  }
+  .access-card {
+    width: 110px;
+    transform: rotate(6deg);
+    float: right;
+    margin: 0 0 15px 15px;
+    padding: 5px;
+  }
+  .access-mail h1 {
+    font-size: 11vw;
+  }
+  .invite-note {
+    padding: 20px 16px;
+    gap: 12px;
+  }
+  .access-mail .kicker {
+    font-size: 9px;
+  }
+  .access-mail .deck {
+    clear: both;
+  }
+  .invite-note p {
+    font-size: 15px;
+  }
+}

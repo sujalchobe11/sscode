@@ -1,0 +1,217 @@
+.blueprint-field {
+  background-color: #192e66;
+  --grid: #dceaff13;
+  color: #fff;
+  --line: #8299c1;
+  --mute: #d7e4fc;
+  background-size: 34px 34px;
+  padding: 32px 0 clamp(55px, 6vw, 110px);
+}
+.spec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #ffffff50;
+  color: #d4e3ff;
+}
+.spec-head a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.blueprint h1 {
+  font-weight: 500;
+  letter-spacing: -0.041em;
+  margin: clamp(58px, 5.5vw, 88px) 0 19px;
+}
+.blueprint .deck {
+  max-width: 58ch;
+}
+.spec-board {
+  margin-top: 60px;
+}
+.spec-steps {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 0 45px;
+}
+.spec-steps button {
+  color: #e1ebff;
+  background: #192e66;
+  position: relative;
+  border: 1px solid #acc6f1;
+  width: 15%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  padding: 34px 8px 20px;
+  gap: 12px;
+  font-size: 17px;
+  min-height: 138px;
+  letter-spacing: -0.025em;
+}
+.spec-steps button[aria-pressed='true'] {
+  color: #172e65;
+  background: #e3edff;
+  box-shadow: 0 0 0 5px #dce5ff30;
+}
+.spec-steps button .mono {
+  position: absolute;
+  top: 8px;
+  left: 11px;
+}
+.spec-steps button:not(:last-child):after {
+  content: '';
+  position: absolute;
+  height: 1px;
+  width: calc(41.667% + 4px);
+  top: 50%;
+  left: 100%;
+  background: #cadbfc;
+}
+.spec-steps button:not(:last-child):before {
+  content: '';
+  position: absolute;
+  border-right: 1px solid #cadbfc;
+  border-top: 1px solid #cadbfc;
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  left: calc(141% - 9px);
+  transform: rotate(45deg);
+}
+.spec-steps button:hover {
+  outline: 1px solid white;
+  outline-offset: 4px;
+}
+.stage-explain {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr 50px;
+  gap: 6%;
+  align-items: center;
+  padding-top: 32px;
+  border-top: 1px solid #ffffff4d;
+  min-height: 130px;
+}
+.stage-explain .mono {
+  color: #c8dcff;
+}
+.stage-explain h2 {
+  font-size: clamp(23px, 2.4vw, 43px);
+  margin-top: 9px;
+  letter-spacing: -0.036em;
+}
+.stage-explain p {
+  line-height: 1.65;
+  color: var(--mute);
+}
+.spec-paper {
+  display: grid;
+  grid-template-columns: 0.8fr 1.1fr;
+  gap: 100px 12%;
+}
+.spec-paper .mono {
+  color: #192e66;
+}
+.spec-paper h2 {
+  font-size: clamp(36px, 4vw, 70px);
+  margin-top: 20px;
+}
+.equation {
+  padding: 24px 0;
+  font: 500 clamp(15px, 1.4vw, 21px) var(--code);
+  color: #192e66;
+}
+.spec-paper .text-link {
+  margin-top: 15px;
+}
+@media (max-width: 780px) {
+  .spec-head > span {
+    display: none;
+  }
+  .stage-explain {
+    grid-template-columns: 1fr 46px;
+    gap: 18px;
+  }
+  .stage-explain p {
+    grid-column: 1/-1;
+    grid-row: 2;
+    min-height: 94px;
+  }
+  .stage-explain button {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .spec-steps button {
+    font-size: 13px;
+    min-height: 100px;
+    padding: 28px 4px 13px;
+  }
+  .spec-paper {
+    display: block;
+  }
+  .spec-paper .prose {
+    margin-top: 27px;
+  }
+  .spec-paper .prose + div {
+    margin-top: 65px;
+  }
+  .spec-steps button svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (max-width: 570px) {
+  .spec-head {
+    gap: 10px;
+  }
+  .spec-head a {
+    font-size: 9px;
+  }
+  .spec-board {
+    margin-top: 35px;
+  }
+  .spec-steps {
+    display: grid;
+    gap: 14px;
+    padding: 0 0 30px;
+  }
+  .spec-steps button {
+    width: 100%;
+    padding: 12px 17px;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 18px;
+    font-size: 16px;
+    min-height: 52px;
+  }
+  .spec-steps button .mono {
+    position: static;
+  }
+  .spec-steps button:not(:last-child):after {
+    left: 50%;
+    top: 100%;
+    height: 16px;
+    width: 1px;
+  }
+  .spec-steps button:not(:last-child):before {
+    display: none;
+  }
+  .spec-steps button svg {
+    width: 20px;
+    height: 20px;
+  }
+  .stage-explain {
+    padding-top: 22px;
+  }
+  .stage-explain p {
+    min-height: 150px;
+  }
+  .blueprint h1 {
+    font-size: 16vw;
+    margin-top: 45px;
+  }
+}

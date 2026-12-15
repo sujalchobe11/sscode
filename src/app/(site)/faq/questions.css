@@ -1,0 +1,133 @@
+.faq-room {
+  padding-block: var(--space);
+  display: grid;
+  grid-template-columns: 0.77fr 1.25fr;
+  gap: 10%;
+  align-items: start;
+}
+.ask-block {
+  position: sticky;
+  top: calc(var(--bar) + 52px);
+}
+.ask-block h1 {
+  margin: 30px 0 42px;
+  font-size: clamp(63px, 7.6vw, 126px);
+}
+.ask-block h1 span {
+  color: var(--orange);
+}
+.ask-block p {
+  font-size: 18px;
+  color: var(--mute);
+}
+.ask-block .row {
+  margin-top: 10px;
+  column-gap: 28px;
+}
+.ask-search {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 21px;
+  background: #eaeae6;
+  border-radius: 4px;
+  margin-bottom: 32px;
+}
+.ask-search input {
+  border: 0;
+  background: transparent;
+  flex: 1;
+  min-height: 38px;
+  font-size: 17px;
+}
+.ask-search button {
+  padding: 8px;
+}
+.ask-list > p {
+  color: var(--mute);
+}
+.ask-list > p a {
+  text-decoration: underline;
+}
+.ask-item {
+  border-top: 1px solid var(--line);
+}
+.ask-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.ask-item h2 {
+  font-size: clamp(20px, 1.7vw, 28px);
+  letter-spacing: -0.037em;
+}
+.ask-item button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  padding: 29px 0;
+  gap: 18px;
+  font-weight: 550;
+  line-height: 1.25;
+}
+.ask-item svg {
+  transition: transform 0.2s ease;
+}
+.ask-item button[aria-expanded='true'] svg {
+  transform: rotate(45deg);
+  color: var(--signal);
+}
+.ask-item button:hover {
+  color: var(--signal);
+}
+.ask-item p {
+  line-height: 1.69;
+  color: var(--mute);
+  padding: 0 45px 30px 0;
+  animation: appear 0.25s;
+  font-size: 17px;
+}
+.ask-list,
+.ask-block {
+  min-width: 0;
+}
+.ask-search input {
+  width: 0;
+  min-width: 0;
+}
+.ask-search .mono {
+  flex: none;
+}
+.ask-item button {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .faq-room {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 42px;
+  }
+  .ask-block {
+    position: static;
+  }
+  .ask-block h1 {
+    font-size: clamp(57px, 15vw, 94px);
+    margin: 22px 0;
+  }
+  .ask-block .row {
+    margin-top: 6px;
+  }
+  .ask-item p {
+    font-size: 16px;
+    padding-right: 10px;
+  }
+  .ask-item button {
+    padding: 23px 0;
+  }
+  .ask-search {
+    padding: 10px 15px;
+    gap: 12px;
+  }
+  .ask-search .mono {
+    font-size: 9px;
+  }
+}
