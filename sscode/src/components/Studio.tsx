@@ -58,16 +58,7 @@ export function Studio() {
               </h2>
               {founders.map((founder) => (
                 <article key={founder.name} className="founder">
-                  <h3>
-                    <a
-                      href={founder.linkedin}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${founder.name} on LinkedIn`}
-                    >
-                      {founder.name} <ArrowUpRight size={18} aria-hidden />
-                    </a>
-                  </h3>
+                  <h3>{founder.name}</h3>
                   <p className="founder-title">{founder.role}</p>
                   <p>{founder.bio}</p>
                 </article>
@@ -81,18 +72,18 @@ export function Studio() {
               </blockquote>
               <figcaption>
                 <picture>
-                  <source type="image/avif" srcSet="/work/swapnil-128.avif" />
+                  <source type="image/avif" srcSet="/work/founder-128.avif" />
                   <img
-                    src="/work/swapnil-128.webp"
+                    src="/work/founder-128.webp"
                     width="64"
                     height="64"
-                    alt="Swapnil Shinde"
+                    alt="Kaiden Fitterer"
                     loading="lazy"
                     decoding="async"
                   />
                 </picture>
                 <div>
-                  <strong>Swapnil Shinde</strong>
+                  <strong>Kaiden Fitterer</strong>
                   <span>Founder, SS Code Hub</span>
                 </div>
               </figcaption>

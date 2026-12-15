@@ -264,7 +264,7 @@ export const archive: Project[] = [
     id: 'portfolio',
     title: 'My Portfolio',
     category: 'Developer portfolio',
-    brief: "Swapnil Shinde's personal portfolio, a collection of engineering work and practical experience.",
+    brief: "Kaiden Fitterer's personal portfolio, a collection of engineering work and practical experience.",
     architecture:
       'Project records bring together the interface, development tools and links to implementations.',
     tools: ['Web design', 'Front-end development'],
@@ -381,16 +381,14 @@ export function comparison(app: boolean) {
 
 export const founders = [
   {
-    name: 'Swapnil Shinde',
+    name: 'Kaiden Fitterer',
     role: 'Founder, Lead Developer & CEO',
-    bio: 'Swapnil leads interface design and engineering. He builds the web and Flutter clients, designs the data layer and measures performance on the devices customers use.',
-    linkedin: 'https://linkedin.com/in/swapnilshinde44',
+    bio: 'Kaiden leads interface design and engineering. He builds the web and Flutter clients, designs the data layer and measures performance on the devices customers use.',
   },
   {
-    name: 'Rushikesh Gavhane',
+    name: 'Kirki Charls',
     role: 'Co-Founder & CFO',
-    bio: 'Rushikesh leads project planning, cloud operations and finance. He works out what it costs to run each product as usage grows and keeps scope and budgets clear.',
-    linkedin: 'https://linkedin.com/in/rushikeshg2875',
+    bio: 'Kirki leads project planning, cloud operations and finance. He works out what it costs to run each product as usage grows and keeps scope and budgets clear.',
   },
 ]
 
