@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Maximize2 } from 'lucide-react'
-import { projects, studio } from '../data'
+import { projects, studio, studioLink } from '../data'
 import { workImages } from '../lib/imageMeta'
 import { prefetchWork, workSrcSet } from '../lib/images'
 import { usePanel } from '../lib/ui'
@@ -94,11 +94,21 @@ export function CaseStudy({ id }: { id: string }) {
       <p className="mono text-muted mb-4">{project.category}</p>
       <h2 className="sheet-title">{project.title}</h2>
       <p className="sheet-lead">{project.brief}</p>
-      {project.url && (
-        <a className="text-link" href={project.url} target="_blank" rel="noreferrer">
-          {project.linkText ?? 'View live project'} <ArrowUpRight size={18} aria-hidden />
-        </a>
-      )}
+      {project.url &&
+        (() => {
+          const url = studioLink(project.url);
+          const external = /^https?:\/\//i.test(url ?? '');
+          return (
+            <a
+              className="text-link"
+              href={url}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noreferrer' : undefined}
+            >
+              {project.linkText ?? 'View live project'} <ArrowUpRight size={18} aria-hidden />
+            </a>
+          );
+        })()}
       {id === 'dbatu' && <GradeCalculator />}
       {id === 'alpha' && (
         <p className="recognition">
@@ -147,12 +157,22 @@ export function CaseStudy({ id }: { id: string }) {
         <p className="font-mono text-sm">{project.tools.join(' / ')}</p>
         <h3>Impact</h3>
         <p>{project.impact}</p>
-        {project.source && (
-          <a className="source-link" href={project.source} target="_blank" rel="noreferrer">
-            {project.source.includes('sscodehub.in') ? 'Studio report' : 'Founder portfolio'}{' '}
-            <ArrowUpRight size={14} aria-hidden />
-          </a>
-        )}
+        {project.source &&
+          (() => {
+            const source = studioLink(project.source);
+            const external = /^https?:\/\//i.test(source ?? '');
+            return (
+              <a
+                className="source-link"
+                href={source}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noreferrer' : undefined}
+              >
+                {source?.startsWith('/') ? 'Studio report' : 'Founder portfolio'}{' '}
+                <ArrowUpRight size={14} aria-hidden />
+              </a>
+            );
+          })()}
       </div>
       <button
         className="action primary-submit"
@@ -192,7 +212,7 @@ export function Refunds() {
         <a className="action" href={`mailto:${studio.email}?subject=Deposit%20cancellation`}>
           Email support <ArrowUpRight size={18} aria-hidden />
         </a>
-        <a className="text-link" href="https://sscodehub.in/privacy.html" target="_blank" rel="noreferrer">
+        <a className="text-link" href="/privacy">
           Privacy policy <ArrowUpRight size={16} aria-hidden />
         </a>
       </div>

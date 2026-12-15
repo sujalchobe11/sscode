@@ -74,7 +74,7 @@ export function Studio() {
               ))}
             </div>
             <figure className="founder-quote">
-              <blockquote cite="https://sscodehub.in/about.html">
+              <blockquote cite="/about">
                 &ldquo;We saw clients paying heavy fees for slow, template-based websites that dragged down
                 conversion rates. <span>We founded SS Code Hub on a simple idea: raw performance.</span>
                 &rdquo;

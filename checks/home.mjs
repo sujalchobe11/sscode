@@ -5,12 +5,22 @@ import { createRequire } from 'node:module';
 const require = createRequire(new URL('../sscode/package.json', import.meta.url));
 const { chromium } = require('playwright');
 const base = process.env.APP_URL || 'http://127.0.0.1:3000';
+const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://sscode.pages.dev').replace(/\/+$/, '');
 
 const response = await fetch(base + '/');
 assert.equal(response.status, 200);
 const html = await response.text();
-assert.match(html, /<title>SS Code Hub \| Web, Flutter &amp; AI Engineering Studio<\/title>/);
-assert.match(html, /rel="canonical" href="https:\/\/sscodehub\.in\/?"/);
+assert.match(
+  html,
+  /<title>SS Code Hub \| Custom Web, Flutter &amp; AI Engineering Studio — Chhatrapati Sambhajinagar<\/title>/,
+);
+// Next.js normalises the root URL, so the canonical may be emitted with or without the trailing slash.
+const root = new RegExp(`${site.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/?`);
+const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
+assert.ok(canonical && root.test(canonical) && canonical.replace(/\/$/, '') === site, 'Homepage canonical should use the canonical site origin');
+const ogUrl = html.match(/property="og:url" content="([^"]+)"/)?.[1];
+assert.ok(ogUrl && ogUrl.replace(/\/$/, '') === site, 'Homepage og:url should use the canonical site origin');
+assert.doesNotMatch(html, /https:\/\/sscodehub\.in/, 'Homepage must not point at the legacy sscodehub.in host');
 assert.match(html, /application\/ld\+json/);
 for (const type of [
   'Organization',

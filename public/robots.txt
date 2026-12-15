@@ -1,6 +1,0 @@
-# Public site pages are crawlable by default. Keep search crawlers able to
-# fetch page-level noindex directives (for example, the private access routes).
-User-agent: *
-Allow: /
-
-Sitemap: https://sscodehub.in/sitemap.xml

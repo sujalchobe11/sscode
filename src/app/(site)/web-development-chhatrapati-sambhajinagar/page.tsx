@@ -1,5 +1,5 @@
 import { MapPin, Phone } from 'lucide-react';
-import { local, meta } from '@/lib/directory';
+import { local, meta, origin } from '@/lib/directory';
 import { phone, tel } from '@/lib/studio';
 import { More, Pic, Start, WorkPic } from '@/ui/common';
 import { IndiaTime } from '@/ui/tools';
@@ -10,7 +10,7 @@ const place = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: 'SS Code Hub',
-  url: 'https://sscodehub.in/',
+  url: `${origin}${local}`,
   telephone: '+917507156183',
   address: {
     '@type': 'PostalAddress',
