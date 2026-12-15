@@ -46,6 +46,8 @@ Brave does not use this site's sitemap as an account submission workflow. Keep p
 
 DuckDuckGo operates DuckDuckBot and says many traditional web links and images in its results come from Bing. There is no equivalent public Search Console sitemap report to manage in this project. Keep the site and sitemap available, avoid accidental blocks of DuckDuckBot, and use Bing Webmaster Tools as the practical webmaster workflow. Check DuckDuckGo search results directly; a Bing submission does not guarantee a DuckDuckGo result.
 
+For audiences in China, Baidu has a separate, predominantly Chinese-language [Search Resource Platform](https://ziyuan.baidu.com/). Add and verify the canonical domain there, then use the sitemap or URL-submission options available to that verified site. Availability and account requirements are controlled by Baidu; setup is optional for a primarily India-focused site.
+
 Other engines and crawlers can discover the XML sitemap from the `Sitemap:` line in `robots.txt` or by following site links. There is no universal “submit to every engine” console. Do not give credentials or verification codes to third-party submission services.
 
 ## 6. Before troubleshooting an unindexed URL
