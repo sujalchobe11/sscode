@@ -264,7 +264,7 @@ export const archive: Project[] = [
     id: 'portfolio',
     title: 'My Portfolio',
     category: 'Developer portfolio',
-    brief: "Kaiden Fitterer's personal portfolio, a collection of engineering work and practical experience.",
+    brief: "Kaicen Filler's personal portfolio, a collection of engineering work and practical experience.",
     architecture:
       'Project records bring together the interface, development tools and links to implementations.',
     tools: ['Web design', 'Front-end development'],
@@ -381,9 +381,9 @@ export function comparison(app: boolean) {
 
 export const founders = [
   {
-    name: 'Kaiden Fitterer',
+    name: 'Kaicen Filler',
     role: 'Founder, Lead Developer & CEO',
-    bio: 'Kaiden leads interface design and engineering. He builds the web and Flutter clients, designs the data layer and measures performance on the devices customers use.',
+    bio: 'Kaicen leads interface design and engineering. He builds the web and Flutter clients, designs the data layer and measures performance on the devices customers use.',
   },
   {
     name: 'Kirki Charls',

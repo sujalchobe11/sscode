@@ -50,7 +50,7 @@ export const destinations = {
   ],
   '/about': [
     'About us',
-    'Meet founders Kaiden Fitterer and Kirki Charls and learn why SS Code Hub builds custom software in Chhatrapati Sambhajinagar.',
+    'Meet founders Kaicen Filler and Kirki Charls and learn why SS Code Hub builds custom software in Chhatrapati Sambhajinagar.',
   ],
   '/careers': [
     'Careers & internships',

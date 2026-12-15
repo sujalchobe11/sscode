@@ -23,7 +23,7 @@ export default function Contact() {
             <Dot />
           </h1>
           <p className="deck">
-            Bring an idea, a sketch or a stubborn problem. Kaiden and Kirki will help you work out the
+            Bring an idea, a sketch or a stubborn problem. Kaicen and Kirki will help you work out the
             scope.
           </p>
           <div className="contact-lines">

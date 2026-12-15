@@ -75,8 +75,8 @@ export default function Local() {
         </div>
         <div>
           <p className="lede">
-            Our studio is based in Chhatrapati Sambhajinagar, formerly Aurangabad. You work with Kaiden
-            Fitterer and Kirki Charls from the first call.
+            Our studio is based in Chhatrapati Sambhajinagar, formerly Aurangabad. You work with Kaicen
+            Filler and Kirki Charls from the first call.
           </p>
           <div className="prose">
             <p>
