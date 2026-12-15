@@ -1,19 +1,16 @@
+import { Suspense } from 'react';
 import { meta } from '@/lib/directory';
 import Checkout from './checkout';
+import CheckoutQuery from './checkout-query';
 import './checkout.css';
 
 export const metadata = meta('/pay', 'Project checkout — pay by UPI');
-export default async function PaymentPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ tier?: string; track?: string }>;
-}) {
-  const { tier, track } = await searchParams;
-  const plan =
-    typeof tier === 'string' && /^[0-2]$/.test(tier) ? Number(tier) + (track === 'app' ? 3 : 0) : undefined;
+export default function PaymentPage() {
   return (
     <div className="checkout-hall">
-      <Checkout initial={plan} />
+      <Suspense fallback={<Checkout />}>
+        <CheckoutQuery />
+      </Suspense>
     </div>
   );
 }

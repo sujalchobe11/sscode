@@ -1,19 +1,16 @@
+import { Suspense } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { meta } from '@/lib/directory';
 import { phone, tel, studio } from '@/lib/studio';
 import { Dot, Mark } from '@/ui/common';
 import { IndiaTime, CopyText } from '@/ui/tools';
 import Composer from '@/ui/composer';
+import ContactComposer from './composer-query';
 import '@/ui/composer.css';
 import './contact.css';
 
 export const metadata = meta('/contact', 'Talk to the founders');
-export default async function Contact({
-  searchParams,
-}: {
-  searchParams: Promise<{ service?: string | string[] }>;
-}) {
-  const { service } = await searchParams;
+export default function Contact() {
   return (
     <section className="contact-desk">
       <div className="wrap">
@@ -51,7 +48,9 @@ export default async function Contact({
           </div>
         </div>
         <div className="brief-paper">
-          <Composer subject={typeof service === 'string' ? service.slice(0, 80) : undefined} />
+          <Suspense fallback={<Composer />}>
+            <ContactComposer />
+          </Suspense>
         </div>
       </div>
     </section>

@@ -1,13 +1,14 @@
 import { ArrowUpRight, LockKeyhole } from 'lucide-react';
 import { meta } from '@/lib/directory';
-import { portal } from '@/lib/portal';
+import { portalUrl } from '@/lib/portal';
 import { studio, mail } from '@/lib/studio';
-import { Action, More } from '@/ui/common';
+import { More } from '@/ui/common';
+import { AdminPortalStatus } from '@/ui/portal-action';
 import './access.css';
 
 export const metadata = meta('/admin');
-export default async function Admin() {
-  const destination = await portal('admin');
+export default function Admin() {
+  const destination = portalUrl('admin');
   const support = mail(
     studio.email,
     'Administrator access request',
@@ -23,17 +24,7 @@ export default async function Admin() {
           <LockKeyhole size={39} />
         </div>
         <h1>Admin portal</h1>
-        <p>
-          For authorised studio staff only.{' '}
-          {destination
-            ? `Continue to ${new URL(destination).hostname} to sign in. No credentials are collected here.`
-            : 'Use the private sign-in link issued to you by the studio or request access below.'}
-        </p>
-        {destination && (
-          <Action kind="paper" href={destination} external>
-            Open staff portal
-          </Action>
-        )}
+        <AdminPortalStatus candidate={destination} />
         <a className="text-link" href={support}>
           Request access help <ArrowUpRight size={17} />
         </a>

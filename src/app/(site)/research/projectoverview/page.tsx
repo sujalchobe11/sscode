@@ -56,8 +56,9 @@ export default function Manual() {
               stable ID, a title and a link back to its source.
             </li>
             <li>
-              <strong>Normalisation.</strong> PostgreSQL’s English text search parser reduces inflected words
-              to common terms. Repeated terms receive a single coordinate.
+              <strong>Normalisation.</strong> An English lexeme normaliser on the edge endpoint reduces
+              common inflected words to shared terms and filters stop words. Repeated terms receive a single
+              coordinate.
             </li>
             <li>
               <strong>Matching.</strong> For each passage with an overlap, divide the number of shared terms
