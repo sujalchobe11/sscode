@@ -1,0 +1,396 @@
+.grade-hero {
+  background: #e6efe9;
+  color: #16302a;
+  padding: clamp(49px, 5.8vw, 94px) 0 60px;
+}
+.grade-hero .wrap,
+.grade-method {
+  max-width: 1160px;
+}
+.grade-head,
+.grade-note {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.grade-head .mono {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.grade-head h1 {
+  font-size: clamp(44px, 5.6vw, 86px);
+  margin: 22px 0 14px;
+}
+.grade-head p {
+  font-size: 17px;
+  color: #4c5f57;
+}
+.grade-head .text-link {
+  flex: none;
+}
+.grade-desk {
+  display: grid;
+  grid-template-columns: 1.46fr 1fr;
+  background: #fff;
+  border-radius: 9px;
+  box-shadow: 0 14px 55px -24px #18291a30;
+  border: 1px solid #c5d6ce;
+  margin: 40px 0 20px;
+  align-items: start;
+  --line: #d8e0db;
+  --ink: #153d34;
+}
+.grade-controls,
+.grade-aside {
+  padding: clamp(24px, 3vw, 44px);
+  min-width: 0;
+}
+.grade-mode {
+  margin-bottom: 24px;
+  gap: 10px;
+}
+.grade-desk .switch {
+  background: #edf0ed;
+}
+.grade-desk .switch button {
+  min-height: 37px;
+  padding-block: 9px;
+}
+.grade-desk .switch button[aria-pressed='true'] {
+  background: #153d34;
+  color: white;
+}
+.grade-mode > .text-link {
+  font-size: 13px;
+}
+.grade-desk select,
+.grade-desk input {
+  border: 1px solid #cdd7d1;
+  background: #fff;
+  border-radius: 4px;
+  padding: 9px;
+  font-size: 15px;
+  min-height: 44px;
+  min-width: 0;
+  width: 100%;
+}
+.course-count {
+  font-size: 14px;
+  font-weight: 550;
+}
+.course-count .row {
+  gap: 12px;
+}
+.course-count .row button {
+  border: 1px solid var(--line);
+  height: 37px;
+  width: 37px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.course-count .row button:enabled:hover {
+  background: #e6efe9;
+}
+.course-count .mono {
+  font-size: 10px;
+}
+.load-example {
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.grade-row {
+  display: grid;
+  grid-template-columns: 0.7fr 1.15fr 1.5fr 0.55fr;
+  align-items: center;
+  gap: 6%;
+  min-height: 59px;
+  border-bottom: 1px solid var(--line);
+}
+.grade-row.cgpa {
+  grid-template-columns: 0.6fr 1fr 1.1fr 1fr;
+  gap: 4%;
+}
+.grade-row:not(.grade-label) > span {
+  font: 500 14px var(--code);
+}
+.grade-row > span:last-child {
+  text-align: right;
+}
+.grade-label {
+  margin-top: 12px;
+  color: #566961;
+  min-height: 40px;
+}
+.grade-aside {
+  position: sticky;
+  top: var(--bar);
+  padding-left: 0;
+}
+.grade-screen {
+  background: #163e34;
+  color: #e6f5ec;
+  border-radius: 6px;
+  padding: clamp(23px, 2.5vw, 41px);
+  font-family: var(--code);
+}
+.grade-screen .mono {
+  color: #bbd4c9;
+}
+.grade-value {
+  display: flex;
+  gap: 15px;
+  align-items: baseline;
+  margin: 25px 0 30px;
+}
+.grade-value output {
+  font-size: clamp(57px, 6vw, 99px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.095em;
+  color: #b1f4c1;
+}
+.grade-value small {
+  font-size: 13px;
+}
+.grade-screen dl {
+  border-top: 1px dashed #638479;
+  padding-top: 17px;
+}
+.grade-screen dl div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  padding: 4px 0;
+}
+.send-grade {
+  display: grid;
+  gap: 11px;
+  font-size: 14px;
+  font-weight: 540;
+  margin-top: 23px;
+}
+.grade-aside > .btn {
+  margin-top: 20px;
+  width: 100%;
+}
+.grade-help {
+  color: #93411c;
+  font-size: 14px;
+  margin-top: 20px;
+}
+.grade-year {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.grade-year select {
+  width: auto;
+}
+.grade-class {
+  color: #b1f4c1;
+  font-size: 14px;
+  margin-top: 17px;
+}
+.semester-notice {
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 18px;
+}
+.grade-note {
+  color: #4b6058;
+  font-size: 13px;
+}
+.grade-note a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  flex: none;
+}
+.grade-method {
+  display: grid;
+  grid-template-columns: 0.87fr 1.2fr;
+  gap: 9%;
+}
+.grade-method h2 {
+  margin-bottom: 36px;
+}
+.grade-method code {
+  display: block;
+  font: 500 clamp(12px, 1vw, 15px) var(--code);
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.calc-case {
+  background: white;
+}
+.calc-case h2 {
+  font-size: clamp(36px, 3.5vw, 61px);
+}
+.calc-case .text-link {
+  margin-top: 20px;
+}
+@media (max-width: 950px) {
+  .grade-row {
+    gap: 12px;
+  }
+  .grade-aside {
+    padding-inline: 8px 20px;
+  }
+  .grade-controls {
+    padding-inline: 20px;
+  }
+  .grade-head {
+    align-items: start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .grade-desk {
+    margin-top: 22px;
+  }
+  .grade-method {
+    gap: 5%;
+  }
+}
+@media (max-width: 800px) {
+  .grade-desk {
+    grid-template-columns: 1fr;
+  }
+  .grade-aside {
+    position: static;
+    padding: 0 20px 20px;
+  }
+  .grade-screen {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: center;
+  }
+  .grade-screen > .mono {
+    grid-column: 1/-1;
+  }
+  .grade-value {
+    margin-block: 4px;
+  }
+  .grade-screen dl {
+    padding: 0;
+    border: none;
+  }
+  .grade-head p {
+    font-size: 16px;
+  }
+  .grade-method {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+}
+@media (max-width: 580px) {
+  .grade-hero {
+    padding-bottom: 38px;
+  }
+  .grade-head h1 {
+    font-size: 11.4vw;
+  }
+  .grade-desk {
+    margin-inline: -6px;
+  }
+  .grade-note {
+    flex-direction: column;
+    align-items: start;
+    gap: 9px;
+  }
+  .grade-aside {
+    padding: 0 13px 14px;
+  }
+  .grade-controls {
+    padding: 16px 13px;
+  }
+  .grade-row,
+  .grade-row.cgpa {
+    gap: 8px;
+    grid-template-columns: 0.65fr 1.1fr 1.17fr 0.58fr;
+  }
+  .grade-row.cgpa {
+    grid-template-columns: 0.43fr 0.88fr 1fr 0.85fr;
+  }
+  .grade-label {
+    font-size: 9px;
+  }
+  .grade-row:not(.grade-label) > span {
+    font-size: 12px;
+  }
+  .grade-desk select,
+  .grade-desk input {
+    font-size: 16px;
+    padding-inline: 4px;
+  }
+  .grade-desk .switch button {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+  .grade-mode > .text-link {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .course-count {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .course-count .row {
+    gap: 8px;
+  }
+  .course-count .mono {
+    font-size: 9px;
+  }
+  .grade-screen {
+    display: block;
+    padding: 21px;
+  }
+  .grade-value {
+    margin: 18px 0;
+  }
+  .grade-screen dl {
+    padding-top: 12px;
+    border-top: 1px dashed #638479;
+  }
+  .grade-screen dl div {
+    padding: 2px 0;
+  }
+  .course-count button {
+    font-size: 12px;
+  }
+  .grade-help {
+    margin-block: 12px;
+  }
+  .grade-year {
+    gap: 6px;
+  }
+}
+@media (max-width: 370px) {
+  .grade-desk .switch button {
+    padding-inline: 7px;
+  }
+  .grade-mode > .text-link svg {
+    display: none;
+  }
+  .course-count .row {
+    gap: 5px;
+  }
+  .course-count .mono {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+  .grade-desk .switch button {
+    font-size: 11px;
+  }
+  .grade-mode > .text-link {
+    font-size: 11px;
+  }
+  .grade-row select {
+    font-size: 14px;
+  }
+}

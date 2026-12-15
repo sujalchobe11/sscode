@@ -1,0 +1,173 @@
+.alloc {
+  background: #ebf0f7;
+  color: #172b50;
+  --line: #bdc9dc;
+  --ink: #162c52;
+}
+.alloc > .wrap {
+  padding-block: clamp(50px, 5vw, 80px) var(--space);
+  max-width: 1120px;
+}
+.alloc-title {
+  text-align: center;
+}
+.alloc-title > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.alloc-title h1 {
+  font-size: clamp(54px, 6vw, 98px);
+  margin: 18px 0;
+}
+.alloc-title p {
+  font-size: 18px;
+  max-width: 48ch;
+  margin: auto;
+  color: #425578;
+}
+.alloc-switch {
+  display: flex;
+  justify-content: center;
+  margin: 33px 0 56px;
+}
+.alloc-switch .switch {
+  background: #d6dfec;
+}
+.alloc-switch .switch button {
+  color: #34496d;
+}
+.alloc-board {
+  display: grid;
+  grid-template-columns: 0.88fr 1fr;
+  align-items: center;
+  gap: 10%;
+  animation: appear 0.3s;
+}
+.alloc-graphic {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+}
+.alloc-graphic > div {
+  width: 73%;
+  aspect-ratio: 1;
+  background: #ebf0f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  border-radius: 50%;
+  gap: 10px;
+}
+.alloc-graphic strong {
+  font: 550 clamp(56px, 6vw, 103px) / 1 var(--head);
+  letter-spacing: -0.07em;
+}
+.alloc-graphic p {
+  max-width: 19ch;
+  line-height: 1.32;
+}
+.alloc-table .mono {
+  padding-bottom: 16px;
+  color: #4a5c7d;
+}
+.alloc-table button {
+  width: 100%;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  padding: 17px 8px;
+  min-height: 61px;
+  border-top: 1px solid var(--line);
+  line-height: 1.4;
+}
+.alloc-table button span {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.alloc-table button b {
+  margin-left: auto;
+  font: 500 15px var(--code);
+}
+.alloc-table button[aria-pressed='true'],
+.alloc-table button:hover {
+  background: #ffffffa1;
+}
+.alloc-table .total-button {
+  font-weight: 600;
+}
+.alloc-out {
+  margin-top: 80px;
+  border-top: 1px solid var(--line);
+  padding-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.alloc-out .btn {
+  margin-right: auto;
+}
+@media (max-width: 800px) {
+  .alloc-board {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+  .alloc-graphic {
+    width: min(80%, 350px);
+    margin: auto;
+  }
+  .alloc-switch {
+    margin-bottom: 36px;
+  }
+  .alloc-out {
+    flex-wrap: wrap;
+    gap: 20px 27px;
+  }
+  .alloc-graphic p {
+    font-size: 14px;
+  }
+  .alloc-out {
+    margin-top: 40px;
+  }
+  .alloc-graphic strong {
+    font-size: 56px;
+  }
+  .alloc-table button {
+    gap: 10px;
+    font-size: 15px;
+  }
+  .alloc-table button b {
+    font-size: 13px;
+  }
+  .alloc-title p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 450px) {
+  .alloc-title h1 {
+    font-size: 11.8vw;
+  }
+  .alloc-out .btn {
+    width: 100%;
+  }
+  .alloc-out {
+    justify-content: space-between;
+  }
+  .alloc-graphic > div {
+    gap: 6px;
+  }
+  .alloc-graphic strong {
+    font-size: 47px;
+  }
+  .alloc-graphic p {
+    font-size: 12px;
+    max-width: 17ch;
+  }
+}

@@ -1,0 +1,132 @@
+.intelligence {
+  overflow: hidden;
+  position: relative;
+  background: radial-gradient(ellipse at 50% 20%, #faf9ff 0, #eeebff 64%, #ddd7fc);
+  color: #201834;
+  text-align: center;
+}
+.ai-copy {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(71px, 7vw, 120px);
+}
+.ai-copy > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #4f3894;
+}
+.ai-copy h1 {
+  font-size: clamp(74px, 9.25vw, 150px);
+  letter-spacing: -0.047em;
+  margin: 26px auto;
+}
+.ai-copy p {
+  font-size: clamp(18px, 1.52vw, 23px);
+  max-width: 50ch;
+  margin: auto;
+  line-height: 1.45;
+  color: #554d66;
+}
+.ai-copy .actions {
+  justify-content: center;
+}
+.ai-copy .btn {
+  background: #201834;
+}
+.ai-copy .btn:hover {
+  background: #452d83;
+}
+.ai-wave {
+  width: 100%;
+  height: clamp(290px, 25vw, 465px);
+  margin-top: -8px;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 17%, #000 80%, transparent 100%);
+}
+.ai-route {
+  display: grid;
+  grid-template-columns: 1.2fr 1.4fr 1fr;
+  gap: 5%;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 43px 0;
+}
+.ai-route:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.ai-route > div {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.ai-route > div svg {
+  color: #6d51b1;
+}
+.ai-route p {
+  font-size: 17px;
+  color: var(--mute);
+}
+.ai-route > a {
+  justify-self: end;
+}
+.ai-integrate {
+  background: #efecfc;
+  --line: #ccc7db;
+  color: #231b35;
+  --mute: #514864;
+}
+.ai-integrate .btn {
+  margin-top: 32px;
+  background: #231b35;
+}
+@media (max-width: 900px) {
+  .ai-route {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .ai-route p {
+    grid-row: span 2;
+  }
+  .ai-route > a {
+    justify-self: start;
+  }
+  .ai-wave {
+    height: 230px;
+  }
+}
+@media (max-width: 620px) {
+  .ai-copy {
+    padding-top: 63px;
+  }
+  .ai-copy h1 {
+    font-size: 11.8vw;
+    word-spacing: 0;
+  }
+  .ai-copy p {
+    font-size: 17px;
+  }
+  .ai-copy .actions {
+    gap: 12px 18px;
+  }
+  .ai-copy .btn {
+    gap: 13px;
+  }
+  .ai-wave {
+    height: 220px;
+    margin-top: 26px;
+  }
+  .ai-route {
+    display: block;
+    padding: 29px 0;
+  }
+  .ai-route p {
+    margin: 15px 0 8px;
+    font-size: 16px;
+  }
+  .ai-route > div {
+    gap: 13px;
+  }
+  .ai-route h3 {
+    font-size: 25px;
+  }
+}

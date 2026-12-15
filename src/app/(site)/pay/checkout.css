@@ -1,0 +1,383 @@
+.checkout-hall {
+  background: #ecece7;
+  padding-block: clamp(56px, 6.5vw, 116px) var(--space);
+}
+.payment-sheet,
+.ack-wrap {
+  display: grid;
+  grid-template-columns: 0.86fr 1.15fr;
+  gap: 8%;
+  align-items: start;
+  max-width: 1200px;
+}
+.transfer-amount {
+  padding-top: 10px;
+}
+.transfer-amount > .mono,
+.payment-slip [role='timer'] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.transfer-amount h1 {
+  font-size: clamp(52px, 5.9vw, 88px);
+  margin: 28px 0 18px;
+}
+.transfer-amount > p {
+  font-size: 17px;
+  max-width: 43ch;
+}
+.transfer-amount .switch {
+  background: #deded7;
+  margin: 34px 0 25px;
+  width: 100%;
+}
+.transfer-amount .switch button {
+  flex: 1;
+  padding-inline: 10px;
+}
+.transfer-amount .field + .field {
+  margin-top: 18px;
+}
+.sum-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-top: 11px;
+}
+.sum-presets button {
+  min-height: 43px;
+  font-size: 14px;
+  font-weight: 520;
+  border: 1px solid #c6c7bd;
+  border-radius: 4px;
+}
+.sum-presets button[aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.due {
+  display: flex;
+  flex-direction: column;
+  margin-top: 32px;
+  border-top: 1px solid #c6c7bd;
+  padding: 24px 0;
+  gap: 5px;
+}
+.due span {
+  color: var(--mute);
+  font-size: 14px;
+}
+.due output {
+  font: 550 clamp(36px, 3.65vw, 60px) / 1.2 var(--head);
+  letter-spacing: -0.055em;
+}
+.transfer-amount .fold {
+  border-color: #c6c7bd;
+  border-bottom: 1px solid #c6c7bd;
+}
+.transfer-amount .fold summary {
+  font-size: 18px;
+  padding-block: 16px;
+}
+.transfer-amount .text-link {
+  margin-top: 16px;
+}
+.payment-slip,
+.transfer-receipt {
+  padding: clamp(28px, 3vw, 49px);
+  border-radius: 6px;
+  background: white;
+  box-shadow:
+    0 4px 6px #17181806,
+    0 20px 46px -26px #25251e2b;
+  min-width: 0;
+}
+.payment-slip h2 {
+  font-size: clamp(26px, 2.25vw, 36px);
+  letter-spacing: -0.04em;
+}
+.payment-slip [role='timer'] {
+  border-radius: 3px;
+  padding: 7px 9px;
+  background: #f0f0ec;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.upi-order {
+  font: 400 11px var(--code);
+  margin: 12px 0 18px;
+  color: var(--mute);
+}
+.payment-target {
+  display: grid;
+  grid-template-columns: 43% minmax(0, 1fr);
+  align-items: center;
+  gap: 5%;
+  padding: 24px 0 30px;
+  margin-bottom: 26px;
+  border-block: 1px dashed #c8c9c2;
+}
+.upi-qr {
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.upi-qr svg {
+  width: 100%;
+  height: auto;
+}
+.upi-id {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.upi-id button {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+.upi-apps {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.upi-apps a {
+  font-size: 13px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  padding: 5px 8px;
+  border-radius: 3px;
+  font-weight: 500;
+}
+.upi-apps a[aria-current='true'] {
+  background: var(--ink);
+  color: white;
+}
+.payment-target .tiny {
+  font-size: 12px;
+}
+.payment-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.payment-fields [role='alert'] {
+  color: #b1390c;
+  font-size: 13px;
+  font-weight: 450;
+}
+.payment-slip > .btn {
+  width: 100%;
+  margin: 22px 0 14px;
+}
+.payment-error {
+  margin: 28px 0;
+  border-block: 1px solid var(--line);
+  padding: 26px 0;
+  line-height: 1.7;
+}
+.payment-error a {
+  text-decoration: underline;
+}
+.payment-error button {
+  margin-top: 18px;
+}
+.ack-wrap {
+  grid-template-columns: 1.25fr 0.8fr;
+  align-items: center;
+}
+.transfer-receipt h1 {
+  font-size: clamp(35px, 3.9vw, 56px);
+  margin: 42px 0 17px;
+  outline: 0;
+}
+.ack-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #8c3d0d;
+  font-size: 15px;
+  margin-bottom: 23px;
+}
+.transfer-receipt dl {
+  border-top: 1px dashed #cacbc6;
+  padding: 17px 0;
+}
+.transfer-receipt dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 8px 0;
+  gap: 26px;
+  font-size: 15px;
+}
+.transfer-receipt dt {
+  color: var(--mute);
+  flex: none;
+}
+.transfer-receipt dd {
+  font: 500 14px var(--code);
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.transfer-receipt dl:last-of-type > div:last-child * {
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--ink);
+}
+.transfer-receipt p,
+.transfer-receipt > a {
+  font-size: 14px;
+  color: var(--mute);
+}
+.transfer-receipt > a {
+  text-decoration: underline;
+}
+.ack-next h2 {
+  margin: 24px 0;
+}
+.ack-next p:not(.tiny) {
+  font-size: 18px;
+  color: var(--mute);
+}
+.ack-next .btn {
+  margin: 32px 0 15px;
+}
+.ack-next .row {
+  gap: 24px;
+}
+.ack-next .tiny {
+  margin-top: 30px;
+  color: var(--mute);
+}
+@media (max-width: 1040px) {
+  .payment-sheet {
+    gap: 5%;
+    grid-template-columns: 0.86fr 1.18fr;
+  }
+  .payment-target {
+    grid-template-columns: 40% minmax(0, 1fr);
+    gap: 4%;
+  }
+  .upi-id {
+    font-size: 14px;
+  }
+  .payment-fields {
+    grid-template-columns: 1fr;
+  }
+  .transfer-amount .switch button {
+    font-size: 13px;
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 870px) {
+  .payment-sheet,
+  .ack-wrap {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    gap: 36px;
+  }
+  .transfer-amount {
+    padding: 0;
+  }
+  .transfer-amount > p {
+    max-width: none;
+  }
+  .ack-next {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 550px) {
+  .payment-target {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .upi-qr {
+    width: 205px;
+    margin: auto;
+  }
+  .payment-slip,
+  .transfer-receipt {
+    padding: 23px 18px;
+  }
+  .payment-slip h2 {
+    font-size: 23px;
+  }
+  .payment-slip .spread {
+    gap: 9px;
+  }
+  .upi-id {
+    font-size: 16px;
+  }
+  .payment-slip [role='timer'] {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .upi-apps a {
+    min-height: 42px;
+  }
+  .transfer-receipt dl > div {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .transfer-receipt dd {
+    font-size: 12px;
+  }
+  .transfer-receipt .spread > .mono {
+    font-size: 9px;
+  }
+  .transfer-receipt dl:last-of-type > div:last-child * {
+    font-size: 15px;
+  }
+  .sum-presets {
+    gap: 5px;
+  }
+  .sum-presets button {
+    font-size: 12px;
+  }
+  .transfer-amount .switch button {
+    font-size: 12px;
+  }
+  .payment-slip > .btn {
+    gap: 9px;
+    padding-inline: 10px;
+  }
+  .ack-status {
+    font-size: 14px;
+  }
+}
+@media print {
+  .checkout-hall {
+    padding: 0;
+    background: white;
+  }
+  .ack-wrap {
+    display: block;
+    width: 100%;
+  }
+  .transfer-receipt {
+    box-shadow: none;
+    padding: 10px;
+  }
+  .transfer-receipt * {
+    color: #111 !important;
+  }
+  .transfer-receipt h1 {
+    font-size: 36px;
+  }
+  .payment-sheet {
+    display: block;
+  }
+  .ack-next {
+    display: none !important;
+  }
+}

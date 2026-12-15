@@ -1,0 +1,391 @@
+@layer components {
+  .sheet-checkout {
+    --pad: clamp(22px, 3.5vw, 44px);
+    width: min(685px, 100%);
+  }
+  .checkout {
+    padding-top: 30px;
+  }
+  .pay-title,
+  .pay-sum,
+  .pay-id {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .checkout .sheet-title {
+    font-size: clamp(32px, 3.6vw, 43px);
+  }
+  .pay-title .mono {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+  }
+  .checkout .tracks {
+    margin: 23px 0;
+  }
+  .checkout .track-list {
+    width: 100%;
+    margin-bottom: 21px;
+  }
+  .amount-options > div {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) 1.42fr;
+    gap: 7px;
+    margin-top: 9px;
+  }
+  .amount-options button,
+  .amount-options input {
+    font: 480 14px/1.4 var(--font-mono);
+    letter-spacing: -0.048em;
+    text-align: center;
+    border: 1px solid var(--color-control);
+    background-color: var(--color-plain);
+    min-height: 45px;
+    border-radius: var(--radius);
+  }
+  .amount-options input {
+    margin: 0;
+    padding-inline: 6px;
+  }
+  .amount-options button:is([aria-pressed='true'], :hover) {
+    color: var(--color-plain);
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+  .pay-plan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .pay-plan label {
+    flex: 1 1 204px;
+  }
+  .pay-plan label:first-child {
+    flex-grow: 1.5;
+  }
+  .pay-sum {
+    padding: 12px 0;
+    border-top: 1px solid var(--color-line);
+  }
+  .pay-sum span {
+    font-size: 15px;
+    font-weight: 510;
+  }
+  .pay-sum output {
+    font: 565 22px/1.25 var(--font-mono);
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+  }
+  .transfer {
+    background: var(--color-plain);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 24px;
+    padding: 10px 24px 10px 5px;
+  }
+  .qr {
+    background: var(--color-plain);
+    padding: 19px;
+  }
+  .qr svg {
+    width: 168px;
+    height: 168px;
+    shape-rendering: crispEdges;
+  }
+  .pay-id strong {
+    font: 530 16px/1.4 var(--font-mono);
+    letter-spacing: -0.046em;
+  }
+  .pay-id .copy-button {
+    color: var(--color-burnt);
+  }
+  .pay-apps {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 7px;
+    margin: 12px 0;
+  }
+  .pay-apps a {
+    display: inline-flex;
+    grid-column: span 2;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 520;
+    min-height: 34px;
+    border: 1px solid var(--color-rule);
+    padding-inline: 8px;
+    transition: background 0.2s;
+  }
+  .pay-apps a:nth-last-child(-n + 2) {
+    grid-column: span 3;
+  }
+  .pay-apps a:hover,
+  .pay-apps [aria-current] {
+    background: var(--color-ink);
+    color: var(--color-plain);
+    border-color: var(--color-ink);
+  }
+  .payment-options p,
+  .pay-empty {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--color-muted);
+    text-wrap: pretty;
+  }
+  .pay-empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 228px;
+    text-align: center;
+    padding: 20px;
+    background: var(--color-plain);
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+  }
+  .transfer-info {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .phone-field {
+    display: block;
+    position: relative;
+  }
+  .phone-field > span {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-right: 1px solid var(--color-line);
+    padding-right: 10px;
+    color: var(--color-sub);
+  }
+  .phone-field .field {
+    padding-left: 62px;
+  }
+  .policy {
+    margin-top: 22px;
+    border-block: 1px solid var(--color-line);
+  }
+  .policy button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 14px;
+    width: 100%;
+    font: 500 14px/1.45 var(--font-sans);
+    letter-spacing: -0.01em;
+  }
+  .policy button svg {
+    transition: transform 0.3s var(--ease);
+  }
+  .policy button[data-state='open'] svg {
+    transform: rotate(180deg);
+  }
+  .policy p {
+    font-size: 14px;
+    padding-bottom: 16px;
+    color: var(--color-sub);
+    max-width: none;
+  }
+  .checkout .primary-submit {
+    margin-top: 20px;
+  }
+
+  .receipt-sheet {
+    padding: 30px;
+    background: var(--color-plain);
+    border: 1px solid var(--color-line);
+    color: var(--color-ink);
+  }
+  .receipt-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-ink);
+  }
+  .receipt-sheet h2 {
+    font-size: 32px;
+    margin: 27px 0 10px;
+  }
+  .receipt-sheet .receipt-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 26px;
+    font-size: 14px;
+    color: var(--color-ink);
+  }
+  .receipt-sheet dl {
+    margin-bottom: 24px;
+  }
+  .receipt-sheet dl > div {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--color-line);
+    padding-block: 9px;
+    font-size: 14px;
+  }
+  .receipt-sheet dt {
+    white-space: nowrap;
+    color: var(--color-sub);
+  }
+  .receipt-sheet dd {
+    text-align: right;
+    font-weight: 520;
+    overflow-wrap: anywhere;
+  }
+  .receipt-sheet .totals dd,
+  .receipt-sheet dl:first-of-type > div:first-child dd {
+    font: 500 14px/1.5 var(--font-mono);
+  }
+  .receipt-sheet .totals > div:last-child {
+    border-color: var(--color-ink);
+    padding-block: 15px;
+    align-items: center;
+  }
+  .receipt-sheet .totals > div:last-child * {
+    font-weight: 620;
+    color: var(--color-ink);
+    font-size: 18px;
+  }
+  .receipt-sheet p,
+  .receipt-sheet a {
+    font-size: 13px;
+    color: var(--color-sub);
+  }
+  .receipt-sheet a {
+    font-weight: 560;
+    color: var(--color-ink);
+    display: inline-block;
+    margin-top: 8px;
+  }
+  .receipt-wrap .sheet-actions {
+    margin-top: 17px;
+  }
+  .whatsapp-note {
+    font-size: 15px;
+    margin-top: 28px;
+  }
+  .receipt-wrap .action.primary-submit {
+    margin-top: 15px;
+  }
+  @media (max-width: 600px) {
+    .sheet-checkout {
+      --pad: 5.4vw;
+    }
+    .checkout .track-list button {
+      white-space: normal;
+      padding-block: 8px;
+    }
+    .amount-options > div {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .amount-options button {
+      font-size: clamp(11px, 3.25vw, 14px);
+    }
+    .amount-options input {
+      grid-column: 1/-1;
+      font-size: 16px;
+    }
+    .pay-sum output {
+      font-size: 18px;
+    }
+    .pay-sum span {
+      font-size: 14px;
+    }
+    .transfer {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 5px 17px 18px;
+    }
+    .payment-options {
+      width: 100%;
+    }
+    .pay-apps {
+      gap: 6px;
+    }
+    .pay-apps a {
+      font-size: 12px;
+      flex: auto;
+      padding-inline: 10px;
+      min-height: 38px;
+    }
+    .transfer-info {
+      grid-template-columns: 1fr;
+    }
+    .receipt-sheet {
+      padding: 16px;
+    }
+    .receipt-top .mono {
+      font-size: 9px;
+    }
+    .receipt-top .wordmark {
+      font-size: 15px;
+      gap: 7px;
+    }
+    .receipt-top .wordmark svg {
+      width: 35px;
+    }
+    .receipt-sheet dl > div,
+    .receipt-sheet .totals dd,
+    .receipt-sheet dl:first-of-type > div:first-child dd {
+      font-size: 12px;
+    }
+    .receipt-sheet .totals > div:last-child * {
+      font-size: 15px;
+    }
+    .receipt-sheet .receipt-status {
+      font-size: 13px;
+    }
+  }
+}
+
+@media print {
+  body:has(#receipt-sheet) {
+    background: white;
+    overflow: visible !important;
+  }
+  body:has(#receipt-sheet) :is(#root, .sheet-head, .sheet-overlay, .receipt-wrap > :not(#receipt-sheet)) {
+    display: none !important;
+  }
+  body:has(#receipt-sheet) :is(.sheet, .sheet-scroll, .receipt-wrap, #receipt-sheet) {
+    display: block;
+    position: static;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    transform: none !important;
+    animation: none;
+    padding: 0;
+    border: 0;
+  }
+  #receipt-sheet {
+    break-inside: avoid;
+  }
+  @page {
+    size: A4;
+    margin: 18mm;
+  }
+}

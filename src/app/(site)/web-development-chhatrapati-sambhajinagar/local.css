@@ -1,0 +1,172 @@
+.city-poster {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(600px, 78svh, 880px);
+  display: flex;
+  overflow: hidden;
+  background: #425769;
+  color: white;
+}
+.city-poster img,
+.city-poster:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 34%;
+  z-index: -2;
+}
+.city-poster img {
+  filter: saturate(0.54) sepia(0.16);
+}
+.city-poster:after {
+  content: '';
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #14130fb8, transparent 86%), linear-gradient(0deg, #15140fcf, transparent 74%);
+}
+.city-poster > .wrap {
+  padding: clamp(36px, 4vw, 75px) 0 clamp(58px, 6vw, 106px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 100px;
+}
+.city-location {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.city-poster h1 {
+  font-size: clamp(68px, 8.4vw, 147px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  text-wrap: unset;
+  line-height: 0.96;
+}
+.city-poster h1 span {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  display: block;
+  font-size: 0.48em;
+  letter-spacing: -0.054em;
+  margin-bottom: 15px;
+}
+.city-poster .actions {
+  margin-top: 43px;
+}
+.city-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+  color: var(--mute);
+  font-size: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.city-caption a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.local-prose,
+.local-reach {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 10%;
+}
+.local-prose h2 {
+  margin-top: 26px;
+}
+.local-prose .prose {
+  margin: 30px 0 17px;
+}
+.regional-work {
+  background: #e9e6df;
+}
+.regional-work .wrap > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4%;
+  margin-top: 52px;
+}
+.regional-work a:hover {
+  text-decoration: none;
+}
+.regional-work a:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+.regional-work img {
+  width: 100%;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 4px;
+}
+.regional-work h3 {
+  margin: 24px 0 10px;
+}
+.regional-work p,
+.local-reach p {
+  color: var(--mute);
+}
+.local-reach p {
+  font-size: 19px;
+  line-height: 1.65;
+}
+@media (max-width: 820px) {
+  .city-poster {
+    min-height: 580px;
+  }
+  .city-poster h1 {
+    font-size: 10.8vw;
+  }
+  .local-prose,
+  .local-reach {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .city-poster img {
+    object-position: 57% center;
+  }
+  .city-poster:after {
+    background: linear-gradient(#1816147a, #18161408 27%, #171511e6 100%);
+  }
+  .city-poster h1 span {
+    font-size: 0.59em;
+  }
+}
+@media (max-width: 600px) {
+  .city-poster h1 {
+    font-size: 11.4vw;
+  }
+  .city-poster .actions {
+    gap: 12px 20px;
+    margin-top: 26px;
+  }
+  .city-caption {
+    gap: 4px;
+    font-size: 11px;
+  }
+  .regional-work .wrap > div {
+    grid-template-columns: 1fr;
+    gap: 38px;
+    margin-top: 30px;
+  }
+  .regional-work h3 {
+    margin-top: 16px;
+  }
+  .local-reach p {
+    font-size: 17px;
+  }
+  .city-poster .btn {
+    padding-inline: 13px;
+    gap: 10px;
+  }
+  .city-poster .text-link {
+    font-size: 13px;
+  }
+}

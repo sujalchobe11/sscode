@@ -1,0 +1,227 @@
+.alpha-opener {
+  background: #000;
+}
+.alpha-opener > .wrap {
+  display: grid;
+  grid-template-columns: 47% 51%;
+  justify-content: space-between;
+  align-items: center;
+}
+.alpha-text {
+  padding-block: 80px;
+}
+.alpha-text > .mono {
+  color: #bebebd;
+}
+.alpha-text h1 {
+  font-size: clamp(68px, 10vw, 163px);
+  margin: 40px 0 26px;
+  letter-spacing: -0.052em;
+  font-weight: 500;
+}
+.alpha-text i {
+  font-style: normal;
+  color: var(--orange);
+}
+.alpha-text p {
+  color: #c4c4c4;
+  font-size: clamp(18px, 1.54vw, 24px);
+  max-width: 36ch;
+  line-height: 1.55;
+  letter-spacing: -0.025em;
+}
+.alpha-text .text-link {
+  margin-top: 34px;
+}
+.alpha-orb {
+  padding-block: 5%;
+  max-width: 730px;
+}
+.alpha-orb img {
+  width: 100%;
+  mask-image: radial-gradient(circle closest-side, #000 85%, transparent);
+  transition: transform 1.2s cubic-bezier(0.2, 0.6, 0.24, 1);
+}
+.alpha-orb:hover img {
+  transform: rotate(9deg);
+}
+.alpha-credit {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  border-top: 1px solid #363636;
+  padding-block: 25px;
+  color: #cacac9;
+}
+.alpha-credit span {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.alpha-credit svg {
+  color: var(--orange);
+}
+.alpha-modes,
+.alpha-build > .wrap {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 9%;
+  align-items: center;
+}
+.alpha-modes h2 {
+  margin: 20px 0 33px;
+}
+.alpha-modes .row {
+  gap: 7px;
+}
+.alpha-modes button {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 12px 16px;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.alpha-modes button[aria-pressed='true'] {
+  color: white;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.alpha-modes button:hover {
+  border-color: var(--ink);
+}
+.alpha-modes blockquote {
+  font: 520 clamp(30px, 3.2vw, 54px) / 1.13 var(--head);
+  letter-spacing: -0.042em;
+  margin-bottom: 25px;
+}
+.alpha-modes > div:last-child {
+  animation: appear 0.35s;
+  min-height: 235px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.alpha-modes p,
+.alpha-build p {
+  color: var(--mute);
+  font-size: 18px;
+  line-height: 1.65;
+}
+.alpha-build {
+  background: #e9e9e6;
+}
+.alpha-build > .wrap {
+  grid-template-columns: 1fr 1fr;
+}
+.alpha-build img {
+  border-radius: 6px;
+}
+.alpha-build h2 {
+  margin: 24px 0 32px;
+}
+.alpha-build p {
+  margin: 0 0 16px;
+}
+.alpha-papers h2 {
+  margin-bottom: 58px;
+}
+.alpha-papers a {
+  display: flex;
+  gap: 5vw;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 34px 0;
+}
+.alpha-papers a:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.alpha-papers a:hover {
+  text-decoration: none;
+  color: var(--signal);
+}
+.alpha-papers p {
+  margin-top: 7px;
+  color: var(--mute);
+}
+.alpha-papers svg {
+  width: 35px;
+  height: 35px;
+  margin-left: auto;
+}
+@media (max-width: 910px) {
+  .alpha-modes,
+  .alpha-build > .wrap {
+    gap: 5%;
+  }
+  .alpha-modes button {
+    font-size: 13px;
+    gap: 6px;
+    padding: 12px;
+  }
+  .alpha-text h1 {
+    margin-block: 22px;
+  }
+  .alpha-build p,
+  .alpha-modes p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 720px) {
+  .alpha-opener > .wrap,
+  .alpha-modes,
+  .alpha-build > .wrap {
+    grid-template-columns: 1fr;
+  }
+  .alpha-text {
+    padding: 52px 0 0;
+  }
+  .alpha-text h1 {
+    font-size: 18vw;
+  }
+  .alpha-text .text-link {
+    margin-top: 16px;
+  }
+  .alpha-orb {
+    width: 95%;
+    max-width: 435px;
+    margin: auto;
+    padding: 0 0 4%;
+  }
+  .alpha-credit {
+    gap: 13px;
+  }
+  .alpha-credit span {
+    font-size: 9px;
+  }
+  .alpha-modes,
+  .alpha-build > .wrap {
+    gap: 36px;
+  }
+  .alpha-modes > div:last-child {
+    min-height: 190px;
+  }
+  .alpha-papers h2 {
+    margin-bottom: 30px;
+  }
+  .alpha-papers .mono {
+    display: none;
+  }
+  .alpha-papers svg {
+    width: 24px;
+    height: 24px;
+  }
+  .alpha-modes .row {
+    gap: 5px;
+  }
+  .alpha-modes button {
+    padding: 11px 9px;
+  }
+  .alpha-modes button svg {
+    width: 15px;
+  }
+}

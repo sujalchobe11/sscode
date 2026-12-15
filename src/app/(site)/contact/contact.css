@@ -1,0 +1,106 @@
+.contact-desk {
+  background: #efeee8;
+  padding-block: clamp(50px, 6vw, 110px);
+  position: relative;
+  isolation: isolate;
+}
+.contact-desk:before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 63%;
+  background: repeating-linear-gradient(-45deg, #e2e0d9, #e2e0d9 1px, transparent 1px, transparent 6px);
+}
+.contact-desk > .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.17fr;
+  gap: 7%;
+  align-items: start;
+}
+.contact-side {
+  padding-top: 30px;
+}
+.contact-side h1 {
+  font-size: clamp(60px, 8.9vw, 137px);
+  margin: 31px 0 24px;
+}
+.contact-side .deck {
+  max-width: 35ch;
+}
+.contact-lines {
+  margin-block: clamp(36px, 5vw, 90px);
+  max-width: 465px;
+}
+.contact-lines > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 530 clamp(21px, 1.85vw, 30px) / 1.25 var(--head);
+  letter-spacing: -0.04em;
+  border-top: 1px solid #c5c4bc;
+  min-height: 70px;
+}
+.contact-lines > *:last-child {
+  border-bottom: 1px solid #c5c4bc;
+}
+.contact-lines a:hover {
+  text-decoration: none;
+  color: var(--signal);
+}
+.contact-post {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--mute);
+  font-size: 14px;
+}
+.contact-post svg {
+  width: 46px;
+}
+.brief-paper {
+  background: white;
+  border-radius: 4px;
+  padding: clamp(29px, 4vw, 60px);
+  box-shadow:
+    0 20px 40px -26px #2825163d,
+    0 4px 7px #13150b0a;
+  border: 1px solid #deddd7;
+}
+.brief-paper .btn {
+  min-width: 185px;
+}
+.contact-lines .icon-copy {
+  border-color: #c5c4bc;
+}
+@media (max-width: 940px) {
+  .contact-desk > .wrap {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .contact-desk:before {
+    inset: 48% 0 0;
+  }
+  .contact-side {
+    padding: 0;
+  }
+  .contact-lines {
+    margin: 30px 0 0;
+    max-width: unset;
+  }
+  .contact-side .deck {
+    max-width: 49ch;
+  }
+  .contact-lines > * {
+    min-height: 58px;
+  }
+  .contact-post {
+    display: none;
+  }
+  .contact-side h1 {
+    font-size: clamp(53px, 14vw, 94px);
+    margin: 20px 0;
+  }
+  .brief-paper {
+    padding: clamp(20px, 5vw, 44px);
+  }
+}

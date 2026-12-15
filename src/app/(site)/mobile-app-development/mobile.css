@@ -1,0 +1,235 @@
+.mobile-stage {
+  height: clamp(610px, 52vw, 900px);
+  isolation: isolate;
+  position: relative;
+  background: #cedfe9;
+  overflow: hidden;
+}
+.mobile-stage img {
+  position: absolute;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  max-width: unset;
+  transform: translateX(-50%);
+  object-fit: cover;
+  z-index: -1;
+}
+.mobile-over {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 3.7vw 4.5vw;
+  height: 100%;
+}
+.mobile-line,
+.mobile-over h1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.mobile-line a:not(.btn) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.mobile-over h1 {
+  font-size: min(10vw, 166px);
+  letter-spacing: -0.049em;
+  color: #14222e;
+  position: relative;
+  bottom: 1.35vw;
+}
+.mobile-over h1 span:last-child {
+  width: 26%;
+  text-align: center;
+}
+.mobile-line p {
+  max-width: 30ch;
+  font-size: clamp(17px, 1.34vw, 22px);
+  line-height: 1.45;
+  color: #1b2a36;
+}
+.mobile-line .btn {
+  margin-right: 4.5vw;
+  background: #14222e;
+}
+.mobile-line .btn:hover {
+  background: #293f52;
+}
+.mobile-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12%;
+  align-items: start;
+}
+.mobile-story > div {
+  position: sticky;
+  top: calc(var(--bar) + 50px);
+}
+.mobile-story h2 {
+  margin: 28px 0;
+}
+.mobile-story ol {
+  border-left: 1px solid var(--line);
+  margin-left: 17px;
+}
+.mobile-story li {
+  position: relative;
+  padding: 3px 0 52px 49px;
+}
+.mobile-story li:last-child {
+  padding-bottom: 10px;
+}
+.mobile-story ol span {
+  position: absolute;
+  top: 0;
+  left: -20px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: #cbdfea;
+  border-radius: 50%;
+}
+.mobile-story li p {
+  font-size: 17px;
+  max-width: 50ch;
+  color: var(--mute);
+  margin-top: 14px;
+  line-height: 1.65;
+}
+.store-run {
+  background: #dbe8f1;
+  color: #14222e;
+  --line: #afc6d5;
+  --mute: #445561;
+}
+.store-run > .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10%;
+}
+.store-run p {
+  margin-top: 24px;
+}
+.store-run .rules {
+  margin-top: 28px;
+  animation: appear 0.3s;
+}
+.store-run li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.store-run .switch {
+  background: #c7dbe8;
+}
+@media (min-width: 1720px) {
+  .mobile-stage img {
+    object-fit: contain;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+  }
+}
+@media (max-width: 1100px) {
+  .mobile-stage {
+    height: 60vw;
+  }
+  .mobile-line p {
+    font-size: 16px;
+    max-width: 27ch;
+  }
+  .mobile-line .btn {
+    margin-right: 0;
+  }
+  .mobile-over h1 {
+    font-size: 9vw;
+  }
+  .mobile-story,
+  .store-run > .wrap {
+    gap: 6%;
+  }
+}
+@media (max-width: 800px) {
+  .mobile-stage {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    background: #d0dfe8;
+  }
+  .mobile-over {
+    display: contents;
+  }
+  .mobile-over h1 {
+    order: 1;
+    justify-content: center;
+    gap: 0.22em;
+    font-size: 15vw;
+    bottom: auto;
+    z-index: 1;
+  }
+  .mobile-over h1 span:last-child {
+    width: auto;
+  }
+  .mobile-stage img {
+    position: relative;
+    order: 2;
+    left: auto;
+    transform: none;
+    object-fit: cover;
+    width: 100%;
+    height: clamp(355px, 75vw, 510px);
+    mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 92%, transparent);
+  }
+  .mobile-line {
+    margin: 28px var(--gutter) 22px;
+  }
+  .mobile-line:last-child {
+    order: 3;
+    margin: 8px var(--gutter) 36px;
+  }
+  .mobile-line p {
+    max-width: 40ch;
+  }
+  .mobile-story,
+  .store-run > .wrap {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .mobile-story > div {
+    position: static;
+  }
+  .mobile-story li {
+    padding-left: 34px;
+    padding-bottom: 36px;
+  }
+  .mobile-story li p {
+    font-size: 16px;
+  }
+  .mobile-story h2 {
+    margin: 17px 0;
+  }
+  .mobile-line .btn {
+    flex: none;
+  }
+}
+@media (max-width: 560px) {
+  .mobile-line:last-child {
+    flex-direction: column;
+    text-align: center;
+    gap: 18px;
+  }
+  .mobile-line p {
+    font-size: 17px;
+  }
+  .mobile-line.mono {
+    letter-spacing: 0;
+    gap: 12px;
+    font-size: 9px;
+  }
+  .mobile-story li h3 {
+    font-size: 24px;
+  }
+}

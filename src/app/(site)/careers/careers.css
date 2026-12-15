@@ -1,0 +1,258 @@
+.join-banner {
+  background: linear-gradient(105deg, #e6e9ed 15%, #d4d8dd 71%, #d1d5da);
+  overflow: hidden;
+}
+.join-banner .wrap {
+  display: grid;
+  grid-template-columns: 58% 42%;
+  align-items: center;
+  position: relative;
+}
+.join-banner img {
+  position: absolute;
+  right: -2%;
+  top: 0;
+  width: min(46%, 40vw);
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+  mask-image: linear-gradient(90deg, transparent, #000 20%, #000 83%, transparent);
+  mix-blend-mode: normal;
+}
+.join-copy {
+  padding-block: clamp(94px, 9.3vw, 160px);
+  z-index: 1;
+}
+.join-copy h1 {
+  font-size: clamp(64px, 8.65vw, 146px);
+  margin: 28px 0 23px;
+}
+.join-copy p {
+  max-width: 40ch;
+  color: #454944;
+}
+.vacancies {
+  padding: clamp(62px, 6.4vw, 112px) 0 var(--space);
+}
+.vacancies h2 {
+  font-size: clamp(38px, 4vw, 68px);
+}
+.vacancies .section-title {
+  align-items: center;
+  margin-bottom: 42px;
+}
+.vacancies sup {
+  font-size: 15px;
+  vertical-align: top;
+  display: inline-block;
+  margin: 5px 0 0 4px;
+  letter-spacing: 0;
+}
+.vacancies > details {
+  border-top: 1px solid #cdcec8;
+}
+.vacancies > details:last-of-type {
+  border-bottom: 1px solid #cdcec8;
+}
+.vacancies summary {
+  display: grid;
+  grid-template-columns: 1.85fr 0.65fr 0.8fr 46px;
+  gap: 18px;
+  align-items: center;
+  font-size: 15px;
+  color: var(--mute);
+  padding: 32px 0;
+}
+.vacancy-name {
+  font: 550 clamp(24px, 2.3vw, 38px) / 1.2 var(--head);
+  color: var(--ink);
+  letter-spacing: -0.046em;
+}
+.vacancies summary:hover .round-btn,
+.vacancies details[open] summary .round-btn {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--ink);
+}
+.vacancies details[open] summary svg {
+  transform: rotate(45deg);
+}
+.vacancies summary .round-btn,
+.vacancies summary svg {
+  transition: 0.25s;
+}
+.vacancy-profile {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 12%;
+  padding: 16px 0 55px;
+  animation: appear 0.25s;
+}
+.vacancy-profile h3 {
+  margin-bottom: 17px;
+  font-size: 22px;
+}
+.vacancy-profile li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.vacancy-profile li svg {
+  transform: translateY(3px);
+}
+.vacancy-profile li + li {
+  margin-top: 9px;
+}
+.vacancy-profile ul,
+.vacancy-profile p {
+  color: var(--mute);
+}
+.vacancies dialog {
+  background: white;
+}
+.vacancies dialog > .round-btn {
+  position: absolute;
+  right: 19px;
+  top: 21px;
+}
+.vacancies dialog h2 {
+  font-size: clamp(25px, 3vw, 38px);
+  padding-right: 45px;
+}
+.careers-life {
+  background: #e6e9ee;
+}
+.careers-life .wrap {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  gap: 12%;
+  align-items: end;
+}
+.careers-life h3 {
+  font-size: clamp(29px, 3.1vw, 47px);
+}
+.careers-life p {
+  font-size: 17px;
+  max-width: 47ch;
+  margin-top: 24px;
+  color: var(--mute);
+}
+.careers-life .btn {
+  margin-top: 28px;
+}
+@media (max-width: 930px) {
+  .join-copy {
+    padding-block: 65px;
+  }
+  .join-banner img {
+    width: 43%;
+    object-position: 50% 70%;
+  }
+  .join-copy h1 {
+    font-size: 8.8vw;
+  }
+  .vacancies summary {
+    grid-template-columns: 1.35fr 0.7fr 0.85fr 45px;
+    font-size: 14px;
+  }
+  .vacancy-profile {
+    gap: 7%;
+  }
+}
+@media (max-width: 690px) {
+  .join-banner .wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+  .join-banner img {
+    width: clamp(169px, 96px + 17.6vw, 212px);
+    height: clamp(212px, 120px + 22vw, 265px);
+    right: -16px;
+    object-position: 50% 93%;
+    mask-image:
+      linear-gradient(0deg, transparent, #000 14%),
+      linear-gradient(90deg, transparent, #000 20%, #000 85%, transparent);
+    mask-composite: intersect;
+  }
+  .join-copy {
+    padding: 37px 0 44px;
+  }
+  .join-copy h1 {
+    font-size: clamp(58px, 13.5vw, 79px);
+    max-width: 5ch;
+    line-height: 0.95;
+    margin: 25px 0 24px;
+  }
+  .join-copy .deck {
+    max-width: 38ch;
+  }
+  .join-copy .kicker {
+    font-size: 9px;
+  }
+  .vacancies .section-title {
+    gap: 22px;
+    margin-bottom: 25px;
+  }
+  .vacancies .switch {
+    width: 100%;
+  }
+  .vacancies .switch button {
+    font-size: 12px;
+    flex: auto;
+    padding: 10px 6px;
+  }
+  .vacancies summary {
+    grid-template-columns: auto 1fr 39px;
+    gap: 7px 12px;
+    font-size: 13px;
+    padding-block: 25px;
+  }
+  .vacancy-name {
+    grid-column: 1/3;
+  }
+  .vacancies summary .round-btn {
+    grid-row: 1/3;
+    grid-column: 3;
+    width: 38px;
+    height: 38px;
+  }
+  .vacancy-profile,
+  .careers-life .wrap {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .careers-life .wrap {
+    gap: 50px;
+  }
+  .vacancy-profile {
+    padding-bottom: 36px;
+  }
+  .careers-life p {
+    margin-top: 15px;
+  }
+  .vacancies dialog > .round-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (max-width: 400px) {
+  .join-banner img {
+    width: min(44vw, 165px);
+    height: min(55vw, 206px);
+    right: -20px;
+  }
+  .join-copy h1 {
+    font-size: 53px;
+  }
+  .join-copy .actions {
+    gap: 13px;
+  }
+  .join-copy .btn {
+    gap: 12px;
+    padding-inline: 12px;
+  }
+  .vacancy-name {
+    font-size: 22px;
+  }
+}

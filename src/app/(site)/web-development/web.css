@@ -1,0 +1,244 @@
+.web-hero {
+  background: white;
+}
+.web-layout {
+  display: grid;
+  grid-template-columns: 51% 46%;
+  gap: 3%;
+  align-items: center;
+  min-height: min(850px, calc(98svh - var(--bar)));
+  padding: 40px 0 60px;
+}
+.web-pitch > a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: fit-content;
+}
+.web-pitch > a:hover {
+  color: var(--signal);
+}
+.web-pitch > a span {
+  color: #989a92;
+}
+.web-pitch h1 {
+  font-size: clamp(52px, 7.25vw, 115px);
+  margin: 36px 0 27px;
+  letter-spacing: -0.047em;
+}
+.web-pitch p {
+  max-width: 42ch;
+}
+.browser-object {
+  width: 100%;
+  max-width: 615px;
+  margin-inline: auto;
+}
+.browser-plates {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.1;
+}
+.browser-plates img {
+  position: absolute;
+  inset: -5% 0 auto;
+  filter: brightness(1.064);
+  mask-image: radial-gradient(ellipse closest-side, #000 82%, transparent 100%);
+}
+.browser-plates button {
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid #c8c8c4;
+  box-shadow: 0 4px 12px #1b1b1b15;
+  transition: transform 0.2s;
+}
+.browser-plates button:after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+}
+.browser-plates button:hover {
+  transform: scale(1.12);
+}
+.browser-plates button[aria-pressed='true'] {
+  color: white;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.browser-plates button[aria-pressed='true']:after {
+  border: 1px solid #1a1a1980;
+}
+.browser-plates button:first-of-type {
+  left: 42%;
+  top: 25%;
+}
+.browser-plates button:nth-of-type(2) {
+  left: 70%;
+  top: 48%;
+}
+.browser-plates button:nth-of-type(3) {
+  left: 30%;
+  top: 69%;
+}
+.browser-object figcaption {
+  position: relative;
+  border-block: 1px solid var(--line);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 auto;
+  width: 87%;
+  padding: 12px 0 14px;
+}
+.browser-object figcaption p {
+  font-size: 14px;
+  color: var(--mute);
+  margin-top: 2px;
+}
+.web-speed > .wrap {
+  padding-block: clamp(75px, 9vw, 144px);
+  display: grid;
+  grid-template-columns: 0.95fr 1fr;
+  gap: 13%;
+  align-items: center;
+}
+.web-speed .mono {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.web-speed .mono svg {
+  color: var(--orange);
+}
+.web-speed h2 {
+  font-size: clamp(48px, 5.5vw, 92px);
+  margin: 27px 0;
+  max-width: 10ch;
+}
+.transfer-console > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+}
+.transfer-console output {
+  font: 500 16px var(--code);
+  letter-spacing: -0.05em;
+}
+.transfer-console input {
+  width: 100%;
+  height: 22px;
+  padding: 0;
+  margin: 16px 0 24px;
+  display: block;
+}
+.duration {
+  border-top: 1px solid var(--line);
+  margin: 15px 0 22px;
+  padding-top: 30px;
+}
+.duration > output {
+  font: 500 clamp(50px, 6vw, 86px) / 0.9 var(--head);
+  letter-spacing: -0.045em;
+}
+.duration small {
+  color: var(--orange);
+  font-size: 0.75em;
+}
+.transfer-console .tiny {
+  color: var(--mute);
+}
+.web-requirements {
+  display: grid;
+  grid-template-columns: 0.78fr 1fr;
+  gap: 12%;
+}
+.web-requirements p {
+  max-width: 40ch;
+  margin: 28px 0 20px;
+  font-size: 17px;
+  color: var(--mute);
+}
+@media (max-width: 970px) {
+  .web-layout {
+    min-height: auto;
+    padding: 93px 0;
+  }
+  .web-pitch .deck {
+    font-size: 17px;
+  }
+  .web-pitch .actions {
+    gap: 12px;
+  }
+  .web-pitch .btn {
+    padding-inline: 15px;
+    gap: 15px;
+  }
+  .web-pitch .text-link {
+    font-size: 14px;
+  }
+  .browser-object figcaption {
+    width: 100%;
+  }
+  .browser-object figcaption p {
+    min-height: 42px;
+  }
+  .web-speed > .wrap,
+  .web-requirements {
+    gap: 6%;
+  }
+}
+@media (max-width: 740px) {
+  .web-layout,
+  .web-requirements,
+  .web-speed > .wrap {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .web-layout {
+    padding: 42px 0 53px;
+    gap: 15px;
+  }
+  .web-pitch h1 {
+    font-size: 13.55vw;
+    margin: 27px 0 20px;
+  }
+  .browser-object {
+    max-width: 460px;
+  }
+  .browser-plates {
+    margin: auto;
+    max-width: 96%;
+  }
+  .browser-plates button {
+    width: 31px;
+    height: 31px;
+  }
+  .web-speed h2 {
+    font-size: 12vw;
+  }
+  .web-speed p.deck {
+    font-size: 17px;
+  }
+  .web-pitch .actions {
+    column-gap: 18px;
+  }
+  .browser-object figcaption p {
+    min-height: 0;
+  }
+  .web-requirements p {
+    margin-block: 18px;
+  }
+  .duration > output {
+    font-size: 13vw;
+  }
+}

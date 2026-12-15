@@ -1,35 +1,30 @@
 # SS Code Hub
 
-React, TypeScript, Vite and Tailwind CSS. `npm install` and `npm run dev` start the site. Run `npx tsc --noEmit` and `npm run build` before deployment. Publish the **entire** `dist/` directory at the site root. The single-file plugin inlines JS, CSS and type, while `work/` and `mark/` are separately cacheable images.
+## Site boundaries
 
-## Handoffs
+- `/` is a native Next.js page at `src/app/page.tsx`. It renders the original homepage experience (hero, engineering sections, services, showcase, plans, FAQ, studio, careers) from modules ported into `src/homepage/`, together with the same Header and Footer used across the rest of the site. On the homepage, the shared header and footer calls to action open the existing project brief and UPI payment panels. The homepage keeps its own imported stylesheet, loaded only on that route; the shared chrome's global styles plus homepage-only utilities live in `src/ui/home-chrome.css`. Those utilities use low-specificity scoping and the footer is wrapped separately from `<main>`, so the original page sections keep their imported layout. Scroll-reveal animations mount only after checking reduced-motion preference on the client. `src/homepage/data.ts` re-exports the studio data from `sscode/src/data.ts`, the same source used by the new pages. The upstream repository, its assets, licences, tests and lockfile remain untouched in `sscode/`; `public/index.html` is no longer used.
+- `src/app/(site)/` holds the other page routes, which keep their own layout: the shared `src/ui/header.tsx`, `src/ui/footer.tsx` and a route-group-specific load of `src/app/globals.css` and `src/ui/chrome.css`. `/explore` is the directory entry point. Header/footer project and payment links navigate to `/contact` and `/pay` everywhere except the homepage, where they open its panels.
+- `src/app/layout.tsx` only defines the document shell, metadata defaults and local font preloads. `/not-found` is self-contained. `src/app/sitemap.ts` lists the public pages, and `next.config.ts` redirects legacy `.html` routes and maps both Research URLs. The two original Research URLs linked from the Alpha case study returned 404 at review; `/research/architecture` and `/research/projectoverview` are original companion guides using the capabilities described in that case study, not copies of Alpha’s private implementation. `/api/research` is a read-only retrieval example using Drizzle and PostgreSQL over public project notes, FAQs and service copy. It needs no extra tables or model provider.
+- The homepage’s published title, description, canonical URL and JSON-LD graph are emitted by its route metadata, matching the imported site’s content.
 
-- Set `VITE_INTERN_PORTAL_URL` to the studio's private, HTTPS sign-in endpoint before building. Without it the Intern Login drawer points interns to their onboarding invitation and offers an email access request. No passwords are collected here.
-- Project briefs and role applications are composed locally. Visitors review their details and send through WhatsApp or email. Careers also links to the Google Form published by the studio. There is no application database on this site.
-- Direct UPI uses the studio VPA in `src/data.ts`. The five-minute session governs the browser checkout, not the bank. Transfer confirmation generates a **pending verification** acknowledgement using an inclusive GST rate of 18%. The studio checks payment evidence on WhatsApp. A client-side acknowledgement is not proof of settlement or a tax invoice.
-- Review availability, plan scope, rates, quoted case-study results and the refund text in `src/data.ts` before publishing. Commercial terms from the supplied brief take priority over the older public price list.
+## Running and checking the site
 
-## Browser checks
+Install the root dependencies with `npm ci`, configure `DATABASE_URL` for PostgreSQL and use `npm run dev`. To validate a production build, run `npx next typegen`, `npm exec tsc -- --noEmit`, `npm run lint` and `npm run build`.
 
-With the build in place, run `npx playwright install --with-deps chromium` once, then `node tests/smoke.mjs`. The script starts a local preview and exercises desktop, tablet and mobile layouts. It does not initiate transfers or send contact information externally.
+The browser checks run from the workspace root against a running production preview, default `http://127.0.0.1:3000` (override with `APP_URL`, no trailing slash). They use the upstream Playwright install:
 
-## Artwork
+- `npm ci --prefix sscode`, `npx playwright install --with-deps chromium` (once, from `sscode/`) if the browser is not installed.
+- `node checks/home.mjs` verifies the natively rendered homepage: metadata and JSON-LD, one shared header/footer, legacy home aliases, and that header, footer and original hero calls to action open the project brief or UPI panel. It also checks cross-page navigation.
+- `node checks/home-modules.mjs` runs the homepage’s original studio interactions at desktop, tablet and phone sizes: the monogram, 3D stack explorer, project case study, grade calculator, performance mixer, service offers, plan allocation, UPI panel and pending receipt, FAQ, delivery stages and role application. It is adapted from `sscode/tests/smoke.mjs` to use the integrated route and shared navigation.
+- `node checks/pages.mjs --axe 1440 390` (and widths such as `320 768 1024`) renders every route, including `/`, checking accessibility, overflow, image loading, links and the generated sitemap. `--capture` writes review sheets under `.review/`.
+- `node checks/interactions.mjs --axe 320 390 1440` exercises the new pages: navigation and keyboard search, brief composer and applications, showcase and FAQ, calculators, payments with expiry and pending receipts. No payment is initiated and no message is sent.
 
-`src/mark/` generates the studio monogram as four machined sections in WebGL, wired to an interactive 4-layer stack inspector (Web, Mobile, Cloud Edge, AI) with layer isolation and 3D-projected hotspot pins. `public/mark/` contains responsive WebP renders of that geometry for the LCP first frame and interactive Canvas 2D fallback. The work gallery places the studio's own screenshots on a shared laptop photograph with responsive AVIF/WebP `srcset`, inline LQIP blur-up placeholders (`src/lib/imageMeta.ts`), and idle-time `Image.decode()` prefetching (`src/lib/images.ts`) in `public/work/`.
-## Deploy to Cloudflare
+The upstream suites in `sscode/tests/` follow the untouched upstream project and its original header/footer. The host homepage checks above are the ones that apply after the shared chrome integration.
 
-This is a static Vite site; it does not need a server or a Worker script.
+## Handoffs and content
 
-### Workers (static assets)
+The homepage’s ported intern panel reads `NEXT_PUBLIC_INTERN_PORTAL_URL`; `/intern-login` uses `INTERN_PORTAL_URL` or `VITE_INTERN_PORTAL_URL`. Without a configured destination, intern access stays with the invitation workflow. Staff use `STUDIO_ADMIN_PORTAL_URL` for a replacement admin sign-in, otherwise the official admin page. No passwords are collected on these routes.
 
-Connect this repository in **Workers & Pages**, create a Worker from the repository, and use:
+Project briefs and applications are local compositions handed off to WhatsApp, email or the studio’s published Google Form. Plan prices and project details come from the upstream studio data. UPI transfers use the imported destination; receipts are pending manual verification, not proof of settlement. The feature PDFs are the original published documents. The published Premium web percentages sum to 100.01% because of displayed rounding; those figures are retained.
 
-- Build command: `npm ci && npm run build`
-- Deploy command: `npx wrangler deploy`
-- Root directory: repository root
-
-The included `wrangler.jsonc` serves the entire `dist/` directory and provides single-page application fallback. Set `VITE_INTERN_PORTAL_URL` as a build environment variable if needed. To deploy manually, run `npm ci`, `npm run build`, then `npx wrangler deploy` after authenticating with Cloudflare.
-
-### Cloudflare Pages (alternative)
-
-Create a Pages project connected to this repository, select the Vite framework preset, and use `npm run build` as the build command and `dist` as the output directory. Set any `VITE_` variables in the Pages build environment. Pages serves the generated static assets; do not use the Worker deploy command for a Pages project.
+The portrait is the studio’s published photo of Swapnil Shinde. The Bibi Ka Maqbara photo is [Sameer g, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bibi-Ka-Maqbara-front.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); cropped and toned WebP renditions keep that licence. Other new illustrations are artwork, not documentary photos of premises or people. `src/homepage/` is a port of the studio’s own modules for the homepage; upstream source and type licences remain under `sscode/` and `public/licenses/`.
