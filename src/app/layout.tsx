@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   description: 'Custom web, mobile and AI engineering from Chhatrapati Sambhajinagar, Maharashtra.',
   icons: { icon: '/symbol.svg', apple: '/apple-touch-icon.png' },
   manifest: '/site.webmanifest',
+  verification: {
+    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined,
+  },
 };
 export const viewport: Viewport = { themeColor: '#fafaf8', colorScheme: 'light' };
 

@@ -8,6 +8,7 @@ const require = createRequire(new URL('../sscode/package.json', import.meta.url)
 const { chromium } = require('playwright');
 const AxeBuilder = require('@axe-core/playwright').default;
 const base = process.env.APP_URL || 'http://127.0.0.1:3000';
+const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://sscode.pages.dev').replace(/\/+$/, '');
 const flags = process.argv.slice(2);
 const capture = flags.includes('--capture');
 const audit = flags.includes('--axe');
@@ -178,8 +179,11 @@ if (!subset.length) {
   }
   const sitemap = await (await fetch(base + '/sitemap.xml')).text();
   for (const p of routes.filter((r) => !['/pay', '/intern-login', '/admin'].includes(r))) {
-    if (!sitemap.includes('https://sscodehub.in' + p + '</loc>')) fail(`Missing sitemap: ${p}`);
+    if (!sitemap.includes(site + p + '</loc>')) fail(`Missing sitemap: ${p}`);
   }
+  const robots = await (await fetch(base + '/robots.txt')).text();
+  if (!robots.includes(`Sitemap: ${site}/sitemap.xml`)) fail('robots.txt sitemap host');
+  if (/^Disallow:\s*\/(admin|pay|intern-login)\b/m.test(robots)) fail('robots.txt blocks noindex routes');
   console.log(internal.size, 'internal URLs checked.');
 }
 if (capture) {

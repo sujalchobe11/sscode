@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen } from 'lucide-react';
+import { ArrowDown, ArrowRight, BookOpen } from 'lucide-react';
 import { meta } from '@/lib/directory';
 import { message, studio, pad } from '@/lib/studio';
 import { More, Pic } from '@/ui/common';
@@ -20,8 +20,8 @@ const chapters = [
           If you use the studio’s account-based ordering site, choose Login, then Sign Up. Enter your real
           name, email, Indian phone number and password there. Use the same account for future orders.
         </p>
-        <a className="text-link" href="https://sscodehub.in/#home" rel="noreferrer" target="_blank">
-          Open the studio’s public site <ArrowUpRight size={16} />
+        <a className="text-link" href="/">
+          Open the studio’s public site <ArrowRight size={16} />
         </a>
       </>
     ),

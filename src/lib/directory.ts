@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
-export const origin = 'https://sscodehub.in';
+export const origin =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') || 'https://sscode.pages.dev';
 export const local = '/web-development-chhatrapati-sambhajinagar';
 export const destinations = {
   '/explore': [
@@ -152,21 +153,36 @@ export function label(path: Route) {
 export function meta(path: Route, title?: string): Metadata {
   const [name, description] = destinations[path];
   const heading = title ?? name;
+  const fullUrl = `${origin}${path}`;
+  const blocked = noIndex.includes(path);
   return {
     title: heading,
     description,
-    alternates: { canonical: path },
-    robots: noIndex.includes(path) ? { index: false, follow: false } : undefined,
+    alternates: {
+      canonical: fullUrl,
+      languages: {
+        'en-IN': fullUrl,
+        'x-default': fullUrl,
+      },
+    },
+    robots: blocked
+      ? { index: false, follow: false, nocache: true }
+      : { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
     openGraph: {
       type: 'website',
       title: `${heading} | SS Code Hub`,
       description,
-      url: path,
+      url: fullUrl,
       siteName: 'SS Code Hub',
       locale: 'en_IN',
-      images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'SS Code Hub' }],
+      images: [{ url: `${origin}/og.jpg`, width: 1200, height: 630, alt: 'SS Code Hub' }],
     },
-    twitter: { card: 'summary_large_image', title: heading, description, images: ['/og.jpg'] },
+    twitter: {
+      card: 'summary_large_image',
+      title: heading,
+      description,
+      images: [`${origin}/og.jpg`],
+    },
   };
 }
 
