@@ -153,9 +153,6 @@ export default function Matrix() {
   return (
     <div className="matrix">
       <div className="matrix-bar">
-        <span className="mono">
-          <i /> Studio display
-        </span>
         <div className="matrix-switch" role="group" aria-label="Studio display mode">
           {['Wordmark', 'Clock', 'Signal'].map((text, i) => {
             const Icon = [Grid2X2, Clock3, Activity][i];
