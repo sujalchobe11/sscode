@@ -19,6 +19,7 @@ for (const alias of [
   'about',
   'careers',
   'admin',
+  'projects/obsi-ai',
   'privacy',
   'terms',
   'guide',
@@ -111,7 +112,7 @@ async function run(width) {
   await el('.index-search input').fill('zzzz');
   await check('.index-search [role=status]', /^0 pages$/i);
   await press('Clear page filter');
-  await check('.index-search [role=status]', /^28 pages$/i);
+  await check('.index-search [role=status]', /^29 pages$/i);
   await click('.drawer-links a:nth-child(3)');
   await page.waitForURL('**/explore#studio');
   await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
@@ -156,11 +157,11 @@ async function run(width) {
   await check('.compose-check pre', /Application: Content Creator/);
   await page.keyboard.press('Escape');
   await at('/showcase');
-  assert.equal(await el('main li button').count(), 12);
+  assert.equal(await el('main li button').count(), 13);
   await press('AI');
-  assert.equal(await el('main li button').count(), 3);
+  assert.equal(await el('main li button').count(), 4);
   await press('List');
-  await click('.portfolio-list li:first-child button');
+  await click('.portfolio-list li:nth-child(2) button');
   await check('#project-name', /Alpha AI/);
   await shot('project');
   await press('Next project', 'dialog[open]');
@@ -169,7 +170,7 @@ async function run(width) {
   await el('.project-view').waitFor({ state: 'hidden' });
   await at('/showcase#hotel');
   await check('#project-name', /Hotel Pro/);
-  await check('.project-controls .mono', /04 \/ 12/);
+  await check('.project-controls .mono', /05 \/ 13/);
   await press('Close project', 'dialog[open]');
   assert.equal(new URL(page.url()).hash, '');
   await at('/faq#cancel');

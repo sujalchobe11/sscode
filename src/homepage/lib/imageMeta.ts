@@ -20,6 +20,15 @@ export const workImages: Record<string, ImageMeta> = {
     "bg": "#1D1D1F",
     "lqip": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAwCdASoUAA0APvVmqk4qpaQiMAgBUB6JaQAAYcprGXgXOcrKwAAA/uwg0cJK/P1gr9vejEDw7QUAAAA="
   },
+  "obsi": {
+    "w": 1200,
+    "h": 750,
+    "sm": true,
+    "avif": true,
+    "smAvif": true,
+    "bg": "#062A3A",
+    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoUAA0APxFysFAsJqSisAgBgCIJZACdACHeucVy4G4/HAAA/u6FmtSpaYcBqysAIY03v4GKGONSuy1rYYvmHpzLxLVrCtytSvYsXlZxt4pslJdFStBtG3WqvtR6/QAA"
+  },
   "dbatu": {
     "w": 1024,
     "h": 946,

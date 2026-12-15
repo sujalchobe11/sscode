@@ -90,7 +90,7 @@ async function exercise(browser, url, width, height) {
   await page.waitForFunction(
     () => Math.abs(document.querySelector('#showcase').getBoundingClientRect().top - 65) < 6,
   )
-  await click('.project-list li:nth-child(2) button')
+  await click('.project-list li:nth-child(3) button')
   await dialog.locator('#grade-input').fill('8')
   await check('.calculator output', /72.50%/)
   await click('.calc-head button:last-child')

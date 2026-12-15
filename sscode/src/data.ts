@@ -154,6 +154,21 @@ export const work: Project[] = [
     url: 'https://vlsivortex.web.app/',
   },
   {
+    id: 'obsi',
+    title: 'ϑbsi (Obsi AI)',
+    category: 'AI workspace & agent',
+    brief:
+      'An AI assistant that finishes the task instead of describing it: live web search with citations, Python and JavaScript in a browser sandbox, and real Office, PDF and web files.',
+    architecture:
+      'A single-page workspace built with React, Vite and TypeScript. Python runs in-browser through Pyodide (NumPy, pandas, SciPy, Matplotlib) beside a JavaScript sandbox; documents are produced natively with PptxGenJS, SheetJS and docx, with FLUX images and hand-coded SVG. Responses stream across OpenRouter, Kilo and OVHcloud, and every reply prints its exact token cost.',
+    tools: ['React', 'Vite', 'TypeScript', 'Pyodide', 'PptxGenJS', 'SheetJS', 'OpenRouter', 'Two-way folder sync'],
+    impact:
+      'One chat returns a downloadable .pptx deck, .xlsx workbook, .docx file, PDF or a working HTML app, and can edit a connected project folder with one-click undo. Free with $5 of monthly usage after email verification.',
+    url: 'https://obsi-ai.vercel.app/',
+    linkText: 'Open ϑbsi live',
+    source: 'https://github.com/chobesujal24/obsi',
+  },
+  {
     id: 'dbatu',
     title: 'DBATU SGPA & CGPA Calculator',
     category: 'Student utility',

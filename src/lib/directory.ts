@@ -32,6 +32,10 @@ export const destinations = {
     'Alpha AI assistant',
     'Inside a multimodal desktop assistant built with Python and Gemini. Trace voice, vision and document inputs through to a streamed response.',
   ],
+  '/projects/obsi-ai': [
+    'ϑbsi (Obsi AI)',
+    'Inside an AI workspace built with React, Vite and Pyodide that searches with citations, runs code in a browser sandbox and generates real PowerPoint, Excel, Word and PDF files.',
+  ],
   '/research/architecture': [
     'Alpha RAG architecture',
     'An interactive system guide to multi-modal intake, embedding search, grounding and generation in a retrieval-augmented AI assistant.',
@@ -129,6 +133,7 @@ export const sections = {
     '/app-breakdown',
     '/projects/dbatu-sgpa-calculator',
     '/projects/alpha-ai',
+    '/projects/obsi-ai',
   ],
   Studio: ['/about', '/studio', '/careers', '/guide', '/faq', '/contact'],
   Services: [
@@ -191,7 +196,13 @@ export const collections: readonly (readonly [string, string, readonly Route[]])
   [
     'work',
     'Work & research',
-    ['/showcase', '/projects/dbatu-sgpa-calculator', '/projects/alpha-ai', ...sections.Research],
+    [
+      '/showcase',
+      '/projects/dbatu-sgpa-calculator',
+      '/projects/alpha-ai',
+      '/projects/obsi-ai',
+      ...sections.Research,
+    ],
   ],
   ['studio', 'Studio', ['/about', '/studio', '/careers', '/contact', '/intern-login', '/admin']],
   [
