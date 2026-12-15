@@ -64,6 +64,9 @@ export default function Footer() {
               <a href="https://www.instagram.com/sscodehub" target="_blank" rel="noreferrer">
                 Instagram <ArrowUpRight size={13} aria-hidden="true" />
               </a>
+              <a href="https://www.trustpilot.com/review/sscode.pages.dev" target="_blank" rel="noreferrer">
+                Trustpilot <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
             </div>
           </div>
           {(['Explore', 'Studio', 'Services'] as const).map((group) => (
