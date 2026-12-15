@@ -67,7 +67,7 @@ try {
   assert.equal(service.hasOfferCatalog.itemListElement[0].price, '9999')
   assert.equal(service.founder.length, 2)
   const texts = (await page.locator('main').innerText()).toLowerCase()
-  for (const phrase of ['swapnil shinde', 'rushikesh gavhane', 'flutter', 'razorpay', '99.99%', 'dbatu', 'navsacha']) {
+  for (const phrase of ['kaiden fitterer', 'kirki charls', 'flutter', 'razorpay', '99.99%', 'dbatu', 'navsacha']) {
     assert.ok(texts.includes(phrase), `page copy missing ${phrase}`)
   }
   await page.getByRole('tab', {name: /App Development/}).click()

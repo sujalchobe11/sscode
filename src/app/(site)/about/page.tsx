@@ -57,7 +57,7 @@ export default function About() {
           <div>
             <h2>Why should a customer have to wait for a whole theme to load just to find a phone number?</h2>
             <p className="deck">
-              Swapnil and Rushikesh saw businesses paying to host slow sites they couldn’t easily change. They
+              Kaiden and Kirki saw businesses paying to host slow sites they couldn’t easily change. They
               started SS Code Hub to write the parts a product actually needs, measure how it performs and
               hand the code to its owner.
             </p>
@@ -77,10 +77,10 @@ export default function About() {
           {founders.map((founder, i) => (
             <div className="founder" key={founder.name}>
               {i === 0 ? (
-                <Pic id="founder" alt="Swapnil Shinde" />
+                <Pic id="founder" alt="Kaiden Fitterer" />
               ) : (
                 <div aria-hidden="true" className="rg">
-                  RG
+                  KC
                 </div>
               )}
               <div>
@@ -89,9 +89,6 @@ export default function About() {
               </div>
               <div>
                 <p>{founder.bio}</p>
-                <More href={founder.linkedin} external>
-                  Connect on LinkedIn
-                </More>
               </div>
             </div>
           ))}

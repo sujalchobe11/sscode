@@ -8,7 +8,7 @@ const noop = () => () => {};
 const getHost = () => window.location.hostname;
 const getServerHost = () => '';
 
-function useSafeDestination(candidate: string | null): string | null {
+export function useSafeDestination(candidate: string | null): string | null {
   const host = useSyncExternalStore(noop, getHost, getServerHost);
   if (!candidate || !host) return null;
   return isSelfLoop(candidate, host) ? null : candidate;

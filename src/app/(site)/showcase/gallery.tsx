@@ -9,11 +9,12 @@ const groups: Record<string, string[]> = {
   All: [],
   Web: ['techvortex', 'navsacha', 'portfolio', 'smiley'],
   Platforms: ['hotel', 'eduportal', 'edustudy', 'vlsilab'],
-  AI: ['alpha', 'bytearena', 'resume'],
+  AI: ['obsi', 'alpha', 'bytearena', 'resume'],
   Tools: ['dbatu'],
 };
 const backgrounds = [
   '#b9c0c7',
+  '#062A3A',
   '#c9dbd8',
   '#222627',
   '#d2cbc0',
@@ -50,7 +51,7 @@ function ProjectDetails({ entry }: { entry: Project }) {
           <Action href="/projects/dbatu-sgpa-calculator">Try the calculator</Action>
         ) : entry.url ? (
           <Action href={entry.url} external>
-            Visit project
+            {entry.linkText ?? 'Visit project'}
           </Action>
         ) : null}
         <More href={`/contact?service=${encodeURIComponent('Project like ' + entry.title)}`}>

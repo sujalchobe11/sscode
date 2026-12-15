@@ -55,17 +55,17 @@ export default function Local() {
         <span>
           Photo:{' '}
           <a
-            href="https://commons.wikimedia.org/wiki/File:Bibi-Ka-Maqbara-front.JPG"
+            href="https://commons.wikimedia.org/wiki/File:Aurangabad,_Bibi_Ka_Maqbara,_mausoleo_per_la_prima_moglie_di_aurangzaeb_Dilras_Banu_Begum,_1660-69_ca.,_corpo_centrale_e_minareti_04.jpg"
             target="_blank"
             rel="noreferrer"
           >
-            Sameer g
+            Sailko
           </a>{' '}
           ·{' '}
-          <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">
-            CC BY-SA 3.0
+          <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">
+            CC BY 3.0
           </a>{' '}
-          · Cropped and toned
+          · Resized and toned
         </span>
       </div>
       <section className="wrap local-prose space">
@@ -75,8 +75,8 @@ export default function Local() {
         </div>
         <div>
           <p className="lede">
-            Our studio is based in Chhatrapati Sambhajinagar, formerly Aurangabad. You work with Swapnil
-            Shinde and Rushikesh Gavhane from the first call.
+            Our studio is based in Chhatrapati Sambhajinagar, formerly Aurangabad. You work with Kaiden
+            Fitterer and Kirki Charls from the first call.
           </p>
           <div className="prose">
             <p>

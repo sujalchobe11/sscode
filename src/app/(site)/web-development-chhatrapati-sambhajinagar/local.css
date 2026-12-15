@@ -130,7 +130,7 @@
     gap: 26px;
   }
   .city-poster img {
-    object-position: 57% center;
+    object-position: center;
   }
   .city-poster:after {
     background: linear-gradient(#1816147a, #18161408 27%, #171511e6 100%);

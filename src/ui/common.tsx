@@ -118,18 +118,24 @@ export function Pic({
   alt = '',
   className = '',
   eager = false,
+  sizes = '100vw',
 }: {
   id: string;
   alt?: string;
   className?: string;
   eager?: boolean;
+  sizes?: string;
 }) {
-  const format = id === 'city' || id === 'relay' ? 'png' : 'webp';
+  const format = id === 'relay' ? 'png' : 'webp';
+  // The city hero is served from a 2400px master; smaller viewports take the 1200px rendition.
+  const srcSet = id === 'city' ? `/art/city-1200.webp 1200w, /art/city.webp 2400w` : undefined;
   return (
     <picture style={{ display: 'contents' }}>
       <img
         className={className}
         src={`/art/${id}.${format}`}
+        srcSet={srcSet}
+        sizes={srcSet ? sizes : undefined}
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         fetchPriority={eager ? 'high' : undefined}

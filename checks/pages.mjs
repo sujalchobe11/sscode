@@ -184,6 +184,7 @@ if (!subset.length) {
   const robots = await (await fetch(base + '/robots.txt')).text();
   if (!robots.includes(`Sitemap: ${site}/sitemap.xml`)) fail('robots.txt sitemap host');
   if (/^Disallow:\s*\/(admin|pay|intern-login)\b/m.test(robots)) fail('robots.txt blocks noindex routes');
+  if (/^Host:/m.test(robots)) fail('robots.txt has non-standard Host line');
   console.log(internal.size, 'internal URLs checked.');
 }
 if (capture) {
