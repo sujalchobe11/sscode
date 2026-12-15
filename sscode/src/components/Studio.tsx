@@ -246,6 +246,9 @@ export function Footer() {
             <a href="https://www.instagram.com/sscodehub" target="_blank" rel="noreferrer">
               Instagram <ArrowUpRight size={14} aria-hidden />
             </a>
+            <a href="https://www.trustpilot.com/review/sscode.pages.dev" target="_blank" rel="noreferrer">
+              Trustpilot <ArrowUpRight size={14} aria-hidden />
+            </a>
             <Inspector />
           </div>
         </div>
