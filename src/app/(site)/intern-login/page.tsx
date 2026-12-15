@@ -1,13 +1,14 @@
-import { ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { meta } from '@/lib/directory';
 import { mail, studio } from '@/lib/studio';
-import { portal } from '@/lib/portal';
-import { Action, Kicker, More, Pic } from '@/ui/common';
+import { portalUrl } from '@/lib/portal';
+import { Kicker, More, Pic } from '@/ui/common';
+import { InternPortalStatus } from '@/ui/portal-action';
 import './intern.css';
 
 export const metadata = meta('/intern-login', 'Intern workspace access');
-export default async function Intern() {
-  const signIn = await portal('intern');
+export default function Intern() {
+  const signIn = portalUrl('intern');
   return (
     <div className="access-mail">
       <div className="wrap">
@@ -18,22 +19,7 @@ export default async function Intern() {
           <Kicker>Studio / Onboarding</Kicker>
           <h1>Intern access</h1>
           <p className="deck">Use the email address you gave the studio during onboarding.</p>
-          {signIn ? (
-            <Action href={signIn} external>
-              Open intern workspace
-            </Action>
-          ) : (
-            <div className="invite-note">
-              <Mail size={21} />
-              <div>
-                <h2>Open your invitation</h2>
-                <p>
-                  Find your SS Code Hub onboarding email and follow the private sign-in link. If it’s missing
-                  or has expired, request a new invitation from the same email account.
-                </p>
-              </div>
-            </div>
-          )}
+          <InternPortalStatus candidate={signIn} />
           <a
             className="text-link"
             href={mail(

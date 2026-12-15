@@ -1,0 +1,32 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/type/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/work/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/mark/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/art/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/licenses/*
+  Cache-Control: public, max-age=2592000
+
+/admin
+  X-Robots-Tag: noindex, nofollow
+
+/intern-login
+  X-Robots-Tag: noindex, nofollow
+
+/pay
+  X-Robots-Tag: noindex, nofollow

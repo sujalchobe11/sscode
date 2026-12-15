@@ -1,0 +1,36 @@
+# Case-insensitive Research aliases (no extra redirect)
+/Research/architecture /research/architecture 200
+/Research/projectoverview /research/projectoverview 200
+/Research/architecture.html /research/architecture 301
+/Research/projectoverview.html /research/projectoverview 301
+
+# Home aliases
+/index / 301
+/home / 301
+/home.html / 301
+
+# Legacy route aliases (static *.html files in out/ are stripped to clean URLs
+# automatically by Cloudflare Pages Pretty URLs)
+/research /research/architecture 301
+/manual /research/projectoverview 301
+/projects /showcase 301
+/work /showcase 301
+/showcase-lab /showcase 301
+/pricing /plans 301
+/team /about#team 301
+/about-us /about 301
+/user-guide /guide 301
+/questions /faq 301
+/privacy-policy /privacy 301
+/terms-and-conditions /terms 301
+/refunds /refund-policy 301
+/refund /refund-policy 301
+/checkout /pay 301
+/pay-advance /pay 301
+/intern /intern-login 301
+/intern-portal /intern-login 301
+
+# Dynamic legacy prefix aliases (must come after static rules)
+/services/:service /:service 301
+/studio/:section /:section 301
+/explore/:section /:section 301
