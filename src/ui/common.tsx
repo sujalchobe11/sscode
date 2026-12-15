@@ -124,14 +124,12 @@ export function Pic({
   className?: string;
   eager?: boolean;
 }) {
+  const format = id === 'city' || id === 'relay' ? 'png' : 'webp';
   return (
     <picture style={{ display: 'contents' }}>
-      {id !== 'founder' && (
-        <source type="image/webp" media="(max-width: 640px)" srcSet={`/art/small/${id}.webp`} />
-      )}
       <img
         className={className}
-        src={`/art/${id}.webp`}
+        src={`/art/${id}.${format}`}
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         fetchPriority={eager ? 'high' : undefined}

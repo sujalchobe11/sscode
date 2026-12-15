@@ -64,16 +64,14 @@ The Playwright browser checks live in `checks/` and run against a running previe
 - `node checks/pages.mjs --axe 1440 390` checks routes, accessibility, overflow, image loading, links and sitemap.
 - `node checks/interactions.mjs --axe 320 390 1440` exercises navigation, search, brief composer, showcase, FAQ, calculators, and UPI checkout.
 
-## Missing binary assets from the original zip
+## Images and remaining original assets
 
-The uploaded `upgrade-sscode-web-pages.zip` archive contained source and text files only. Before going live, copy the studio’s real binary assets into `public/`:
+The supplied page artwork is kept at its original resolution and encoding in `public/art/`; no generated or lossy mobile variants are used. Browsers scale those originals to fit each page. The Showcase screenshots and studio marks are also present under `public/work/` and `public/mark/`.
+
+The original ZIP did not include the local font files or feature PDFs. Add these original files to complete those parts of the site:
 
 - `public/type/` — `geist.woff2`, `geist-ext.woff2`, `instrument-sans.woff2`, `instrument-sans-ext.woff2`, `jetbrains-mono.woff2`, `jetbrains-mono-ext.woff2`
-- `public/work/` — project screenshots (`.webp`, `-640.webp`, `.avif`, `-640.avif`), `stage*`, and `swapnil-128.{webp,avif}`
-- `public/mark/` — `assembly.webp`, `assembly-640.webp`, `assembly-960.webp`, `parts.webp`, `turn.webp`, `turn-expanded.webp`
-- `public/art/` — page illustrations and `public/art/small/` mobile renditions (`archive`, `browser`, `city`, `commerce`, `founder`, `handbook`, `mobile`, `pass`, `relay`, `system`, `alpha`)
 - `public/assets/docs/` — `web Development Percentage.pdf`, `app Development Percentage.pdf`
-- `public/og.jpg`, `public/icon-192.png`, `public/icon-512.png`, `public/apple-touch-icon.png`
 
 ## Handoffs and content
 
