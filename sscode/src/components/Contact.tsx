@@ -138,7 +138,7 @@ export function Contact({ panel }: { panel: ContactPanel }) {
       <p className="sheet-lead">
         {applying
           ? 'Introduce yourself and share a link to your work. The founders review applications directly.'
-          : 'Tell Kaiden and Kirki what you have in mind. They can help you choose the right scope before you make a payment.'}
+          : 'Tell Kaicen and Kirki what you have in mind. They can help you choose the right scope before you make a payment.'}
       </p>
       <div className="form-layout">
         <label className="span-full">

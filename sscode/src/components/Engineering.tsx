@@ -163,7 +163,7 @@ export function Engineering() {
           <div className="reason">
             <h3>Direct founder execution</h3>
             <p>
-              Kaiden Fitterer and Kirki Charls build your UI and UX flows, JSON-LD schema for SEO,
+              Kaicen Filler and Kirki Charls build your UI and UX flows, JSON-LD schema for SEO,
               Razorpay and UPI payments, and Google OAuth without pre-made themes.
             </p>
           </div>

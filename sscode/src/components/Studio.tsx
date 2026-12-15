@@ -77,13 +77,13 @@ export function Studio() {
                     src="/work/founder-128.webp"
                     width="64"
                     height="64"
-                    alt="Kaiden Fitterer"
+                    alt="Kaicen Filler"
                     loading="lazy"
                     decoding="async"
                   />
                 </picture>
                 <div>
-                  <strong>Kaiden Fitterer</strong>
+                  <strong>Kaicen Filler</strong>
                   <span>Founder, SS Code Hub</span>
                 </div>
               </figcaption>
