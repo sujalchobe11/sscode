@@ -27,7 +27,10 @@ const routes = [
             .replace(/\/$/, ''),
       ),
   ),
-].sort();
+]
+  // Console sub-pages need a session; the signed-out gate is checked at /admin.
+  .filter((route) => !route.startsWith('/admin/'))
+  .sort();
 const subset = flags.filter((s) => s.startsWith('/'));
 const pages = subset.length ? subset : routes;
 const sizes = flags.filter((s) => /^\d+$/.test(s)).map(Number);

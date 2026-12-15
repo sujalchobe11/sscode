@@ -26,7 +26,10 @@ Connect this repository in **Cloudflare Dashboard → Workers & Pages → Create
 Optional build environment variables:
 
 - `NEXT_PUBLIC_INTERN_PORTAL_URL` (or `INTERN_PORTAL_URL` / `VITE_INTERN_PORTAL_URL`) — HTTPS sign-in URL for `/intern-login` and the homepage intern drawer.
-- `NEXT_PUBLIC_STUDIO_ADMIN_PORTAL_URL` (or `STUDIO_ADMIN_PORTAL_URL`) — HTTPS replacement admin sign-in URL for `/admin`.
+
+### Studio console (`/admin`)
+
+`/admin` is the staff console: first-run setup / sign-in, Overview, Payments, Project briefs, Applications and Settings, with its own layout and stylesheet under `src/app/admin/`. Because the site is a static export with no server runtime, the console keeps its records in the browser (`localStorage`, keyed `ssc-console-store`) through `src/lib/admin/store.ts`, which mirrors the console API's validation, messages and activity log. The first visitor creates the first administrator; optional sample data can be loaded and cleared from Settings. The console is excluded from the sitemap and marked `noindex` in metadata and `public/_headers`.
 
 ### Direct upload / CLI
 
@@ -67,6 +70,7 @@ The Playwright browser checks live in `checks/` and run against a running previe
 - `node checks/home-modules.mjs` exercises the homepage’s interactive modules at desktop, tablet and phone widths.
 - `node checks/pages.mjs --axe 1440 390` checks routes, accessibility, overflow, image loading, links and sitemap.
 - `node checks/interactions.mjs --axe 320 390 1440` exercises navigation, search, brief composer, showcase, FAQ, calculators, and UPI checkout.
+- `node checks/admin.mjs` runs the studio console end to end (first-run setup, overview, payments, boards, settings, phone layout, sign-out) in a clean browser profile.
 
 ## Images and remaining original assets
 

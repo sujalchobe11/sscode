@@ -14,35 +14,6 @@ export function useSafeDestination(candidate: string | null): string | null {
   return isSelfLoop(candidate, host) ? null : candidate;
 }
 
-export function AdminPortalStatus({ candidate }: { candidate: string | null }) {
-  const destination = useSafeDestination(candidate);
-
-  let hostname: string | null = null;
-  if (destination) {
-    try {
-      hostname = new URL(destination).hostname;
-    } catch {
-      hostname = null;
-    }
-  }
-
-  return (
-    <>
-      <p>
-        For authorised studio staff only.{' '}
-        {hostname
-          ? `Continue to ${hostname} to sign in. No credentials are collected here.`
-          : 'Use the private sign-in link issued to you by the studio or request access below.'}
-      </p>
-      {destination && hostname && (
-        <Action kind="paper" href={destination} external>
-          Open staff portal
-        </Action>
-      )}
-    </>
-  );
-}
-
 export function InternPortalStatus({ candidate }: { candidate: string | null }) {
   const signIn = useSafeDestination(candidate);
 
