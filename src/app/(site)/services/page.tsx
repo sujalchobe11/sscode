@@ -51,7 +51,7 @@ export default function Services() {
         })}
       </div>
       <a href={local} className="svc-location">
-        <Pic id="city" alt="" />
+        <Pic id="city" alt="" sizes="(max-width: 630px) 100vw, 20vw" />
         <div>
           <span className="mono">
             <MapPin size={15} /> Local services
