@@ -40,6 +40,10 @@ npx wrangler pages deploy out
 
 > **Note:** `sscode/wrangler.jsonc` belongs to the archived standalone Vite app in `sscode/`, not the root Next.js site.
 
+## Search engine indexing
+
+The canonical sitemap and robots file are published at `https://sscodehub.in/sitemap.xml` and `https://sscodehub.in/robots.txt`. See [docs/SEARCH-ENGINE-INDEXING.md](docs/SEARCH-ENGINE-INDEXING.md) for step-by-step Google Search Console, Bing Webmaster Tools, Yandex Webmaster, Brave Search and DuckDuckGo discovery guidance, plus the intentional noindex route list.
+
 ## Running and checking locally
 
 Install root dependencies with `npm ci` and run `npm run dev`. To validate a production export:
