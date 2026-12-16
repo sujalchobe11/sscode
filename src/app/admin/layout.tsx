@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/admin' },
 };
 
-// The console keeps its records in this browser (the site is a static export with
-// no server or database). Every console page reads the signed-in session itself.
+// The console is a static-export shell; its data comes from /api/admin/* (Cloudflare
+// Pages Functions backed by Supabase). The gate checks the session cookie through the API.
 export default function ConsoleLayout({ children }: { children: ReactNode }) {
   return <ConsoleGate>{children}</ConsoleGate>;
 }

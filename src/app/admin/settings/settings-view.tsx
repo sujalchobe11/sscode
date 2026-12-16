@@ -6,7 +6,8 @@ export default function SettingsView() {
   useConsoleVersion();
   const admin = currentAdmin();
   if (!admin) return null;
-  const t = team(admin.id);
+  const t = team();
+  if (!t) return null;
   return (
     <div className="c-page">
       <header className="c-head">

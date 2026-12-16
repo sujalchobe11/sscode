@@ -1632,6 +1632,9 @@ dialog.panel::backdrop {
 .gate-inner > p:not(.c-kicker) {
   color: var(--mute);
 }
+.gate-solo .gate-inner > p:not(.c-kicker) {
+  overflow-wrap: anywhere;
+}
 .gate .c-form {
   gap: 14px;
   padding-top: 6px;
@@ -1680,6 +1683,25 @@ dialog.panel::backdrop {
 }
 .gate-note svg {
   margin-top: 2px;
+}
+.gate-solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+.gate-solo .gate-form > * {
+  align-self: center;
+  width: min(100%, 560px);
+}
+.gate-solo .gate-inner {
+  margin: auto 0;
+}
+.gate-solo .gate-inner code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: 500 12.5px/1.5 var(--code);
+  overflow-wrap: anywhere;
 }
 
 @keyframes c-pulse {

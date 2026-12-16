@@ -21,8 +21,8 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 export default function ConsoleOverview() {
   useConsoleVersion();
   const admin = currentAdmin();
-  if (!admin) return null;
   const o = overview();
+  if (!admin || !o) return null;
   const delta = o.prevPaise > 0 ? Math.round(((o.monthPaise - o.prevPaise) / o.prevPaise) * 100) : null;
   const decided = o.won + o.lost;
   const winRate = decided ? Math.round((o.won / decided) * 100) : null;
@@ -60,8 +60,8 @@ export default function ConsoleOverview() {
             <p className="c-kicker">Console ready</p>
             <h2 id="welcome-title">Nothing has arrived yet.</h2>
             <p>
-              This console keeps its records in this browser, so nothing leaves this device. Load a realistic
-              sample to try every control, then clear it in one click.
+              This console reads from the studio&rsquo;s Supabase database and shares what it saves with every
+              administrator. Load a realistic sample to try every control, then clear it in one click.
             </p>
             <SampleData count={0} />
           </div>

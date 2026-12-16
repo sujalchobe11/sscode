@@ -1,12 +1,7 @@
 'use client';
 import { Download } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
-import {
-  downloadPaymentsCsv,
-  listPayments,
-  paymentTally,
-  useConsoleVersion,
-} from '@/lib/admin/store';
+import { listPayments, paymentTally, useConsoleVersion } from '@/lib/admin/store';
 import { rupees } from '@/lib/admin/format';
 import PaymentsTable from './payments-table';
 
@@ -33,13 +28,9 @@ export default function PaymentsView() {
           </p>
         </div>
         <div className="c-head-actions">
-          <button
-            type="button"
-            className="c-btn c-btn-ghost"
-            onClick={() => downloadPaymentsCsv(status)}
-          >
+          <a className="c-btn c-btn-ghost" href={`/api/admin/export?status=${status}`} download>
             <Download size={16} aria-hidden="true" /> Export CSV
-          </button>
+          </a>
         </div>
       </header>
       <PaymentsTable rows={rows} status={status} q={q} tally={tally} />

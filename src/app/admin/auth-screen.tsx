@@ -162,7 +162,7 @@ export default function AuthScreen({
           </form>
           <p className="gate-note">
             <ShieldCheck size={16} aria-hidden="true" />
-            Sessions stay on this device and end after seven days.
+            Sessions use a secure, http-only cookie and end after seven days.
           </p>
         </div>
       </section>
