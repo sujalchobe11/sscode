@@ -120,7 +120,10 @@ export const destinations = {
     'Intern access',
     'Use your private onboarding invitation to enter the intern workspace or ask the studio to reissue an invite.',
   ],
-  '/admin': ['Admin portal', 'SS Code Hub staff access and support for invited administrators.'],
+  '/admin': [
+    'Studio console',
+    'SS Code Hub staff console for verifying payments and managing project briefs and applications.',
+  ],
 } as const;
 
 export type Route = keyof typeof destinations;

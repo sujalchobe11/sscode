@@ -6,7 +6,7 @@
 - `src/app/(site)/` holds the other page routes, which keep their own layout: the shared `src/ui/header.tsx`, `src/ui/footer.tsx` and a route-group-specific load of `src/app/globals.css` and `src/ui/chrome.css`. `/explore` is the directory entry point. Header/footer project and payment links navigate to `/contact` and `/pay` everywhere except the homepage, where they open its panels.
 - `src/app/layout.tsx` only defines the document shell, metadata defaults and local font preloads. `/not-found` is self-contained and exports to `out/404.html`. `src/lib/directory.ts` exports the canonical `origin` (`NEXT_PUBLIC_SITE_URL` at build time, otherwise `https://sscode.pages.dev`). `src/app/sitemap.ts` statically generates `out/sitemap.xml` and `src/app/robots.ts` statically generates `out/robots.txt`.
 - Legacy route redirects and the two `/Research/*` case-alias rewrites live in `public/_redirects` (copied into `out/_redirects`), while security and caching headers live in `public/_headers`. Static `*.html` aliases (for example `/about.html`) are handled automatically by Cloudflare Pages Pretty URLs.
-- `/api/research` and `/api/health` are implemented as **Cloudflare Pages Functions** in `functions/api/` using pure TypeScript (`src/lib/research.ts`) with no database required.
+- `/api/research` and `/api/health` are implemented as **Cloudflare Pages Functions** in `functions/api/` using pure TypeScript (`src/lib/research.ts`) with no database required. The studio console API lives in `functions/api/admin/` and uses Supabase (see below).
 - The homepage’s published title, description, canonical URL and JSON-LD graph are emitted by its route metadata, matching the imported site’s content.
 
 ## Deploy to Cloudflare Pages
@@ -26,7 +26,22 @@ Connect this repository in **Cloudflare Dashboard → Workers & Pages → Create
 Optional build environment variables:
 
 - `NEXT_PUBLIC_INTERN_PORTAL_URL` (or `INTERN_PORTAL_URL` / `VITE_INTERN_PORTAL_URL`) — HTTPS sign-in URL for `/intern-login` and the homepage intern drawer.
-- `NEXT_PUBLIC_STUDIO_ADMIN_PORTAL_URL` (or `STUDIO_ADMIN_PORTAL_URL`) — HTTPS replacement admin sign-in URL for `/admin`.
+
+### Studio console (`/admin`)
+
+`/admin` is the staff console: first-run setup / sign-in, Overview, Payments, Project briefs, Applications and Settings, with its own layout and stylesheet under `src/app/admin/`. Its UI is a static export shell; the data lives in Supabase (Postgres) and is reached through the console API in `functions/api/admin/` (`state`, `auth`, `records`, `team`, `sample`, `export`), Cloudflare Pages Functions that call Supabase through `@supabase/supabase-js` with the service key and PostgREST RPC. Passwords are bcrypt-hashed inside Postgres by `pgcrypto`, so the Worker never spends CPU on hashing (Workers Free has a 10 ms CPU limit per request). Sessions are random 256-bit tokens in an httpOnly `ssc_console` cookie; only their SHA-256 is stored (`admin_sessions`), and they expire after seven days. The first administrator is created on first-run setup (optionally protected by a setup code); optional sample data can be loaded and cleared from Settings. The console is excluded from the sitemap and marked `noindex` in metadata and `public/_headers`; every console API response is `Cache-Control: no-store`.
+
+To enable the console on a Cloudflare Pages project:
+
+1. Run `supabase/migrations/20261215000000_studio_console.sql` in the Supabase SQL editor (or `supabase db push`). It creates the `admins`, `admin_sessions`, `payments`, `inquiries` and `admin_activity` tables and the `console_*` SQL functions that the API calls.
+2. Add environment variables/secrets to the Pages project: `SUPABASE_URL` (the project URL) and `SUPABASE_SERVICE_ROLE_KEY` (the service-role key or a new-style `sb_secret_…` key; keep it server-side). Optionally set `ADMIN_SETUP_TOKEN` to require a setup code for the first administrator.
+3. Open `/admin` and create the first administrator. Until both variables are set, the console shows a "Connect the console to Supabase" notice and the API answers `configured: false`.
+
+To run the console locally with the Pages preview, pass the same values as bindings:
+
+```bash
+npx wrangler pages dev out --binding SUPABASE_URL=https://<project>.supabase.co --binding SUPABASE_SERVICE_ROLE_KEY=<key>
+```
 
 ### Direct upload / CLI
 
@@ -36,7 +51,7 @@ npm run build
 npx wrangler pages deploy out
 ```
 
-`wrangler.jsonc` at the repository root sets `pages_build_output_dir` to `./out`. Cloudflare Pages automatically compiles and deploys `functions/api/research.ts` and `functions/api/health.ts` alongside `out/`.
+`wrangler.jsonc` at the repository root sets `pages_build_output_dir` to `./out`. Cloudflare Pages automatically compiles and deploys `functions/api/` (the public `research` and `health` endpoints plus `functions/api/admin/*`) alongside `out/`.
 
 > **Note:** `sscode/wrangler.jsonc` belongs to the archived standalone Vite app in `sscode/`, not the root Next.js site.
 
@@ -61,12 +76,15 @@ You can preview the exact Cloudflare Pages build (including `_redirects`, `_head
 npx wrangler pages dev out
 ```
 
+To exercise `/admin` locally, add bindings for the Supabase project as shown in the Studio console section.
+
 The Playwright browser checks live in `checks/` and run against a running preview (default `http://127.0.0.1:3000`, override with `APP_URL`, no trailing slash) using the upstream Playwright install (`npm ci --prefix sscode`, `npx playwright install --with-deps chromium`):
 
 - `node checks/home.mjs` verifies homepage metadata/JSON-LD, shared header/footer, legacy home aliases, panels, and cross-page navigation.
 - `node checks/home-modules.mjs` exercises the homepage’s interactive modules at desktop, tablet and phone widths.
 - `node checks/pages.mjs --axe 1440 390` checks routes, accessibility, overflow, image loading, links and sitemap.
 - `node checks/interactions.mjs --axe 320 390 1440` exercises navigation, search, brief composer, showcase, FAQ, calculators, and UPI checkout.
+- `node checks/admin.mjs` runs the studio console end to end against the console API (setup or sign-in, overview, payments, boards, settings, phone layout, sign-out) and asserts the changes are persisted in Postgres. It needs `DATABASE_URL` (the Supabase Postgres connection string) for test setup and cleanup, plus a preview served with `wrangler pages dev out` and `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` bound, e.g. `APP_URL=http://127.0.0.1:8788 DATABASE_URL=postgresql://… node checks/admin.mjs`. It creates a temporary administrator and sample data, and removes everything it created.
 
 ## Images and remaining original assets
 
