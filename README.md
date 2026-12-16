@@ -34,12 +34,22 @@ Optional build environment variables:
 To enable the console on a Cloudflare Pages project:
 
 1. Run `supabase/migrations/20261215000000_studio_console.sql` in the Supabase SQL editor (or `supabase db push`). It creates the `admins`, `admin_sessions`, `payments`, `inquiries` and `admin_activity` tables and the `console_*` SQL functions that the API calls.
-2. Add environment variables/secrets to the Pages project: `SUPABASE_URL` (the project URL) and `SUPABASE_SERVICE_ROLE_KEY` (the service-role key or a new-style `sb_secret_…` key; keep it server-side). Optionally set `ADMIN_SETUP_TOKEN` to require a setup code for the first administrator.
-3. Open `/admin` and create the first administrator. Until both variables are set, the console shows a "Connect the console to Supabase" notice and the API answers `configured: false`.
+2. Add the runtime values to the Pages project. Because this repo’s `wrangler.jsonc` sets `pages_build_output_dir`, it is the source of truth for the Pages project configuration and the Cloudflare Dashboard only accepts **Secrets** (encrypted variables) there — plain-text variables belong in `wrangler.jsonc`’s `vars`. Both forms are read the same way by the Functions (`env.SUPABASE_URL`, `env.SUPABASE_SERVICE_ROLE_KEY`, optional `env.ADMIN_SETUP_TOKEN`):
+   - **Dashboard (quickest):** Workers & Pages → `sscode` → **Settings → Variables and Secrets → Add** → add `SUPABASE_URL` (value `https://<project>.supabase.co`) and `SUPABASE_SERVICE_ROLE_KEY` (the service-role key or a new-style `sb_secret_…` key; keep it server-side), selecting **Encrypt** for each → **Save** → redeploy so the new values are picked up.
+   - **Config file + one secret:** put `"vars": { "SUPABASE_URL": "https://<project>.supabase.co" }` at the top level of `wrangler.jsonc` (applies to local dev and production; preview deployments inherit it unless `env.preview.vars` overrides it), and store only `SUPABASE_SERVICE_ROLE_KEY` as an encrypted secret (Dashboard, or `npx wrangler pages secret put SUPABASE_SERVICE_ROLE_KEY --project-name sscode`) → redeploy.
+   - Optionally set `ADMIN_SETUP_TOKEN` (encrypted) to require a setup code for the first administrator.
+   Values are read by the Functions at runtime, so they take effect on the next deployment (a redeploy is required after changing them).
+3. Open `/admin` and create the first administrator. Until both values are visible to the Functions, the console shows a "Connect the console to Supabase" notice and the API answers `configured: false`.
 
-To run the console locally with the Pages preview, pass the same values as bindings:
+To run the console locally with the Pages preview, either put the values in a `.dev.vars` file at the repo root (git-ignored) or pass them as bindings — the service key works either way:
 
 ```bash
+# .dev.vars (or .env)
+SUPABASE_URL=https://<project>.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=<key>
+
+npx wrangler pages dev out --port 8788
+# or
 npx wrangler pages dev out --binding SUPABASE_URL=https://<project>.supabase.co --binding SUPABASE_SERVICE_ROLE_KEY=<key>
 ```
 
