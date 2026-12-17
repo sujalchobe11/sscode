@@ -472,9 +472,12 @@ export default function Matrix() {
       const count = Math.max(src.length, dst.length);
       const nextParticles: Particle[] = new Array(count);
 
-      for (let i = 0; i < count; i++) {
-        const s = src[Math.floor((i * src.length) / count)];
-        const d = dst[Math.floor((i * dst.length) / count)];
+      const makeParticle = (
+        i: number,
+        s: Cell,
+        d: { x: number; y: number; frac: number; sign: number },
+        keep: number,
+      ): Particle => {
         const h1 = hash01(i * 1.13 + 3.1);
         const h2 = hash01(i * 2.71 + 9.7);
         const h3 = hash01(i * 4.19 + 1.3);
@@ -487,7 +490,7 @@ export default function Matrix() {
         const arcDir = h1 > 0.5 ? 1 : -1;
         const arcMag = Math.min(22, dist * 0.32 + 4) * (0.4 + h2 * 0.7) * arcDir;
 
-        nextParticles[i] = {
+        return {
           x: s.x,
           y: s.y,
           vx: perpX * arcMag + (h3 - 0.5) * 10,
@@ -503,12 +506,37 @@ export default function Matrix() {
           duration: 0,
           stiffness: 300 + h1 * 90,
           damping: 22.5 + h3 * 4.0,
-          keep: i < dst.length ? 1 : 0,
+          keep,
           slot: -1,
           waveFrac: d.frac,
           waveSign: d.sign,
           settled: false,
         };
+      };
+
+      // Every destination cell owns a particle that stays lit on arrival, so no
+      // part of the next shape waits for the morph to finish and snap in.
+      for (let i = 0; i < dst.length; i++) {
+        const s = src[Math.floor((i * src.length) / dst.length)];
+        nextParticles[i] = makeParticle(i, s, dst[i], 1);
+      }
+      // Extra source cells (the current shape has more lit cells than the next)
+      // glide to their nearest destination cell and fade, instead of crowding
+      // the 1:1 pairing and leaving the far end of the next shape dark.
+      for (let i = dst.length; i < src.length; i++) {
+        const s = src[i];
+        let target = dst[0];
+        let best = Infinity;
+        for (let j = 0; j < dst.length; j++) {
+          const dxv = dst[j].x - s.x;
+          const dyv = dst[j].y - s.y;
+          const d2 = dxv * dxv + dyv * dyv;
+          if (d2 < best) {
+            best = d2;
+            target = dst[j];
+          }
+        }
+        nextParticles[i] = makeParticle(i, s, target, 0);
       }
 
       particles = nextParticles;

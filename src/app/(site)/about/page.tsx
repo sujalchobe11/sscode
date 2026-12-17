@@ -86,6 +86,17 @@ export default function About() {
               <div>
                 <h3>{founder.name}</h3>
                 <span>{founder.role}</span>
+                {founder.name === 'Kaicen Filler' && (
+                  <a
+                    className="text-link"
+                    href="https://www.linkedin.com/in/kaicen-filler/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Kaicen Filler on LinkedIn (opens in a new tab)"
+                  >
+                    LinkedIn <ArrowUpRight size={16} aria-hidden />
+                  </a>
+                )}
               </div>
               <div>
                 <p>{founder.bio}</p>
