@@ -58,7 +58,20 @@ export function Studio() {
               </h2>
               {founders.map((founder) => (
                 <article key={founder.name} className="founder">
-                  <h3>{founder.name}</h3>
+                  <h3>
+                    {founder.name === 'Kaicen Filler' ? (
+                      <a
+                        href="https://www.linkedin.com/in/kaicen-filler/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Kaicen Filler on LinkedIn (opens in a new tab)"
+                      >
+                        {founder.name} <ArrowUpRight size={17} aria-hidden />
+                      </a>
+                    ) : (
+                      founder.name
+                    )}
+                  </h3>
                   <p className="founder-title">{founder.role}</p>
                   <p>{founder.bio}</p>
                 </article>
