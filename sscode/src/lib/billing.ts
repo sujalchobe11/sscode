@@ -21,11 +21,11 @@ export function orderNumber() {
 export function upiQuery(amount: number, order: string) {
   return Object.entries({
     pa: studio.upi,
-    pn: 'SS Code Hub',
+    pn: 'Siftspan',
     am: amount.toFixed(2),
     cu: 'INR',
     tr: order,
-    tn: `SS Code Hub ${order}`,
+    tn: `Siftspan ${order}`,
   })
     .map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
     .join('&')
@@ -92,11 +92,11 @@ export function downloadPDF(r: Receipt) {
   const rule = (y: number) => {
     drawing += `.76 G .5 w 44 ${y} m 551 ${y} l S\n`
   }
-  text('SS CODE HUB', 44, 774, 20, 'F2')
+  text('SIFTSPAN', 44, 774, 20, 'F2')
   text('DIRECT UPI', 468, 776, 11, 'F3')
   rule(750)
   text('Payment receipt', 44, 695, 29, 'F2')
-  text('Pending verification by SS Code Hub', 44, 666, 12)
+  text('Pending verification by Siftspan', 44, 666, 12)
   fields.forEach(([key, value], i) => {
     const baseline = 610 - i * 38
     text(key, 44, baseline)

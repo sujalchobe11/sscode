@@ -31,7 +31,7 @@ export default function NotFound() {
               <path d="M34.8 2H14.1a9.4 9.4 0 0 0 0 18.8h7a1.9 1.9 0 0 1 0 3.8H5L0 32h21.6a9.4 9.4 0 0 0 0-18.8h-7a1.9 1.9 0 0 1 0-3.8h15.2z" />
               <path d="M60 2H42.2a9.4 9.4 0 0 0 0 18.8H46a1.9 1.9 0 0 1 0 3.8H33.5A12.7 12.7 0 0 1 29.8 32h16.6a9.4 9.4 0 0 0 0-18.8h-3.7a1.9 1.9 0 0 1 0-3.8H55z" />
             </svg>
-            SS Code Hub
+            Siftspan
           </a>
           <a className="mono" href="/">
             Home
@@ -51,7 +51,7 @@ export default function NotFound() {
           </div>
         </main>
         <div className="nf-foot">
-          <span>© SS Code Hub</span>
+          <span>© Siftspan</span>
           <span>Chhatrapati Sambhajinagar, Maharashtra, India</span>
         </div>
       </div>

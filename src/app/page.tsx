@@ -3,7 +3,7 @@ import HomeExperience from '@/homepage/HomeExperience';
 import schema from '@/homepage/schema.json';
 import { origin } from '@/lib/directory';
 
-const title = 'SS Code Hub | Custom Web, Flutter & AI Engineering Studio — Chhatrapati Sambhajinagar';
+const title = 'Siftspan | Custom Web, Flutter & AI Engineering Studio — Chhatrapati Sambhajinagar';
 const description =
   'Founder-led web engineering, Flutter mobile apps, AI systems, and automation studio in Chhatrapati Sambhajinagar, Maharashtra. Sub-second custom builds without WordPress bloat.';
 const share =
@@ -22,12 +22,12 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
   openGraph: {
     type: 'website',
-    siteName: 'SS Code Hub',
+    siteName: 'Siftspan',
     locale: 'en_IN',
     title,
     description: share,
     url: `${origin}/`,
-    images: [{ url: `${origin}/og.jpg`, width: 1200, height: 630, alt: 'SS Code Hub Engineering Studio' }],
+    images: [{ url: `${origin}/og.jpg`, width: 1200, height: 630, alt: 'Siftspan Engineering Studio' }],
   },
   twitter: {
     card: 'summary_large_image',

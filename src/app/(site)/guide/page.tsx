@@ -32,7 +32,7 @@ const chapters = [
     body: (
       <>
         <p>
-          Browse the Showcase for a similar project. Choose web or app development on the plans page and
+          Browse the Showcase to see ϑbsi (Obsi AI), our featured AI workspace. Choose web or app development on the plans page and
           compare the number of pages or screens, admin access, integrations and support.
         </p>
         <p>
@@ -40,7 +40,7 @@ const chapters = [
           will confirm a written scope and quote.
         </p>
         <div className="row">
-          <More href="/showcase">Showcase Lab</More>
+          <More href="/showcase">See ϑbsi in the Showcase</More>
           <More href="/plans">Compare plans</More>
         </div>
       </>
@@ -103,7 +103,7 @@ const chapters = [
         <div className="row">
           <More
             href={message(
-              'Hello, please help verify my SS Code Hub transfer. I will attach the payment screenshot.',
+              'Hello, please help verify my Siftspan transfer. I will attach the payment screenshot.',
             )}
             external
           >
@@ -122,7 +122,7 @@ export default function Guide() {
     <article className="client-book">
       <div className="book-cover">
         <div className="wrap">
-          <Pic id="handbook" alt="Orange SS Code Hub Client Guide handbook" eager />
+          <Pic id="handbook" alt="Orange Siftspan Client Guide handbook" eager />
           <div>
             <span className="mono">
               <BookOpen size={16} /> Studio handbook

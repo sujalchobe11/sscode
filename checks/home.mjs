@@ -12,7 +12,7 @@ assert.equal(response.status, 200);
 const html = await response.text();
 assert.match(
   html,
-  /<title>SS Code Hub \| Custom Web, Flutter &amp; AI Engineering Studio — Chhatrapati Sambhajinagar<\/title>/,
+  /<title>Siftspan \| Custom Web, Flutter &amp; AI Engineering Studio — Chhatrapati Sambhajinagar<\/title>/,
 );
 // Next.js normalises the root URL, so the canonical may be emitted with or without the trailing slash.
 const root = new RegExp(`${site.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/?`);

@@ -49,7 +49,7 @@ export default function AuthScreen({
       <section className="gate-panel" aria-hidden="true">
         <div className="gate-brand">
           <Mark />
-          <span>SS Code Hub · Studio console</span>
+          <span>Siftspan · Studio console</span>
         </div>
         <DotBoard messages={['CONSOLE']} />
         <p className="gate-title">Payments, briefs and hiring in one place.</p>

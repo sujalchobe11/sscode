@@ -23,7 +23,7 @@ const session = () => ({ id: orderNumber(), expires: Date.now() + duration * 100
 function PaymentReceipt({ receipt }: { receipt: Receipt }) {
   const { fields, values } = receiptInfo(receipt)
   const note = [
-    'Please verify my UPI transfer to SS Code Hub.',
+    'Please verify my UPI transfer to Siftspan.',
     ...fields.map(([k, v]) => `${k}: ${v}`),
     `Amount: ${formatINR(receipt.amount, 2)}`,
   ].join('\n')
@@ -39,7 +39,7 @@ function PaymentReceipt({ receipt }: { receipt: Receipt }) {
         </h2>
         <p className="receipt-status">
           <i className="signal" />
-          Pending verification by SS Code Hub
+          Pending verification by Siftspan
         </p>
         <dl>
           {fields.map(([k, v]) => (
@@ -96,7 +96,7 @@ const PaymentCode = memo(function PaymentCode({ query, amount }: { query: string
           level="M"
           value={`upi://pay?${query}`}
           size={168}
-          title={`Pay SS Code Hub ${formatINR(amount, 2)} by UPI`}
+          title={`Pay Siftspan ${formatINR(amount, 2)} by UPI`}
         />
       </div>
       <div className="payment-options">

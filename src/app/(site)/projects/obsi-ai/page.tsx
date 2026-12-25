@@ -37,7 +37,7 @@ export default function Obsi() {
               'Streamed reasoning with model routing and exact per-reply cost',
               'Two-way folder sync with one-click undo',
             ],
-            publisher: { '@type': 'Organization', name: 'SS Code Hub', url: 'https://sscode.pages.dev/' },
+            publisher: { '@type': 'Organization', name: 'Siftspan', url: 'https://sscode.pages.dev/' },
           }),
         }}
       />

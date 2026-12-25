@@ -214,7 +214,7 @@ try {
   const csv = await (await import('node:fs/promises')).readFile(await file.path(), 'utf8');
   assert.match(csv, /^\uFEFF?Order ID,Status,Amount/);
   assert.ok(csv.includes(firstId), 'export contains the verified payment');
-  assert.match(file.suggestedFilename(), /^ss-code-hub-payments-verified-\d{4}-\d{2}-\d{2}\.csv$/);
+  assert.match(file.suggestedFilename(), /^siftspan-payments-verified-\d{4}-\d{2}-\d{2}\.csv$/);
   await audit(page, 'payments');
   console.log('payments passed');
 

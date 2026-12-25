@@ -9,7 +9,7 @@ const clauses = [
   [
     'Acceptance & scope of work',
     <>
-      By engaging SS Code Hub and signing the Client Onboarding Form, you agree to these terms. Features,
+      By engaging Siftspan and signing the Client Onboarding Form, you agree to these terms. Features,
       pages and design finalised at the beginning of the project define the scope of work. Features or changes
       outside that scope are charged separately.
     </>,
@@ -46,7 +46,7 @@ const clauses = [
   [
     'Ownership',
     <>
-      Full ownership of the website, custom code and designs transfers to the client only once SS Code Hub has
+      Full ownership of the website, custom code and designs transfers to the client only once Siftspan has
       received complete payment.
     </>,
   ],
@@ -62,12 +62,12 @@ const clauses = [
     'Financial transactions & liability',
     <>
       If you voluntarily provide banking or payment details, including bank account or UPI details, for
-      integration or display through a Client Authorization Letter, SS Code Hub’s responsibility is limited to
+      integration or display through a Client Authorization Letter, Siftspan’s responsibility is limited to
       development and technical implementation.
       <br />
       <br />
-      SS Code Hub is not responsible for financial transactions, disputes, fraud or payment issues arising
-      through the website. The client assumes full responsibility for transactions and indemnifies SS Code Hub
+      Siftspan is not responsible for financial transactions, disputes, fraud or payment issues arising
+      through the website. The client assumes full responsibility for transactions and indemnifies Siftspan
       from legal liability relating to use or display of those payment details.
     </>,
   ],
@@ -97,7 +97,7 @@ export default function Terms() {
           <div className="contract-head mono">
             <div>
               <Mark />
-              SS Code Hub
+              Siftspan
             </div>
             <span>Client terms &nbsp; / &nbsp; 09 clauses</span>
           </div>
@@ -121,7 +121,7 @@ export default function Terms() {
           ))}
           <div className="contract-seal">
             <span>
-              SS Code Hub
+              Siftspan
               <br />
               Chhatrapati Sambhajinagar, IN
             </span>

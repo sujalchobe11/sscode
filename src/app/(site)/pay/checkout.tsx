@@ -23,7 +23,7 @@ function Acknowledgement({ data }: { data: Receipt }) {
     head.current?.scrollIntoView({ block: 'center' });
   }, []);
   const note = [
-    'Please verify my UPI transfer to SS Code Hub.',
+    'Please verify my UPI transfer to Siftspan.',
     ...fields.map(([k, v]) => `${k}: ${v}`),
     `Amount: ${formatINR(data.amount, 2)}`,
   ].join('\n');
@@ -39,7 +39,7 @@ function Acknowledgement({ data }: { data: Receipt }) {
         </h1>
         <strong className="ack-status">
           <Clock3 size={16} />
-          Pending verification by SS Code Hub
+          Pending verification by Siftspan
         </strong>
         {[fields, values].map((group, i) => (
           <dl key={i}>
@@ -90,7 +90,7 @@ function PaymentTarget({ query, amount }: { query: string; amount: number }) {
           level="M"
           value={`upi://pay?${query}`}
           size={183}
-          title={`Pay SS Code Hub ${formatINR(amount, 2)} by UPI`}
+          title={`Pay Siftspan ${formatINR(amount, 2)} by UPI`}
         />
       </div>
       <div>

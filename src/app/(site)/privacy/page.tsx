@@ -70,7 +70,7 @@ export default function Privacy() {
           <section>
             <h2>Notice and consent</h2>
             <p>
-              SS Code Hub is the Data Fiduciary for the personal data described here. This notice explains how
+              Siftspan is the Data Fiduciary for the personal data described here. This notice explains how
               we collect, process and protect that data under India’s Digital Personal Data Protection (DPDP)
               Act, 2023.
             </p>
@@ -137,7 +137,7 @@ export default function Privacy() {
                 href={mail(
                   legalEmail,
                   `Privacy request: ${name}`,
-                  `Hello SS Code Hub,\nI would like to exercise my right to ${name.toLowerCase()} under the DPDP Act. Please advise me on the next steps.`,
+                  `Hello Siftspan,\nI would like to exercise my right to ${name.toLowerCase()} under the DPDP Act. Please advise me on the next steps.`,
                 )}
               >
                 <span>

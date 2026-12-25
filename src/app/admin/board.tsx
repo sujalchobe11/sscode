@@ -218,7 +218,7 @@ function InquiryDetail({
   const subject =
     kind === 'brief'
       ? `Re: your ${row.topic} brief (${row.ref})`
-      : `Your SS Code Hub application (${row.ref})`;
+      : `Your Siftspan application (${row.ref})`;
   const link = kind === 'application' && /^https?:\/\//i.test(row.extra);
   return (
     <div className="detail">

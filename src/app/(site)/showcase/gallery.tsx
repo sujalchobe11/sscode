@@ -1,32 +1,13 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Grid2X2, List, X } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
 import { pad, projects, type Project } from '@/lib/studio';
 import { Action, More, WorkPic } from '@/ui/common';
 import { CopyText } from '@/ui/tools';
 
-const groups: Record<string, string[]> = {
-  All: [],
-  Web: ['techvortex', 'navsacha', 'portfolio', 'smiley'],
-  Platforms: ['hotel', 'eduportal', 'edustudy', 'vlsilab'],
-  AI: ['obsi', 'alpha', 'bytearena', 'resume'],
-  Tools: ['dbatu'],
-};
-const backgrounds = [
-  '#b9c0c7',
-  '#062A3A',
-  '#c9dbd8',
-  '#222627',
-  '#d2cbc0',
-  '#b3b3cd',
-  '#e5cdc0',
-  '#e0d3b8',
-  '#d0dbed',
-  '#d4d4d2',
-  '#b7cccc',
-  '#c5c9db',
-  '#b5b7ac',
-];
+// The showcase features a single project: ϑbsi (Obsi AI).
+const featured = projects.filter((project) => project.id === 'obsi');
+const backgrounds = ['#062A3A'];
 function ProjectDetails({ entry }: { entry: Project }) {
   return (
     <>
@@ -45,11 +26,7 @@ function ProjectDetails({ entry }: { entry: Project }) {
       <h3>The result</h3>
       <p>{entry.impact}</p>
       <div className="actions">
-        {entry.id === 'alpha' ? (
-          <Action href="/projects/alpha-ai">Alpha case study</Action>
-        ) : entry.id === 'dbatu' ? (
-          <Action href="/projects/dbatu-sgpa-calculator">Try the calculator</Action>
-        ) : entry.url ? (
+        {entry.url ? (
           <Action href={entry.url} external>
             {entry.linkText ?? 'Visit project'}
           </Action>
@@ -62,16 +39,12 @@ function ProjectDetails({ entry }: { entry: Project }) {
   );
 }
 export default function Gallery() {
-  const [group, choose] = useState('All');
-  const [list, view] = useState(false);
   const [selected, show] = useState<Project>();
   const modal = useRef<HTMLDialogElement>(null);
-  const results = projects.filter((p) => !groups[group].length || groups[group].includes(p.id));
+  const results = featured;
   useEffect(() => {
     const sync = () => {
-      const entry = projects.find(({ id }) => id === location.hash.slice(1));
-      // A direct project URL owns its own navigation context, not the last filter.
-      if (entry) choose('All');
+      const entry = featured.find(({ id }) => id === location.hash.slice(1));
       show(entry);
       if (!entry) modal.current?.close();
     };
@@ -86,7 +59,7 @@ export default function Gallery() {
     d.scrollTop = 0;
     d.querySelector('.project-panels')?.scrollTo(0, 0);
   }, [selected]);
-    // These hashes represent local dialog state, not a new App Router page.
+  // This hash represents local dialog state, not a new App Router page.
   // Preserve the current entry so a deferred route update can't overwrite a new link.
   function select(entry: Project) {
     history.replaceState(history.state, '', `#${entry.id}`);
@@ -98,35 +71,15 @@ export default function Gallery() {
     modal.current?.close();
     show(undefined);
   }
-  const advance = (by: number) => {
-    if (selected) select(results[(results.indexOf(selected) + by + results.length) % results.length]);
-  };
   return (
     <>
-      <div className="portfolio-tools">
-        <div className="portfolio-modes" role="group" aria-label="Project filters">
-          {Object.keys(groups).map((key) => (
-            <button key={key} aria-pressed={key === group} onClick={() => choose(key)}>
-              {key}
-            </button>
-          ))}
-        </div>
-        <div role="group" aria-label="View">
-          <button aria-label="Gallery" aria-pressed={!list} onClick={() => view(false)}>
-            <Grid2X2 size={17} />
-          </button>
-          <button aria-label="List" aria-pressed={list} onClick={() => view(true)}>
-            <List size={20} />
-          </button>
-        </div>
-      </div>
-      <ul className={list ? 'portfolio-list' : 'portfolio-grid'}>
+      <ul className="portfolio-grid">
         {results.map((entry, i) => {
-          const order = projects.indexOf(entry);
+          const order = featured.indexOf(entry);
           return (
             <li key={entry.id}>
               <button onClick={() => select(entry)} aria-haspopup="dialog" aria-label={`View ${entry.title}`}>
-                <span className="still" style={{ background: backgrounds[order] }}>
+                <span className="still" style={{ background: backgrounds[order] ?? backgrounds[0] }}>
                   <WorkPic title={entry.title} id={entry.id} eager={i < 2} />
                 </span>
                 <span className="mono">{pad(order + 1)}</span>
@@ -151,26 +104,6 @@ export default function Gallery() {
           <>
             <div className="project-controls">
               <div className="row">
-                {results.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      className="round-btn"
-                      aria-label="Previous project"
-                      onClick={() => advance(-1)}
-                    >
-                      <ArrowLeft size={18} />
-                    </button>
-                    <button
-                      type="button"
-                      className="round-btn"
-                      aria-label="Next project"
-                      onClick={() => advance(1)}
-                    >
-                      <ArrowRight size={18} />
-                    </button>
-                  </>
-                )}
                 <span className="mono">
                   {pad(results.indexOf(selected) + 1)} / {pad(results.length)}
                 </span>

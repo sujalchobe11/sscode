@@ -67,9 +67,11 @@ async function exercise(browser, url, width, height) {
   await click('.stack-tab:nth-child(4)');
   assert.equal(await page.locator('.assembly').getAttribute('data-focused'), 'true');
   await page.locator('.stack-readout').getByText('AI & LLM Systems').waitFor();
-  await click('.stack-actions .stack-link:first-child');
-  await check('.study .sheet-title', /Alpha AI/);
-  await close();
+  await click('.stack-actions .stack-link-muted');
+  await page.waitForFunction(
+    () => document.querySelector('#service-2')?.getAttribute('aria-selected') === 'true',
+  );
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await click('.stack-tab:nth-child(2)');
   await page.locator('.stack-readout').getByText('Flutter Mobile Apps').waitFor();
   await click('.stack-actions .stack-link-muted');
@@ -93,12 +95,8 @@ async function exercise(browser, url, width, height) {
     const top = document.querySelector('#showcase').getBoundingClientRect().top;
     return top >= 0 && top < 150;
   });
-  await click('.project-list li:nth-child(3) button');
-  await dialog.locator('#grade-input').fill('8');
-  await check('.calculator output', /72.50%/);
-  await click('.calc-head button:last-child');
-  await page.locator('.grade-range').fill('9.88');
-  await check('.calculator output', /91.30%/);
+  await click('.project-list li:nth-child(1) button');
+  await check('.study .sheet-title', /Obsi AI/);
   await audit();
   await close();
 

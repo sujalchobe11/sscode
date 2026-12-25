@@ -10,8 +10,8 @@ const flows = [
     FileText,
     'Read a document',
     'A résumé arrives as a PDF. Extract the text, compare it to the role and flag missing keywords for a human reviewer.',
-    'Resume AI',
-    '/showcase#resume',
+    'See ϑbsi (Obsi AI)',
+    '/projects/obsi-ai',
   ],
   [
     ImageIcon,
@@ -45,7 +45,7 @@ export default function AI() {
             <Start service="AI development" kind="">
               Discuss an AI project
             </Start>
-            <More href="/projects/alpha-ai">Meet Alpha AI</More>
+            <More href="/projects/obsi-ai">Meet ϑbsi (Obsi AI)</More>
           </div>
         </div>
         <Wave />

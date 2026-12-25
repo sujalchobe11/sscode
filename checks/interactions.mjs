@@ -112,7 +112,7 @@ async function run(width) {
   await el('.index-search input').fill('zzzz');
   await check('.index-search [role=status]', /^0 pages$/i);
   await press('Clear page filter');
-  await check('.index-search [role=status]', /^29 pages$/i);
+  await check('.index-search [role=status]', /^27 pages$/i);
   await click('.drawer-links a:nth-child(3)');
   await page.waitForURL('**/explore#studio');
   await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
@@ -157,20 +157,15 @@ async function run(width) {
   await check('.compose-check pre', /Application: Content Creator/);
   await page.keyboard.press('Escape');
   await at('/showcase');
-  assert.equal(await el('main li button').count(), 13);
-  await press('AI');
-  assert.equal(await el('main li button').count(), 4);
-  await press('List');
-  await click('.portfolio-list li:nth-child(2) button');
-  await check('#project-name', /Alpha AI/);
+  assert.equal(await el('main li button').count(), 1);
+  await click('.portfolio-grid li:nth-child(1) button');
+  await check('#project-name', /Obsi AI/);
   await shot('project');
-  await press('Next project', 'dialog[open]');
-  assert.match(page.url(), /#bytearena/);
-  await page.keyboard.press('Escape');
-  await el('.project-view').waitFor({ state: 'hidden' });
-  await at('/showcase#hotel');
-  await check('#project-name', /Hotel Pro/);
-  await check('.project-controls .mono', /05 \/ 13/);
+  await press('Close project', 'dialog[open]');
+  assert.equal(new URL(page.url()).hash, '');
+  await at('/showcase#obsi');
+  await check('#project-name', /Obsi AI/);
+  await check('.project-controls .mono', /01 \/ 01/);
   await press('Close project', 'dialog[open]');
   assert.equal(new URL(page.url()).hash, '');
   await at('/faq#cancel');
@@ -220,50 +215,19 @@ async function run(width) {
   await el('#items').fill('40');
   await el('#minutes').fill('6');
   await check('.hours output', /20 hrs/);
-  await at('/projects/alpha-ai');
-  await press('Image');
-  await check('.alpha-modes blockquote', /diagram/);
+  await at('/projects/obsi-ai');
+  await check('.obsi-opener h1', /ϑbsi/);
   await at('/research/architecture');
   await press('Next request stage');
   await check('.stage-explain h2', /shared representation/);
   await at('/research/projectoverview#playground');
   await press('Run query');
   await el('.passage').first().waitFor();
-  await check('.passage >> nth=0', /DBATU/);
+  await check('.passage >> nth=0', /Obsi AI/);
   await press('View JSON');
-  await check('.retriever pre', /dbatu-2/);
+  await check('.retriever pre', /obsi-1/);
   await shot('manual');
   console.log(width, 'service examples, export, research and live retrieval passed');
-  await at('/projects/dbatu-sgpa-calculator');
-  await check('.grade-value output', /8\.07/);
-  await el('[aria-label="Subject 5 credits"]').selectOption('0');
-  assert.equal(await el('[aria-label="Subject 5 grade"]').isDisabled(), true);
-  await check('.grade-value output', /8\.23/);
-  await press('Load example');
-  await press('Save to CGPA');
-  await check('.grade-screen', /8\.07/);
-  assert.equal(await el('[aria-label="Semester 1 points"]').inputValue(), '121');
-  await el('[aria-label="Through year"]').selectOption('2');
-  for (const [i, points, credits] of [
-    [1, 164, 20],
-    [2, 132, 20],
-    [3, 180, 22],
-    [4, 184, 22],
-  ]) {
-    await el(`[aria-label="Semester ${i} credits"]`).fill(String(credits));
-    await el(`[aria-label="Semester ${i} points"]`).fill(String(points));
-  }
-  await check('.grade-value output', /7\.86/);
-  await press('DSY');
-  await check('.grade-value output', /8\.27/);
-  await shot('dsy');
-  await press('Regular');
-  await el('[aria-label="Semester 2 points"]').fill('160');
-  await check('.grade-value output', /8\.19/);
-  await press('Clear years');
-  await press('Back to SGPA');
-  await press('Clear subjects');
-  await check('.grade-help', /Choose a grade/);
   await at('/plans');
   await press('App development');
   await check('.scope-compare', /Screens/);
@@ -287,7 +251,7 @@ async function run(width) {
   await check('.refund-check output', /1,600/);
   await el('input[type=datetime-local]').fill(localDate(3));
   await check('.refund-check output', /0\.00/);
-  console.log(width, 'academic, pricing, PDF and cancellation checks passed');
+  console.log(width, 'pricing, PDF and cancellation checks passed');
   await at('/pay?tier=1&track=app');
   await check('.due output', /24,999/);
   await press('Advance deposit');

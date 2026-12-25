@@ -49,7 +49,7 @@ function etchings() {
   pen.fillStyle = '#e4e4e3'
   pen.font = 'bold 10px Arial, sans-serif'
   pen.letterSpacing = '0.35px'
-  pen.fillText('SS CODE HUB', -86, -110)
+  pen.fillText('SIFTSPAN', -86, -110)
   slot(71, -118, 43, 10, '#777')
   slot(71, -119, 43, 10, '#09090a')
   slot(74, -117, 37, 5.5, '#fb4a0b')

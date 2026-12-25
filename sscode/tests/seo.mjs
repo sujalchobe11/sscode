@@ -37,7 +37,7 @@ try {
       graph: schema['@graph'],
     }
   })
-  assert.match(meta.title, /^SS Code Hub \|/)
+  assert.match(meta.title, /^Siftspan \|/)
   assert.ok(meta.description.length >= 120 && meta.description.length <= 185, 'description length')
   assert.equal(meta.robots, 'index, follow, max-image-preview:large, max-snippet:-1')
   assert.equal(meta.canonical, base)
@@ -46,7 +46,7 @@ try {
   assert.equal(meta.twitter, 'summary_large_image')
   assert.match(meta.manifest, /^\.?\/?site\.webmanifest$/)
   assert.equal(meta.h1.length, 1)
-  assert.match(meta.h1[0], /^SS Code Hub\s+— a custom web/)
+  assert.match(meta.h1[0], /^Siftspan\s+— a custom web/)
   assert.equal(meta.images, 0)
   assert.equal(meta.links, 0)
   assert.equal(meta.sections, 0)

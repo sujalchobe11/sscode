@@ -29,7 +29,7 @@ export default function Careers() {
               <More href="/intern-login">Intern access</More>
             </div>
           </div>
-          <Pic id="pass" alt="SS Code Hub team pass on an orange lanyard" eager />
+          <Pic id="pass" alt="Siftspan team pass on an orange lanyard" eager />
         </div>
       </div>
       <Openings />

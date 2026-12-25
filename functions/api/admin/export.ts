@@ -80,7 +80,7 @@ export async function onRequestGet({ request, env }: Context): Promise<Response>
   return new Response(`\uFEFF${[header.join(','), ...lines].join('\r\n')}\r\n`, {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',
-      'Content-Disposition': `attachment; filename="ss-code-hub-payments-${status}-${date}.csv"`,
+      'Content-Disposition': `attachment; filename="siftspan-payments-${status}-${date}.csv"`,
       'Cache-Control': 'no-store',
     },
   });

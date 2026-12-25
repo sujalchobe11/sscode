@@ -11,8 +11,8 @@ export default function Architecture() {
       <section className="blueprint-field grid-paper">
         <div className="wrap">
           <div className="spec-head mono">
-            <a href="/projects/alpha-ai">
-              <ArrowLeft size={14} /> Alpha AI
+            <a href="/ai-development">
+              <ArrowLeft size={14} /> AI development
             </a>
             <span>Research / Architecture</span>
             <a href="/research/projectoverview">

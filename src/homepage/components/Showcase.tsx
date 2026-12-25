@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
-import { archive, work } from '../data'
+import { ArrowUpRight } from 'lucide-react'
+import { work } from '../data'
 import { stageLqip, workImages } from '../lib/imageMeta'
 import { prefetchWork, warmWorkList, workSrcSet } from '../lib/images'
 import { Index, Reveal, usePanel } from '../lib/ui'
 
 const STAGE_SIZES = '(max-width: 740px) 90vw, (max-width: 940px) 46vw, 48vw'
 const SCREEN_SIZES = '(max-width: 740px) 52vw, (max-width: 940px) 26vw, 28vw'
+
+// The showcase features a single project: ϑbsi (Obsi AI).
+const featured = work.filter((project) => project.id === 'obsi')
 
 function ScreenPicture({ id, title, category, eager }: { id: string; title: string; category: string; eager: boolean }) {
   const meta = workImages[id]
@@ -29,18 +32,15 @@ function ScreenPicture({ id, title, category, eager }: { id: string; title: stri
 }
 
 export function Showcase() {
-  const [extra, toggle] = useState(false)
   const [active, setActive] = useState(0)
   const [near, setNear] = useState(false)
   const [stageReady, setStageReady] = useState(false)
-  const [shown, setShown] = useState(work[0].id)
+  const [shown, setShown] = useState(featured[0].id)
   const [previous, setPrevious] = useState<string | null>(null)
   const sectionRef = useRef<HTMLElement>(null)
   const show = usePanel()
-  const list = extra ? archive : work
+  const list = featured
   const current = list[active]
-  const touchStart = useRef(0)
-  const swipe = useRef(false)
 
   // Start warming gallery screenshots ~600px before the section scrolls into view.
   useEffect(() => {
@@ -62,12 +62,8 @@ export function Showcase() {
   // Sequentially decode thumbnails in idle time so hovering any row is instant.
   useEffect(() => {
     if (!near) return
-    const ids = list.map((p) => p.id)
-    const prev = list[(active - 1 + list.length) % list.length].id
-    const next = list[(active + 1) % list.length].id
-    const ordered = [current.id, next, prev, ...ids.filter((id) => id !== current.id && id !== next && id !== prev)]
-    return warmWorkList(ordered, 'sm')
-  }, [near, extra, active, current.id, list])
+    return warmWorkList([current.id], 'sm')
+  }, [near, current.id])
 
   // Double-buffer transitions: keep the previous decoded screenshot painted
   // until the incoming one finishes decoding, eliminating any black flash.
@@ -84,12 +80,8 @@ export function Showcase() {
     }
   }, [current.id, shown])
 
-  function step(direction: number) {
-    setActive((prev) => (prev + direction + list.length) % list.length)
-  }
-
   const shownMeta = workImages[shown]
-  const shownProject = [...work, ...archive].find((p) => p.id === shown) ?? current
+  const shownProject = featured.find((p) => p.id === shown) ?? current
 
   return (
     <section ref={sectionRef} className="section showcase" id="showcase" aria-labelledby="work-title">
@@ -100,26 +92,6 @@ export function Showcase() {
             <h2 id="work-title" className="title">
               Showcase Lab
             </h2>
-            <div className="archive-switch" role="group" aria-label="Project collection">
-              {['Selected work', 'Archive'].map((label, i) => (
-                <button
-                  key={label}
-                  type="button"
-                  aria-pressed={extra === (i === 1)}
-                  onPointerEnter={() => {
-                    const target = i === 1 ? archive : work
-                    prefetchWork(target[0].id, 'sm', 'low')
-                  }}
-                  onClick={() => {
-                    toggle(i === 1)
-                    setActive(0)
-                  }}
-                >
-                  {label}
-                  <sup>{i === 1 ? archive.length : work.length}</sup>
-                </button>
-              ))}
-            </div>
           </div>
         </Reveal>
         <div className="projects">
@@ -131,21 +103,7 @@ export function Showcase() {
               style={{ backgroundImage: `url(${stageLqip})` }}
               aria-label={`Open ${current.title} case study`}
               onPointerEnter={() => prefetchWork(current.id, 'full', 'high')}
-              onTouchStart={(e) => {
-                touchStart.current = e.touches[0].clientX
-                swipe.current = false
-              }}
-              onTouchEnd={(e) => {
-                const delta = touchStart.current - e.changedTouches[0].clientX
-                if (Math.abs(delta) > 42) {
-                  swipe.current = true
-                  step(Math.sign(delta))
-                }
-              }}
-              onClick={(e) => {
-                if (!swipe.current || e.detail === 0) show({ kind: 'study', id: current.id })
-                swipe.current = false
-              }}
+              onClick={() => show({ kind: 'study', id: current.id })}
             >
               <picture className="stage-backdrop">
                 <source
@@ -199,14 +157,6 @@ export function Showcase() {
               </span>
             </button>
             <div className="preview-caption">
-              <div className="preview-steps">
-                <button type="button" aria-label="Previous project" onClick={() => step(-1)}>
-                  <ArrowLeft size={19} />
-                </button>
-                <button type="button" aria-label="Next project" onClick={() => step(1)}>
-                  <ArrowRight size={19} />
-                </button>
-              </div>
               <span className="mono" aria-live="polite">
                 0{active + 1} / 0{list.length}
                 <span className="project-field">&nbsp; &middot; &nbsp;{current.category}</span>
@@ -221,7 +171,7 @@ export function Showcase() {
               </button>
             </div>
           </div>
-          <ul className="project-list" key={String(extra)}>
+          <ul className="project-list">
             {list.map((project, i) => (
               <li key={project.id} style={{ animationDelay: `${i * 35}ms` }}>
                 <button

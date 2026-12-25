@@ -52,7 +52,7 @@ export default function Footer() {
         </div>
         <nav className="foot-nav" aria-label="Footer">
           <div>
-            <a className="foot-mark" href="/" aria-label="SS Code Hub home">
+            <a className="foot-mark" href="/" aria-label="Siftspan home">
               <Mark />
             </a>
             <address>
@@ -98,7 +98,7 @@ export default function Footer() {
         </nav>
         <Matrix />
         <div className="foot-end">
-          <span>© {new Date().getFullYear()} SS Code Hub</span>
+          <span>© {new Date().getFullYear()} Siftspan</span>
           <div>
             {sections.Policies.map((path) => (
               <a key={path} href={path}>

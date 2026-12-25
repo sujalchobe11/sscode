@@ -39,7 +39,7 @@ export default function Refund() {
           <div className="actions">
             <More
               href={message(
-                'Hello, I would like to cancel my SS Code Hub project. My order ID and deposit time are: ',
+                'Hello, I would like to cancel my Siftspan project. My order ID and deposit time are: ',
               )}
               external
             >

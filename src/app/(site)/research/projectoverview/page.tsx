@@ -33,8 +33,8 @@ export default function Manual() {
       </aside>
       <article className="manual-copy">
         <section id="overview">
-          <a className="manual-back mono" href="/projects/alpha-ai">
-            Alpha AI &nbsp; / &nbsp; Research
+          <a className="manual-back mono" href="/ai-development">
+            AI development &nbsp; / &nbsp; Research
           </a>
           <h1>Developer manual</h1>
           <p className="deck">
@@ -119,8 +119,8 @@ for (const match of data.matches) {
         <section id="tests">
           <h2>Checks before integration</h2>
           <p>
-            Try “audit credits” and look for the DBATU calculator. Compare “voice documents” with the result
-            for “hotel booking”. Pass an empty search to check the 400 response.
+            Try “browser sandbox” and look for ϑbsi (Obsi AI). Compare “live web search” with the result
+            for “downloadable files”. Pass an empty search to check the 400 response.
           </p>
           <p>
             A close word match is not a guarantee of relevance. Inspect the quoted text, return a clear

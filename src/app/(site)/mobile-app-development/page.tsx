@@ -32,7 +32,6 @@ export default function Mobile() {
         <div>
           <p className="mono">An example / Hotel booking</p>
           <h2>From a room search to a reservation.</h2>
-          <More href="/showcase#hotel">Explore the Hotel Pro project</More>
         </div>
         <ol>
           {[

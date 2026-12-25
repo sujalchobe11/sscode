@@ -13,7 +13,7 @@ export default function Explore() {
         <div className="wrap archive-intro">
           <div className="archive-copy">
             <div className="mono">
-              <FolderOpen size={16} /> SS Code Hub <span>/</span> Directory
+              <FolderOpen size={16} /> Siftspan <span>/</span> Directory
             </div>
             <h1>
               Explore

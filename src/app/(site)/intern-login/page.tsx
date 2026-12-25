@@ -13,7 +13,7 @@ export default function Intern() {
     <div className="access-mail">
       <div className="wrap">
         <div className="access-card">
-          <Pic id="pass" alt="SS Code Hub studio pass" eager />
+          <Pic id="pass" alt="Siftspan studio pass" eager />
         </div>
         <div>
           <Kicker>Studio / Onboarding</Kicker>
@@ -25,7 +25,7 @@ export default function Intern() {
             href={mail(
               studio.email,
               'Reissue my intern invitation',
-              'Hello SS Code Hub, please resend my workspace invitation to this onboarding email address. My name and role are: ',
+              'Hello Siftspan, please resend my workspace invitation to this onboarding email address. My name and role are: ',
             )}
           >
             Request a new invitation <ArrowUpRight size={17} />

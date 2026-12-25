@@ -259,7 +259,7 @@ export function Contact({ panel }: { panel: ContactPanel }) {
 export function InternAccess() {
   const portal = import.meta.env.VITE_INTERN_PORTAL_URL as string | undefined
   const [email, setEmail] = useState('')
-  const body = `Hi SS Code Hub, please resend my private intern sign-in link to my registered address: ${email.trim()}.`
+  const body = `Hi Siftspan, please resend my private intern sign-in link to my registered address: ${email.trim()}.`
   return (
     <div className="drawer-pad">
       <h2 className="sheet-title">Intern Login</h2>

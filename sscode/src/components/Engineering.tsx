@@ -23,7 +23,7 @@ function Simulator() {
   const time = lerp(4800, 800)
   const seconds = (time / 1000).toFixed(2)
   const label =
-    mix === 100 ? 'SS Code Hub custom code' : mix === 0 ? 'WordPress template' : `${mix}% custom code`
+    mix === 100 ? 'Siftspan custom code' : mix === 0 ? 'WordPress template' : `${mix}% custom code`
 
   return (
     <div className="sim" data-theme="dark">
@@ -130,7 +130,7 @@ function Simulator() {
             play(0)
           }}
         >
-          SS Code Hub
+          Siftspan
         </button>
       </div>
     </div>

@@ -9,7 +9,7 @@ export const metadata = meta(local, 'Web development in Chhatrapati Sambhajinaga
 const place = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  name: 'SS Code Hub',
+  name: 'Siftspan',
   url: `${origin}${local}`,
   telephone: '+917507156183',
   address: {
@@ -96,15 +96,10 @@ export default function Local() {
         <div className="wrap space">
           <h2>Made for this city.</h2>
           <div>
-            <a href="/showcase#techvortex">
-              <WorkPic id="techvortex" title="Tech Vortex event site" />
-              <h3>CSMSS · Tech Vortex 2K26</h3>
-              <p>Event discovery and registration for the Electronics & VLSI Department.</p>
-            </a>
-            <a href="/showcase#smiley">
-              <WorkPic id="smiley" title="Smiley Bakers website" />
-              <h3>Smiley Bakers</h3>
-              <p>A local catalogue with directions and quick access to delivery channels.</p>
+            <a href="/showcase#obsi">
+              <WorkPic id="obsi" title="ϑbsi (Obsi AI) workspace" />
+              <h3>ϑbsi (Obsi AI)</h3>
+              <p>An AI workspace that searches with citations, runs code in a browser sandbox and generates real files.</p>
             </a>
           </div>
         </div>

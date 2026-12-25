@@ -20,12 +20,6 @@ export const navigation = [
   ['careers', 'Careers'],
 ] as const
 
-export const clients = [
-  { name: 'Smiley Bakers', project: 'smiley' },
-  { name: 'Navsacha Shani dev Mandir', project: 'navsacha' },
-  { name: 'CSMSS VLSI Department', project: 'techvortex' },
-]
-
 export interface StackLayer {
   code: string
   label: string
@@ -46,8 +40,8 @@ export const stackLayers: StackLayer[] = [
     title: 'Custom Web Engineering',
     metric: '< 1.0s load',
     stack: 'React · HTML5 · JSON-LD SEO · Razorpay',
-    proofId: 'techvortex',
-    proofName: 'Tech Vortex 2K26',
+    proofId: 'obsi',
+    proofName: 'ϑbsi (Obsi AI)',
     serviceIndex: 0,
   },
   {
@@ -56,8 +50,8 @@ export const stackLayers: StackLayer[] = [
     title: 'Flutter Mobile Apps',
     metric: 'iOS + Android',
     stack: 'Single codebase · Firestore · UPI & stores',
-    proofId: 'hotel',
-    proofName: 'Hotel Pro',
+    proofId: 'obsi',
+    proofName: 'ϑbsi (Obsi AI)',
     serviceIndex: 1,
   },
   {
@@ -66,18 +60,18 @@ export const stackLayers: StackLayer[] = [
     title: 'Cloud Edge & Automation',
     metric: '\u20b90 base hosting',
     stack: 'Firebase CDN · 99.99% · Admin & WhatsApp',
-    proofId: 'navsacha',
-    proofName: 'Navsacha Temple',
+    proofId: 'obsi',
+    proofName: 'ϑbsi (Obsi AI)',
     serviceIndex: 3,
   },
   {
     code: '04',
     label: 'AI',
     title: 'AI & LLM Systems',
-    metric: '3rd Prize · IGNITE',
+    metric: 'Live in the browser',
     stack: 'GPT · Gemini · Claude · Vision & agents',
-    proofId: 'alpha',
-    proofName: 'Alpha AI',
+    proofId: 'obsi',
+    proofName: 'ϑbsi (Obsi AI)',
     serviceIndex: 2,
   },
 ]
@@ -141,19 +135,6 @@ export interface Project {
 
 export const work: Project[] = [
   {
-    id: 'techvortex',
-    title: 'Tech Vortex 2K26',
-    category: '3D event portal',
-    brief: 'An interactive event guide and registration portal for the CSMSS Electronics & VLSI Department.',
-    architecture:
-      'Three.js renders the festival scene. The event catalogue and registration forms are separate HTML views, so a student can register without waiting for a 3D frame. Firebase Firestore keeps registrations in sync with the organising team.',
-    tools: ['Three.js', 'JavaScript', 'HTML5 / CSS3', 'Firebase Firestore'],
-    impact:
-      'The studio recorded a 0.4 second load time for the festival portal. Registration and event discovery run on the same site.',
-    source: 'https://sscodehub.in/about.html',
-    url: 'https://vlsivortex.web.app/',
-  },
-  {
     id: 'obsi',
     title: 'ϑbsi (Obsi AI)',
     category: 'AI workspace & agent',
@@ -168,143 +149,11 @@ export const work: Project[] = [
     linkText: 'Open ϑbsi live',
     source: 'https://github.com/chobesujal24/obsi',
   },
-  {
-    id: 'dbatu',
-    title: 'DBATU SGPA & CGPA Calculator',
-    category: 'Student utility',
-    brief: 'A 10-point CBCS grade converter for DBATU students at CSMSS, JNEC, DIEMS, MIT and MGM.',
-    architecture:
-      'The browser weights grades by their course credits and excludes zero-credit audit subjects. It converts the final grade using the DBATU percentage formula. The inputs never leave the device.',
-    tools: ['HTML5', 'CSS3', 'JavaScript', 'Firebase Hosting', 'FAQPage schema'],
-    impact:
-      'Students can calculate both semester and cumulative results on one page, with zero server requests per conversion.',
-    url: 'https://dbatu-sgpa-cgpa.sscodehub.in/',
-    linkText: 'Open live calculator',
-  },
-  {
-    id: 'alpha',
-    service: 2,
-    title: 'Alpha AI Assistant',
-    category: 'Voice & document AI',
-    brief:
-      'A multimodal desktop assistant that can listen, read a document and perform tasks on the computer.',
-    architecture:
-      'Python handles voice input and local OS automation. The Gemini API interprets instructions and extracts details from documents and images. A low-latency cloud edge streams the response back to the desktop.',
-    tools: ['Python', 'Gemini API', 'OS Automation', 'Cloud Edge'],
-    impact:
-      'The assistant brings voice, document and desktop workflows into a single interface. A user can ask a question about a file without switching between a reader and a chat window.',
-    url: 'https://sscodehub.in/projects/alpha-ai',
-    linkText: 'Read the published study',
-    source: 'https://swapnilshindeportfolio.web.app/',
-  },
-  {
-    id: 'hotel',
-    title: 'Hotel Pro',
-    category: 'Hospitality platform',
-    brief: 'A room booking and operations platform for guests, front-desk staff and hotel managers.',
-    architecture:
-      'The guest view surfaces room options and takes booking details. Staff use an admin dashboard to manage availability and reservations against the same set of records.',
-    tools: ['React', 'Firebase', 'Firestore', 'Razorpay'],
-    impact:
-      'Two interfaces share one booking record, so the front desk does not have to transcribe web reservations into a separate register.',
-    url: 'https://luxuryhotelwebsite.netlify.app/',
-  },
-  {
-    id: 'bytearena',
-    title: 'Code Quest Arena',
-    category: 'Live coding competition',
-    brief: 'A real-time coding platform for running competitions, grading answers and publishing results.',
-    architecture:
-      'The contest interface routes code and logic submissions to an automated grading pipeline. AI evaluation feeds structured scores into a real-time leaderboard that contestants and organisers can follow together.',
-    tools: ['React', 'Firebase', 'AI evaluation', 'Realtime Database'],
-    impact:
-      'The organisers ran multiple live rounds without a manual scoring step between evaluation and the leaderboard.',
-    source: 'https://swapnilshindeportfolio.web.app/',
-    url: 'https://bytearena-blue.vercel.app/',
-  },
-  {
-    id: 'smiley',
-    title: 'Smiley Bakers',
-    category: 'Bakery storefront',
-    brief:
-      'A production storefront for a Chhatrapati Sambhajinagar bakery, with a dedicated showcase for industrial cakes.',
-    architecture:
-      'A mobile-first catalogue groups cakes by occasion and category. Product discovery connects directly to the bakery through WhatsApp, location links and existing delivery services.',
-    tools: ['HTML5', 'CSS3', 'JavaScript', 'WhatsApp', 'Maps'],
-    impact: 'A single ordering area connects customers to four channels: WhatsApp, Maps, Swiggy and Zomato.',
-    url: 'https://www.smileybakers.in/',
-  },
-  {
-    id: 'navsacha',
-    title: 'Navsacha Shanidev Temple',
-    category: 'Community portal',
-    brief: 'A bilingual community website for Navsacha Shani dev Mandir in Rajewadi, Halgara, Latur.',
-    architecture:
-      'The studio moved the temple from WordPress to static pages delivered at the edge. Visitors can browse services, announcements, photographs and directions in Marathi and English.',
-    tools: ['HTML5', 'CSS3', 'JavaScript', 'Structured data', 'Edge CDN'],
-    impact:
-      'Two languages on a single mobile site. The studio reports a base hosting cost of \u20b90 after migration.',
-    source: 'https://sscodehub.in/about.html',
-    url: 'https://navsachashanidevmandir.vercel.app/',
-  },
 ]
 
-export const archive: Project[] = [
-  {
-    id: 'eduportal',
-    title: 'EduPortal',
-    category: 'School platform',
-    brief: 'A digital classroom and student tracking portal for schools.',
-    architecture:
-      'A shared sign-in leads students to classes and gives their school a place to track individual progress.',
-    tools: ['Web application', 'Authentication', 'Live classes'],
-    impact: 'Brings attendance and online learning into one web portal.',
-  },
-  {
-    id: 'portfolio',
-    title: 'My Portfolio',
-    category: 'Developer portfolio',
-    brief: "Kaicen Filler's personal portfolio, a collection of engineering work and practical experience.",
-    architecture:
-      'Project records bring together the interface, development tools and links to implementations.',
-    tools: ['Web design', 'Front-end development'],
-    impact: 'A direct path from each selected work to the live build or source.',
-    url: 'https://myportfoliobyss.netlify.app/',
-  },
-  {
-    id: 'edustudy',
-    title: 'EduStudy',
-    category: 'Study portal',
-    brief: 'A study space for engineering students to find notes, take quizzes and check their progress.',
-    architecture:
-      'Subject navigation groups reference material with practice activities and student progress.',
-    tools: ['Web application', 'Learning management'],
-    impact: 'Three study tasks in one place: revision, practice and review.',
-    url: 'https://edustudyy.netlify.app/',
-  },
-  {
-    id: 'vlsilab',
-    title: 'VLSI Lab',
-    category: 'Learning platform',
-    brief: 'A learning environment for VLSI design and Verilog simulation.',
-    architecture:
-      'Lessons and practical exercises connect design concepts to examples that students can work through in a browser.',
-    tools: ['Verilog', 'Web development', 'Simulation'],
-    impact: 'Students can move directly from a lesson to a practical exercise.',
-    url: 'https://sscodevlsilab.web.app/index.html',
-  },
-  {
-    id: 'resume',
-    service: 2,
-    title: 'Resume AI',
-    category: 'Document intelligence',
-    brief: 'A resume analyser that helps candidates prepare their CV for applicant tracking systems.',
-    architecture:
-      'The upload flow takes a PDF or a document, extracts the text and returns AI-assisted feedback against a target role.',
-    tools: ['Document parsing', 'AI evaluation', 'Web interface'],
-    impact: 'Turns the uploaded CV into a review of job-specific keywords and areas for improvement.',
-  },
-]
+// The showcase features a single project (ϑbsi / Obsi AI); there is no archive.
+
+export const archive: Project[] = []
 
 export const projects = [...work, ...archive]
 
@@ -479,7 +328,7 @@ export const questions: Question[] = [
     id: 'verify',
     question: 'How do I verify a UPI payment?',
     answer:
-      'Pay the exact amount shown in checkout to 7507156183@axl. Send the order ID and a payment screenshot to the studio on WhatsApp. Your receipt stays marked pending until SS Code Hub verifies the transfer.',
+      'Pay the exact amount shown in checkout to 7507156183@axl. Send the order ID and a payment screenshot to the studio on WhatsApp. Your receipt stays marked pending until Siftspan verifies the transfer.',
   },
   {
     id: 'customise',
@@ -509,7 +358,7 @@ export const questions: Question[] = [
     id: 'custom-code',
     question: 'Why custom code instead of WordPress?',
     answer:
-      'Custom sites avoid theme and plugin overhead, which gives us control over performance, security and design. SS Code Hub deploys static sites to Firebase Hosting and aims for sub-second loads and a 90+ Lighthouse score.',
+      'Custom sites avoid theme and plugin overhead, which gives us control over performance, security and design. Siftspan deploys static sites to Firebase Hosting and aims for sub-second loads and a 90+ Lighthouse score.',
   },
   {
     id: 'cancel',

@@ -5,7 +5,7 @@ import { CopyText } from '@/ui/tools';
 
 type Match = { id: string; title: string; text: string; url: string; score: number };
 export default function Search() {
-  const [value, set] = useState('audit credits');
+  const [value, set] = useState('browser sandbox');
   const [busy, wait] = useState(false);
   const [result, store] = useState<{ matches: Match[] } | null>(null);
   const [error, fail] = useState('');
@@ -68,7 +68,7 @@ export default function Search() {
               </div>
             ))
           ) : (
-            <p>No shared terms. Try “cloud hosting” or “hotel”.</p>
+            <p>No shared terms. Try “browser sandbox” or “AI workspace”.</p>
           )}
         </>
       )}

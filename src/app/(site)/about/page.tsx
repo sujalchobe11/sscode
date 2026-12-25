@@ -34,7 +34,7 @@ export default function About() {
           </div>
           <div>
             <p>
-              SS Code Hub is an independent software studio in Chhatrapati Sambhajinagar, India. The two
+              Siftspan is an independent software studio in Chhatrapati Sambhajinagar, India. The two
               founders you meet on day one stay with the build.
             </p>
             <a className="text-link" href="#team">
@@ -46,7 +46,7 @@ export default function About() {
           <Pic
             id="studio"
             eager
-            alt="SS Code Hub lettering on a sunlit studio wall, an architectural illustration"
+            alt="Siftspan lettering on a sunlit studio wall, an architectural illustration"
           />
           <figcaption className="mono">
             <MapPin size={14} /> Maharashtra, India <span>19.8762° N &nbsp; 75.3433° E</span>
@@ -58,7 +58,7 @@ export default function About() {
             <h2>Why should a customer have to wait for a whole theme to load just to find a phone number?</h2>
             <p className="deck">
               Kaicen and Kirki saw businesses paying to host slow sites they couldn’t easily change. They
-              started SS Code Hub to write the parts a product actually needs, measure how it performs and
+              started Siftspan to write the parts a product actually needs, measure how it performs and
               hand the code to its owner.
             </p>
             <More href={local}>Our work in Chhatrapati Sambhajinagar</More>
@@ -135,16 +135,10 @@ export default function About() {
           <div>
             {[
               [
-                '0.4s',
-                'Tech Vortex 2K26',
-                'Reported load time for the CSMSS festival portal, where event browsing and registration work independently of the 3D scene.',
-                'techvortex',
-              ],
-              [
-                '₹0',
-                'Navsacha Shanidev Temple',
-                'Reported base hosting cost after moving a bilingual site in Latur from WordPress to static pages served at the edge.',
-                'navsacha',
+                'Live app',
+                'ϑbsi (Obsi AI)',
+                'An AI workspace that searches with citations, runs Python and JavaScript in a browser sandbox and returns downloadable PowerPoint, Excel, Word, PDF and HTML files from one chat.',
+                'obsi',
               ],
             ].map(([number, title, copy, key], i) => (
               <a href={`/showcase#${key}`} key={key}>
@@ -157,8 +151,8 @@ export default function About() {
               </a>
             ))}
           </div>
-          <Action href="/showcase" kind="paper">
-            Visit Showcase Lab
+          <Action href="/showcase#obsi" kind="paper">
+            See ϑbsi in the Showcase
           </Action>
         </div>
       </section>

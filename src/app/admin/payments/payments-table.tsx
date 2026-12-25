@@ -311,10 +311,10 @@ function PaymentDetail({
   const { base, gst } = gstSplit(row.paise);
   const text =
     row.status === 'verified'
-      ? `Hello, your SS Code Hub payment ${row.id} of ${rupees(row.paise, 2)} is verified. Thank you!`
+      ? `Hello, your Siftspan payment ${row.id} of ${rupees(row.paise, 2)} is verified. Thank you!`
       : row.status === 'rejected'
-        ? `Hello, we couldn’t match your SS Code Hub payment ${row.id}. Please send a screenshot of the completed UPI transfer.`
-        : `Hello, we received your SS Code Hub receipt ${row.id} and are verifying the transfer now.`;
+        ? `Hello, we couldn’t match your Siftspan payment ${row.id}. Please send a screenshot of the completed UPI transfer.`
+        : `Hello, we received your Siftspan receipt ${row.id} and are verifying the transfer now.`;
   return (
     <div className="detail">
       <p className="detail-kicker c-mono">

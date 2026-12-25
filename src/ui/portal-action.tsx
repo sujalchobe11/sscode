@@ -27,7 +27,7 @@ export function InternPortalStatus({ candidate }: { candidate: string | null }) 
       <div>
         <h2>Open your invitation</h2>
         <p>
-          Find your SS Code Hub onboarding email and follow the private sign-in link. If it’s missing or has
+          Find your Siftspan onboarding email and follow the private sign-in link. If it’s missing or has
           expired, request a new invitation from the same email account.
         </p>
       </div>

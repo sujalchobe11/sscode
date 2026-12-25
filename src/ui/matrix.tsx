@@ -38,7 +38,7 @@ interface SlotDef {
 }
 
 const LEVELS = 48;
-const WORDMARK = 'SS CODE HUB';
+const WORDMARK = 'SIFTSPAN';
 
 function hash01(n: number): number {
   const s = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
@@ -1068,7 +1068,7 @@ export default function Matrix() {
       </div>
       <div className="screen" aria-hidden="true">
         <canvas ref={ref} />
-        <span>SS CODE HUB</span>
+        <span>SIFTSPAN</span>
       </div>
     </div>
   );

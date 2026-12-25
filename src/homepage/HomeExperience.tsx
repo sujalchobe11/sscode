@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useMemo, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { Clients, Hero, PerformanceTargets } from './components/Opening';
+import { Hero, PerformanceTargets } from './components/Opening';
 import { Engineering, Services } from './components/Engineering';
 import { Showcase } from './components/Showcase';
 import { Plans } from './components/Plans';
@@ -48,7 +48,6 @@ function Experience() {
               <div className="bg-plain">
                 <PerformanceTargets />
               </div>
-              <Clients />
               <Engineering />
               <Services chosen={serviceIndex} onChoose={setServiceIndex} />
               <Showcase />

@@ -4,9 +4,9 @@ import ConsoleGate from './console-gate';
 import './admin.css';
 
 export const metadata: Metadata = {
-  title: { default: 'Studio console', template: '%s · Studio console | SS Code Hub' },
+  title: { default: 'Studio console', template: '%s · Studio console | Siftspan' },
   description:
-    'SS Code Hub staff console for verifying payments and managing project briefs and applications.',
+    'Siftspan staff console for verifying payments and managing project briefs and applications.',
   robots: { index: false, follow: false },
   alternates: { canonical: '/admin' },
 };

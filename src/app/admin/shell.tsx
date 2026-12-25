@@ -122,7 +122,7 @@ export default function Shell({
               <Mark />
             </Link>
             <div>
-              <strong>SS Code Hub</strong>
+              <strong>Siftspan</strong>
               <span>Studio console</span>
             </div>
             <button

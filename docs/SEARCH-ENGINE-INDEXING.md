@@ -1,4 +1,4 @@
-# Search engine indexing guide — SS Code Hub
+# Search engine indexing guide — Siftspan
 
 Canonical site: **https://sscode.pages.dev/**
 

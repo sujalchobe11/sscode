@@ -41,7 +41,7 @@ export default function Contact() {
           <div className="contact-post">
             <Mark />
             <div>
-              SS Code Hub
+              Siftspan
               <br />
               {studio.address} 431001
             </div>

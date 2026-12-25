@@ -6,11 +6,11 @@ export const local = '/web-development-chhatrapati-sambhajinagar';
 export const destinations = {
   '/explore': [
     'Explore',
-    'Find studio projects, technical references, services, price breakdowns and contacts in the SS Code Hub directory.',
+    'Find ϑbsi (Obsi AI), technical references, services, price breakdowns and contacts in the Siftspan directory.',
   ],
   '/showcase': [
     'Showcase Lab',
-    'See real websites and applications from the studio, from Tech Vortex 2K26 to Smiley Bakers. Read the build notes and try the live projects.',
+    'See ϑbsi (Obsi AI), the studio’s featured AI workspace that searches with citations, runs code in a browser sandbox and generates real files. Read the build notes and open it live.',
   ],
   '/plans': [
     'Plans & pricing',
@@ -23,14 +23,6 @@ export const destinations = {
   '/app-breakdown': [
     'App breakdown',
     'Explore how app development value is divided across screens, mobile design, backend, app store setup and support. Download the full PDF.',
-  ],
-  '/projects/dbatu-sgpa-calculator': [
-    'DBATU calculator',
-    'Calculate DBATU SGPA, CGPA and percentage with the CBCS grade scale. Learn how the studio handles credits, audit courses, DSY entry and backlogs.',
-  ],
-  '/projects/alpha-ai': [
-    'Alpha AI assistant',
-    'Inside a multimodal desktop assistant built with Python and Gemini. Trace voice, vision and document inputs through to a streamed response.',
   ],
   '/projects/obsi-ai': [
     'ϑbsi (Obsi AI)',
@@ -46,11 +38,11 @@ export const destinations = {
   ],
   '/studio': [
     'Studio process',
-    'Follow the five stages of an SS Code Hub engagement, from the first requirements call to deployment and source handover.',
+    'Follow the five stages of a Siftspan engagement, from the first requirements call to deployment and source handover.',
   ],
   '/about': [
     'About us',
-    'Meet founders Kaicen Filler and Kirki Charls and learn why SS Code Hub builds custom software in Chhatrapati Sambhajinagar.',
+    'Meet founders Kaicen Filler and Kirki Charls and learn why Siftspan builds custom software in Chhatrapati Sambhajinagar.',
   ],
   '/careers': [
     'Careers & internships',
@@ -58,11 +50,11 @@ export const destinations = {
   ],
   '/contact': [
     'Contact',
-    'Write a project brief or contact the SS Code Hub founders directly by WhatsApp, email or phone in Chhatrapati Sambhajinagar, Maharashtra.',
+    'Write a project brief or contact the Siftspan founders directly by WhatsApp, email or phone in Chhatrapati Sambhajinagar, Maharashtra.',
   ],
   '/guide': [
     'Client guide',
-    'How to choose a service, scope a project, book a plan, verify a UPI transfer and check an order with SS Code Hub.',
+    'How to choose a service, scope a project, book a plan, verify a UPI transfer and check an order with Siftspan.',
   ],
   '/faq': [
     'FAQ',
@@ -102,7 +94,7 @@ export const destinations = {
   ],
   '/privacy': [
     'Privacy policy',
-    'Our personal data practices, data retention, rights under the DPDP Act and how to contact the SS Code Hub grievance team.',
+    'Our personal data practices, data retention, rights under the DPDP Act and how to contact the Siftspan grievance team.',
   ],
   '/terms': [
     'Terms & conditions',
@@ -122,7 +114,7 @@ export const destinations = {
   ],
   '/admin': [
     'Studio console',
-    'SS Code Hub staff console for verifying payments and managing project briefs and applications.',
+    'Siftspan staff console for verifying payments and managing project briefs and applications.',
   ],
 } as const;
 
@@ -134,8 +126,6 @@ export const sections = {
     '/plans',
     '/web-breakdown',
     '/app-breakdown',
-    '/projects/dbatu-sgpa-calculator',
-    '/projects/alpha-ai',
     '/projects/obsi-ai',
   ],
   Studio: ['/about', '/studio', '/careers', '/guide', '/faq', '/contact'],
@@ -178,12 +168,12 @@ export function meta(path: Route, title?: string): Metadata {
       : { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
     openGraph: {
       type: 'website',
-      title: `${heading} | SS Code Hub`,
+      title: `${heading} | Siftspan`,
       description,
       url: fullUrl,
-      siteName: 'SS Code Hub',
+      siteName: 'Siftspan',
       locale: 'en_IN',
-      images: [{ url: `${origin}/og.jpg`, width: 1200, height: 630, alt: 'SS Code Hub' }],
+      images: [{ url: `${origin}/og.jpg`, width: 1200, height: 630, alt: 'Siftspan' }],
     },
     twitter: {
       card: 'summary_large_image',
@@ -201,8 +191,6 @@ export const collections: readonly (readonly [string, string, readonly Route[]])
     'Work & research',
     [
       '/showcase',
-      '/projects/dbatu-sgpa-calculator',
-      '/projects/alpha-ai',
       '/projects/obsi-ai',
       ...sections.Research,
     ],

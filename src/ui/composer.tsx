@@ -34,7 +34,7 @@ export default function Composer({ role, subject }: { role?: number; subject?: s
     }
     const title = `${application ? 'Application' : 'Project brief'}: ${get('topic')}`;
     const body = [
-      `Hello SS Code Hub,`,
+      `Hello Siftspan,`,
       '',
       title,
       `Name: ${get('name')}`,

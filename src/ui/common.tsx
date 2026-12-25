@@ -12,9 +12,9 @@ export function Mark() {
 }
 export function Brand() {
   return (
-    <a className="brand" href="/" aria-label="SS Code Hub home">
+    <a className="brand" href="/" aria-label="Siftspan home">
       <Mark />
-      SS Code Hub
+      Siftspan
     </a>
   );
 }

@@ -49,7 +49,6 @@ export default function Software() {
           </p>
           <div className="actions">
             <Start service="Custom software" />
-            <More href="/showcase#hotel">See Hotel Pro</More>
           </div>
         </div>
       </section>

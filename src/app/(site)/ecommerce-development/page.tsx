@@ -1,6 +1,6 @@
 import { ShoppingBag } from 'lucide-react';
 import { meta } from '@/lib/directory';
-import { Action, More, Pic, WorkPic } from '@/ui/common';
+import { Action, More, Pic } from '@/ui/common';
 import OrderFlow from './order';
 import './commerce.css';
 
@@ -32,23 +32,6 @@ export default function Commerce() {
         </div>
       </div>
       <OrderFlow />
-      <section className="shop-work">
-        <div className="wrap">
-          <div>
-            <div className="mono">Featured client / Chhatrapati Sambhajinagar</div>
-            <h2>Smiley Bakers</h2>
-            <p>
-              The bakery needed a catalogue for everything from celebrations to industrial orders. Customers
-              browse by occasion and choose how to order: message the team, get directions or continue on
-              Swiggy or Zomato.
-            </p>
-            <More href="https://www.smileybakers.in/" external>
-              Visit the storefront
-            </More>
-          </div>
-          <WorkPic id="smiley" title="Smiley Bakers" />
-        </div>
-      </section>
     </article>
   );
 }

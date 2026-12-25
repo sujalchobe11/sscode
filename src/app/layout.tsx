@@ -4,7 +4,7 @@ import { origin } from '@/lib/directory';
 
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
-  title: { default: 'SS Code Hub', template: '%s | SS Code Hub' },
+  title: { default: 'Siftspan', template: '%s | Siftspan' },
   description: 'Custom web, mobile and AI engineering from Chhatrapati Sambhajinagar, Maharashtra.',
   icons: { icon: '/symbol.svg', apple: '/apple-touch-icon.png' },
   manifest: '/site.webmanifest',

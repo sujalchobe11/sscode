@@ -50,7 +50,9 @@ function tokenize(text: string): Set<string> {
 }
 
 const corpus = [
-  ...projects.flatMap((p) =>
+  ...projects
+    .filter((p) => p.id === 'obsi')
+    .flatMap((p) =>
     [p.brief, p.architecture, p.impact].map((text, i) => ({
       id: `${p.id}-${i + 1}`,
       title: p.title,

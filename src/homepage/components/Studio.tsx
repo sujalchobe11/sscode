@@ -50,7 +50,7 @@ export function Studio() {
     <section id="about" className="section studio" aria-labelledby="about-heading">
       <div className="wrap">
         <Reveal>
-          <Index number="06" text="About SS Code Hub" />
+          <Index number="06" text="About Siftspan" />
           <div className="founders">
             <div>
               <h2 className="title" id="about-heading">
@@ -80,7 +80,7 @@ export function Studio() {
             <figure className="founder-quote">
               <blockquote cite="/about">
                 &ldquo;We saw clients paying heavy fees for slow, template-based websites that dragged down
-                conversion rates. <span>We founded SS Code Hub on a simple idea: raw performance.</span>
+                conversion rates. <span>We founded Siftspan on a simple idea: raw performance.</span>
                 &rdquo;
               </blockquote>
               <figcaption>
@@ -97,7 +97,7 @@ export function Studio() {
                 </picture>
                 <div>
                   <strong>Kaicen Filler</strong>
-                  <span>Founder, SS Code Hub</span>
+                  <span>Founder, Siftspan</span>
                 </div>
               </figcaption>
             </figure>
@@ -265,16 +265,16 @@ export function Footer() {
         <svg
           className="footer-sign"
           role="img"
-          aria-label="SS Code Hub"
+          aria-label="Siftspan"
           viewBox="0 0 1200 155"
           fill="currentColor"
         >
           <text x="0" y="145" textLength="1194" lengthAdjust="spacingAndGlyphs">
-            SS CODE HUB
+            SIFTSPAN
           </text>
         </svg>
         <div className="foot-end">
-          <p>&copy; 2026 SS Code Hub. All Rights Reserved.</p>
+          <p>&copy; 2026 Siftspan. All Rights Reserved.</p>
           <a href="#home" className="text-link">
             Back to top <ArrowUp size={16} aria-hidden />
           </a>

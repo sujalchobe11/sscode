@@ -14,7 +14,7 @@ import {
   ScanQrCode,
   Timer,
 } from 'lucide-react'
-import { clients, navigation, stackLayers, studio } from '../data'
+import { navigation, stackLayers, studio } from '../data'
 import { prefetchAsset, prefetchWork } from '../lib/images'
 import { ProjectButton, usePanel, Wordmark } from '../lib/ui'
 import { instrument } from '../mark/motion'
@@ -74,7 +74,7 @@ export function Header() {
     <header className="command" ref={ref}>
       <div className="wrap command-inner">
         <div className="identity">
-          <a className="flex" aria-label="SS Code Hub, home" href="#home">
+          <a className="flex" aria-label="Siftspan, home" href="#home">
             <Wordmark />
           </a>
           <Availability />
@@ -108,7 +108,6 @@ export function Header() {
 }
 
 function Assembly({ onInspectService }: { onInspectService: (index: number) => void }) {
-  const show = usePanel()
   const reduced = useReducedMotion()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const posterRef = useRef<HTMLImageElement>(null)
@@ -211,8 +210,8 @@ function Assembly({ onInspectService }: { onInspectService: (index: number) => v
             ref={posterRef}
             alt={
               expanded
-                ? 'The SS Code Hub monogram separated into four engineering layers: Web, Mobile, Cloud Edge and AI'
-                : 'The SS Code Hub machined monogram representing a four-layer engineering stack'
+                ? 'The Siftspan monogram separated into four engineering layers: Web, Mobile, Cloud Edge and AI'
+                : 'The Siftspan machined monogram representing a four-layer engineering stack'
             }
             width="1240"
             height="1000"
@@ -229,7 +228,7 @@ function Assembly({ onInspectService }: { onInspectService: (index: number) => v
             width={744}
             height={600}
             role="slider"
-            aria-label="Rotate the SS Code Hub 4-layer monogram"
+            aria-label="Rotate the Siftspan 4-layer monogram"
             aria-valuemin={0}
             aria-valuemax={359}
             aria-valuenow={0}
@@ -264,8 +263,7 @@ function Assembly({ onInspectService }: { onInspectService: (index: number) => v
       <figcaption className="stack-dock">
         <span id="assembly-info" className="sr-only">
           Four machined modules represent Web, Mobile, Cloud Edge and AI. Drag or use arrow keys to rotate.
-          Press Enter to explode the stack, or pick a module below to inspect its stack and open a real
-          project.
+          Press Enter to explode the stack, or pick a module below to inspect its stack.
         </span>
         <div className="stack-bar">
           <div className="stack-tabs" role="group" aria-label="Inspect architecture layer">
@@ -328,13 +326,6 @@ function Assembly({ onInspectService }: { onInspectService: (index: number) => v
                 <div className="stack-actions">
                   <button
                     type="button"
-                    className="stack-link"
-                    onClick={() => show({ kind: 'study', id: activeLayer.proofId })}
-                  >
-                    {activeLayer.proofName} <ArrowUpRight size={14} aria-hidden />
-                  </button>
-                  <button
-                    type="button"
                     className="stack-link stack-link-muted"
                     onClick={() => onInspectService(activeLayer.serviceIndex)}
                   >
@@ -353,7 +344,7 @@ function Assembly({ onInspectService }: { onInspectService: (index: number) => v
               >
                 <p className="stack-prompt">
                   {expanded
-                    ? 'Select a layer above or click a pin to inspect its stack and live proof.'
+                    ? 'Select a layer above or click a pin to inspect its stack.'
                     : 'Four-layer engineering stack. Drag to orbit or pick a layer to inspect.'}
                 </p>
                 <button
@@ -377,7 +368,7 @@ function Assembly({ onInspectService }: { onInspectService: (index: number) => v
 
 export function Hero({ onInspectService }: { onInspectService: (index: number) => void }) {
   return (
-    <section id="hero" aria-label="SS Code Hub studio" className="intro">
+    <section id="hero" aria-label="Siftspan studio" className="intro">
       <div className="wrap hero-body">
         <div className="hero-type">
           <p className="locator mono">
@@ -386,7 +377,7 @@ export function Hero({ onInspectService }: { onInspectService: (index: number) =
           </p>
           <h1 className="brand-title">
             <span>
-              SS Code Hub
+              Siftspan
               <i aria-hidden />
             </span>
             <span className="sr-only">
@@ -441,23 +432,3 @@ export function PerformanceTargets() {
   )
 }
 
-export function Clients() {
-  const show = usePanel()
-  return (
-    <section className="clients wrap" aria-labelledby="clients-label">
-      <h2 id="clients-label" className="mono">
-        Selected clients
-      </h2>
-      {clients.map((client) => (
-        <button
-          key={client.project}
-          onPointerEnter={() => prefetchWork(client.project, 'full', 'high')}
-          onFocus={() => prefetchWork(client.project, 'full', 'high')}
-          onClick={() => show({ kind: 'study', id: client.project })}
-        >
-          {client.name} <ArrowUpRight aria-hidden size={18} />
-        </button>
-      ))}
-    </section>
-  )
-}

@@ -20,8 +20,6 @@ const MEDIUM_PRIORITY = new Set([
   '/ecommerce-development',
   '/custom-software-development',
   '/business-automation',
-  '/projects/alpha-ai',
-  '/projects/dbatu-sgpa-calculator',
   '/projects/obsi-ai',
   '/contact',
 ]);
