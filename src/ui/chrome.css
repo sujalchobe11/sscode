@@ -14,16 +14,22 @@
   gap: 20px;
 }
 .brand {
-  font: 700 21px/1 var(--head);
+  font: 450 22px/1 var(--head);
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  letter-spacing: -0.034em;
-  text-transform: uppercase;
+  gap: 10px;
+  letter-spacing: -0.028em;
   white-space: nowrap;
 }
 .brand svg {
-  width: 47px;
+  width: 45px;
+}
+.brand-strong {
+  font-weight: 700;
+}
+.brand-dot {
+  color: var(--orange);
+  font-weight: 700;
 }
 .mast-nav,
 .mast-group,
@@ -634,11 +640,11 @@
 }
 @media (max-width: 620px) {
   .brand {
-    font-size: 16px;
-    gap: 6px;
+    font-size: 17px;
+    gap: 7px;
   }
   .brand svg {
-    width: 36px;
+    width: 35px;
   }
   .mast-cta > .btn {
     font-size: 12px;
@@ -700,7 +706,7 @@
     font-size: 15px;
   }
   .mast .brand svg {
-    width: 33px;
+    width: 32px;
   }
   .foot-end div {
     font-size: 11px;

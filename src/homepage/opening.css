@@ -39,13 +39,19 @@
   }
   .wordmark {
     gap: 10px;
-    text-transform: uppercase;
-    font: 700 20px/1 var(--font-display);
-    letter-spacing: -0.018em;
+    font: 450 21px/1 var(--font-display);
+    letter-spacing: -0.028em;
     white-space: nowrap;
   }
+  .wordmark-strong {
+    font-weight: 700;
+  }
+  .wordmark-dot {
+    color: var(--color-signal);
+    font-weight: 700;
+  }
   .wordmark svg {
-    width: 49px;
+    width: 46px;
     transition: transform 0.45s var(--ease);
   }
   a:hover .wordmark svg {
